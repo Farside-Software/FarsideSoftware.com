@@ -17,6 +17,8 @@ import opaliteShotA from '../assets/opalite/screens/02.webp';
 import opaliteShotB from '../assets/opalite/screens/03.webp';
 import opaliteShotC from '../assets/opalite/screens/04.webp';
 import AppIcon from '../components/AppIcon';
+import inktapeIcon from '../assets/inktape/icon.png';
+import inktapeIconDark from '../assets/inktape/icon-dark.png';
 
 const maestro = findApp('maestro')!;
 const opalite = findApp('opalite')!;
@@ -109,16 +111,16 @@ export default function Home() {
                   </Link>
                 </li>
               ))}
-              {/* Eighth spot: what's next. */}
-              <li aria-label="More apps coming">
-                <div className="flex w-[60px] cursor-default flex-col items-center gap-2 text-xs font-semibold text-muted">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-14 w-14 items-center justify-center rounded-[15px] border border-line/20 bg-well text-2xl font-extrabold text-muted"
-                  >
-                    ?
-                  </span>
-                  Next
+              {/* Eighth spot: the next app, shown by its icon alone until it has a page. */}
+              <li>
+                <div className="group flex w-[60px] cursor-default flex-col items-center gap-2 whitespace-nowrap text-xs font-semibold text-muted">
+                  <AppIcon
+                    src={inktapeIcon}
+                    darkSrc={inktapeIconDark}
+                    size={56}
+                    className="h-14 w-14 rounded-[15px] transition-transform duration-200 group-hover:-translate-y-1"
+                  />
+                  Coming Soon
                 </div>
               </li>
             </ul>
