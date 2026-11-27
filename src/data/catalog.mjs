@@ -15,7 +15,7 @@ export const SITE_URL = 'https://farsidesoftware.com';
 
 // BAD ARTIST RELEASE SWITCH: set this to true on the day the App Store listing goes
 // live. That one change removes "Coming soon" everywhere and turns on the App Store
-// badges and /go/badartist. (Apple id 6840014426.)
+// badges and /go/badartist. (Apple id 6840088408.)
 const BAD_ARTIST_LIVE = false;
 
 /** @type {import('./catalog.d.mts').CatalogApp[]} */
@@ -30,7 +30,7 @@ export const apps = [
       'Bad Artist is a drawing and guessing party game for game night, for family and friends of all ages and for holiday nights at the table. One player draws a secret word and everyone else shouts guesses. Nobody has to draw well. Four modes, five twists, and over 4,000 words, on iPhone, iPad, and iPhone Duo. Show it on a TV, or use the iPhone Duo outer screen as a second screen.',
     accent: '#F2542D',
     ...(BAD_ARTIST_LIVE
-      ? { appStoreUrl: 'https://apps.apple.com/app/id6840014426' }
+      ? { appStoreUrl: 'https://apps.apple.com/app/id6840088408' }
       : { comingSoon: true }),
     platforms: ['iPhone', 'iPad'],
     languages: ['English'],
