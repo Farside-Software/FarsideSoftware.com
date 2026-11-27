@@ -17,12 +17,12 @@ import opaliteShotA from '../assets/opalite/screens/02.webp';
 import opaliteShotB from '../assets/opalite/screens/03.webp';
 import opaliteShotC from '../assets/opalite/screens/04.webp';
 import AppIcon from '../components/AppIcon';
-// PLACEHOLDER: simulator captures (see src/pages/ScribbleNight.tsx).
-import nightShotA from '../assets/scribblenight/screens/01.webp';
-import nightShotB from '../assets/scribblenight/screens/02.webp';
-import nightShotC from '../assets/scribblenight/screens/03.webp';
+// PLACEHOLDER: simulator captures (see src/pages/BadArtist.tsx).
+import artistShotA from '../assets/badartist/screens/01.webp';
+import artistShotB from '../assets/badartist/screens/02.webp';
+import artistShotC from '../assets/badartist/screens/03.webp';
 
-const scribblenight = findApp('scribblenight')!;
+const badartist = findApp('badartist')!;
 const maestro = findApp('maestro')!;
 const opalite = findApp('opalite')!;
 
@@ -129,7 +129,7 @@ export default function Home() {
 
       {/* The catalog: two flagships at full size, then every app in one table. */}
       <div id="apps" className="scroll-mt-16">
-        <FlagshipBand app={scribblenight} kind="Party game" shots={[nightShotA, nightShotB, nightShotC]} className="bg-well" />
+        <FlagshipBand app={badartist} kind="Party game" shots={[artistShotA, artistShotB, artistShotC]} className="bg-well" />
         <FlagshipBand app={maestro} kind="Light show studio" shots={[maestroShot]} className="bg-page" />
         <FlagshipBand
           app={opalite}
@@ -147,7 +147,7 @@ export default function Home() {
                 Eight apps. One studio.
               </h2>
               <p className="mt-4 text-lg text-muted">
-                Each one started as a problem worth solving for ourselves. Six are on the App Store today. Scribble Night is coming soon to the App Store, and Backstamp is coming soon to the Mac App Store.
+                Each one started as a problem worth solving for ourselves. Six are on the App Store today. Bad Artist is coming soon to the App Store, and Backstamp is coming soon to the Mac App Store.
               </p>
             </div>
             <CatalogTable />

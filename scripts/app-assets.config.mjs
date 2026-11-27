@@ -132,14 +132,15 @@ export default [
     ],
   },
   {
-    app: 'scribblenight',
+    app: 'badartist',
     source: 'ScribbleNight',
     // The shipped Icon Composer file (Design/Icons holds the other drafts).
     iconComposer: 'ScribbleNight/AppIcon.icon',
     iconFromComposer: true,
-    // PLACEHOLDER: real simulator captures (iPhone, light) until the 1.0 store set exists.
-    // When Marketing/Duo Scribble launch/store-screenshots/final is ready, point these at it
-    // (for example '.../final/iphone-*', then ipad-, duo-) and re-run `npm run assets -- scribblenight`.
+    // PLACEHOLDER: night-look iPhone simulator captures (Marketing/Duo Scribble launch/store-screenshots/night-table/captures/iphone:
+    // 04-cards, 01-draw, 06-steal, 07-gameover, 05-home), converted by hand into src/assets/badartist/screens until the 1.0 store set exists.
+    // 05-home still shows the old title. When the final set is ready, point this at it and re-run `npm run assets -- badartist`.
+    // Do not run the sync for this app until it points at the new set: it would overwrite them with the old light captures.
     screens: [
       'docs/screenshots/iphone-light-home*',
       'docs/screenshots/hand4-up*',

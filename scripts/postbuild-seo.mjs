@@ -152,8 +152,10 @@ async function writeGoPages() {
  * pair here when a page is renamed; the old path never goes in the sitemap.
  */
 const MOVED = [
-  ['/duoscribble', '/scribblenight'],
-  ['/go/duoscribble', '/go/scribblenight'],
+  ['/duoscribble', '/badartist'],
+  ['/scribblenight', '/badartist'],
+  ['/go/duoscribble', '/go/badartist'],
+  ['/go/scribblenight', '/go/badartist'],
 ];
 
 async function writeMovedPages() {

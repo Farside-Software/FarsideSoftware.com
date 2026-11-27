@@ -8,7 +8,7 @@ import { useRouteMeta } from '../hooks';
 import { apps } from '../data/apps';
 import { CONTACT_EMAIL } from '../config/site';
 import AppIcon from '../components/AppIcon';
-import { PACKS_FREE, PACKS_TOTAL } from '../config/scribblenight';
+import { PACKS_FREE, PACKS_TOTAL } from '../config/badartist';
 
 interface Faq {
   q: string;
@@ -31,18 +31,26 @@ const common: Faq[] = [
 ];
 
 const perApp: Record<string, Faq[]> = {
-  scribblenight: [
+  badartist: [
     {
-      q: 'Which devices does Scribble Night run on?',
+      q: 'Do I need to be able to draw?',
+      a: 'No. Bad Artist is made for people who cannot, and the guessing is better when the drawings are bad. If a drawing is hopeless, the artist can tap Skip.',
+    },
+    {
+      q: 'How do I switch between the dark and bright look?',
+      a: 'Bad Artist opens in the dark Night Table look. To switch to the bright Paper look, open Setup.',
+    },
+    {
+      q: 'Which devices does Bad Artist run on?',
       a: 'iPhone, iPad, and iPhone Duo, with iOS 27.1 or later. It also plays on a TV through AirPlay or a cable.',
     },
     {
       q: 'How does two-screen play work on iPhone Duo?',
-      a: 'Stand the iPhone Duo half-open like a laptop. The artist draws on the inside while the drawing shows live on the outer screen for everyone else. iOS shows the outer screen only while the camera is running, so Scribble Night asks to use the camera for this. It records video only, with no microphone.',
+      a: 'Stand the iPhone Duo half-open like a laptop. The artist draws on the inside while the drawing shows live on the outer screen for everyone else. iOS shows the outer screen only while the camera is running, so Bad Artist asks to use the camera for this. It records video only, with no microphone.',
     },
     {
-      q: 'What is free, and what does Scribble Night Pro unlock?',
-      a: `All four modes (Free Play, Teams, Rush, and Streak) and all five twists are free, with ${PACKS_FREE} of the ${PACKS_TOTAL} word packs. Scribble Night Pro is a single $4.99 purchase, with no subscription and Family Sharing. It unlocks every pack, custom word lists, and future packs. To get it on another device, open the upgrade screen and tap Restore Purchases.`,
+      q: 'What is free, and what does Bad Artist Pro unlock?',
+      a: `All four modes (Free Play, Teams, Rush, and Streak) and all five twists are free, with ${PACKS_FREE} of the ${PACKS_TOTAL} word packs. Bad Artist Pro is a single $4.99 purchase, with no subscription and Family Sharing. It unlocks every pack, custom word lists, and future packs. To get it on another device, open the upgrade screen and tap Restore Purchases.`,
     },
     {
       q: 'How do I play online?',
@@ -50,7 +58,7 @@ const perApp: Record<string, Faq[]> = {
     },
     {
       q: 'How do I report a player?',
-      a: 'In an online game, choose Report on the player or the drawing and pick a reason: Offensive drawing, Harassment, Cheating, or Other. Reporting also blocks that player. The report opens an email to support@farsidesoftware.com, sent from your own address, and the developer reads it. If Mail is not set up, Scribble Night shows the address and a Share button.',
+      a: 'In an online game, choose Report on the player or the drawing and pick a reason: Offensive drawing, Harassment, Cheating, or Other. Reporting also blocks that player. The report opens an email to support@farsidesoftware.com, sent from your own address, and the developer reads it. If Mail is not set up, Bad Artist shows the address and a Share button.',
     },
     {
       q: 'Are my drawings or camera clips shared?',

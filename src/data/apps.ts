@@ -1,7 +1,7 @@
 import { apps as catalog, findApp as findCatalogApp } from './catalog.mjs';
 import type { CatalogApp, Promo } from './catalog.d.mts';
-import scribblenightIcon from '../assets/scribblenight/icon.png';
-import scribblenightIconDark from '../assets/scribblenight/icon-dark.png';
+import badartistIcon from '../assets/badartist/icon.png';
+import badartistIconDark from '../assets/badartist/icon-dark.png';
 import maestroIcon from '../assets/maestro/icon.png';
 import opaliteIcon from '../assets/opalite/icon.png';
 import setdeckIcon from '../assets/setdeck/icon.png';
@@ -20,7 +20,7 @@ import backstampIconDark from '../assets/backstamp/icon-dark.png';
 export type { CatalogApp, Promo, Testimonial } from './catalog.d.mts';
 
 const icons: Record<string, string> = {
-  scribblenight: scribblenightIcon,
+  badartist: badartistIcon,
   maestro: maestroIcon,
   opalite: opaliteIcon,
   setdeck: setdeckIcon,
@@ -32,7 +32,7 @@ const icons: Record<string, string> = {
 
 /** Each icon's dark appearance (shown while an icon is hovered). */
 const darkIcons: Record<string, string> = {
-  scribblenight: scribblenightIconDark,
+  badartist: badartistIconDark,
   maestro: maestroIconDark,
   opalite: opaliteIconDark,
   setdeck: setdeckIconDark,

@@ -16,7 +16,7 @@ const SetDeck = lazy(() => import('./pages/SetDeck'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Waffle = lazy(() => import('./pages/Waffle'));
 const Backstamp = lazy(() => import('./pages/Backstamp'));
-const ScribbleNight = lazy(() => import('./pages/ScribbleNight'));
+const BadArtist = lazy(() => import('./pages/BadArtist'));
 const Inktape = lazy(() => import('./pages/Inktape'));
 const Opalite = lazy(() => import('./pages/Opalite'));
 const V1Sports = lazy(() => import('./pages/V1Sports'));
@@ -103,10 +103,12 @@ export function AppShell() {
             <Route path="/mygra" element={<Mygra />} />
             <Route path="/stork" element={<Stork />} />
             <Route path="/waffle" element={<Waffle />} />
-            <Route path="/scribblenight" element={<ScribbleNight />} />
-            {/* Old address, renamed 2026-11-27. The built site also has static redirect pages (postbuild-seo.mjs). */}
-            <Route path="/duoscribble" element={<MovedTo to="/scribblenight" />} />
-            <Route path="/go/duoscribble" element={<MovedTo to="/go/scribblenight" />} />
+            <Route path="/badartist" element={<BadArtist />} />
+            {/* Old address, renamed twice, 2026-11-27. The built site also has static redirect pages (postbuild-seo.mjs). */}
+            <Route path="/duoscribble" element={<MovedTo to="/badartist" />} />
+            <Route path="/scribblenight" element={<MovedTo to="/badartist" />} />
+            <Route path="/go/duoscribble" element={<MovedTo to="/go/badartist" />} />
+            <Route path="/go/scribblenight" element={<MovedTo to="/go/badartist" />} />
             <Route path="/backstamp" element={<Backstamp />} />
             {/* Not linked from anywhere yet, and noindex (src/seo/routes.mjs). */}
             <Route path="/inktape" element={<Inktape />} />

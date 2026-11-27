@@ -13,30 +13,30 @@
 
 export const SITE_URL = 'https://farsidesoftware.com';
 
-// SCRIBBLE NIGHT RELEASE SWITCH: set this to true on the day the App Store listing goes
+// BAD ARTIST RELEASE SWITCH: set this to true on the day the App Store listing goes
 // live. That one change removes "Coming soon" everywhere and turns on the App Store
-// badges and /go/scribblenight. (Apple id 6840014426.)
-const SCRIBBLE_NIGHT_LIVE = false;
+// badges and /go/badartist. (Apple id 6840014426.)
+const BAD_ARTIST_LIVE = false;
 
 /** @type {import('./catalog.d.mts').CatalogApp[]} */
 export const apps = [
   {
-    slug: 'scribblenight',
-    name: 'Scribble Night',
-    storeName: 'Scribble Night: Draw & Guess',
+    slug: 'badartist',
+    name: 'Bad Artist',
+    storeName: 'Bad Artist: Draw & Guess',
     source: 'ScribbleNight',
-    job: 'The drawing and guessing party game for game night. One person draws, everyone else shouts guesses.',
+    job: 'Draw badly. Guess loudly. The drawing and guessing party game for game night.',
     description:
-      'Scribble Night is the drawing and guessing party game for game night, for family and friends of all ages and for holiday nights at the table. One player draws a secret word and everyone else shouts guesses. Four modes, five twists, and over 4,000 words, on iPhone, iPad, and iPhone Duo. Show it on a TV, or use the iPhone Duo outer screen as a second screen.',
+      'Bad Artist is a drawing and guessing party game for game night, for family and friends of all ages and for holiday nights at the table. One player draws a secret word and everyone else shouts guesses. Nobody has to draw well. Four modes, five twists, and over 4,000 words, on iPhone, iPad, and iPhone Duo. Show it on a TV, or use the iPhone Duo outer screen as a second screen.',
     accent: '#F2542D',
-    ...(SCRIBBLE_NIGHT_LIVE
+    ...(BAD_ARTIST_LIVE
       ? { appStoreUrl: 'https://apps.apple.com/app/id6840014426' }
       : { comingSoon: true }),
     platforms: ['iPhone', 'iPad'],
     languages: ['English'],
-    price: 'Free, Scribble Night Pro $4.99 one-time',
+    price: 'Free, Bad Artist Pro $4.99 one-time',
     priceDetail:
-      'All four modes and five twists are free, with 11 word packs, including Holidays & Celebrations. Scribble Night Pro unlocks every pack, custom word lists, and future packs for a single $4.99 purchase, with Family Sharing and no subscription.',
+      'All four modes and five twists are free, with 11 word packs, including Holidays & Celebrations. Bad Artist Pro unlocks every pack, custom word lists, and future packs for a single $4.99 purchase, with Family Sharing and no subscription.',
     category: 'GameApplication',
     offers: { price: '0', priceCurrency: 'USD' },
     testimonials: [],
