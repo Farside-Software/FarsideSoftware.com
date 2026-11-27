@@ -17,7 +17,12 @@ import opaliteShotA from '../assets/opalite/screens/02.webp';
 import opaliteShotB from '../assets/opalite/screens/03.webp';
 import opaliteShotC from '../assets/opalite/screens/04.webp';
 import AppIcon from '../components/AppIcon';
+// PLACEHOLDER: simulator captures (see src/pages/DuoScribble.tsx).
+import duoShotA from '../assets/duoscribble/screens/01.webp';
+import duoShotB from '../assets/duoscribble/screens/02.webp';
+import duoShotC from '../assets/duoscribble/screens/03.webp';
 
+const duoscribble = findApp('duoscribble')!;
 const maestro = findApp('maestro')!;
 const opalite = findApp('opalite')!;
 
@@ -74,7 +79,7 @@ export default function Home() {
               Independent apps for every Apple device<span className="text-signal">.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-              Private by design. Seven apps for iPhone, iPad, Mac, Apple Watch, Apple TV, and Vision Pro, built and
+              Private by design. Eight apps for iPhone, iPad, Mac, Apple Watch, Apple TV, and Vision Pro, built and
               supported by one person.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -93,7 +98,7 @@ export default function Home() {
               </GlassButton>
             </div>
             <ul className="mt-12 grid w-fit list-none grid-cols-4 gap-x-5 gap-y-4 p-0" aria-label="Apps">
-              {apps.slice(0, 7).map((app) => (
+              {apps.slice(0, 8).map((app) => (
                 <li key={app.slug}>
                   <Link
                     to={app.path}
@@ -109,18 +114,6 @@ export default function Home() {
                   </Link>
                 </li>
               ))}
-              {/* Eighth spot: what's next. */}
-              <li aria-label="More apps coming">
-                <div className="flex w-[60px] cursor-default flex-col items-center gap-2 text-xs font-semibold text-muted">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-14 w-14 items-center justify-center rounded-[15px] border border-line/20 bg-well text-2xl font-extrabold text-muted"
-                  >
-                    ?
-                  </span>
-                  Next
-                </div>
-              </li>
             </ul>
           </div>
 
@@ -136,6 +129,7 @@ export default function Home() {
 
       {/* The catalog: two flagships at full size, then every app in one table. */}
       <div id="apps" className="scroll-mt-16">
+        <FlagshipBand app={duoscribble} kind="Party game" shots={[duoShotA, duoShotB, duoShotC]} className="bg-well" />
         <FlagshipBand app={maestro} kind="Light show studio" shots={[maestroShot]} className="bg-page" />
         <FlagshipBand
           app={opalite}
@@ -150,10 +144,10 @@ export default function Home() {
             <div className="reveal mb-12 max-w-3xl">
               <p className={sectionEyebrow}>The catalog</p>
               <h2 id="catalog" className={`mt-4 ${sectionTitle}`}>
-                Seven apps. One studio.
+                Eight apps. One studio.
               </h2>
               <p className="mt-4 text-lg text-muted">
-                Each one started as a problem worth solving for ourselves. Six are on the App Store today, and Backstamp is coming soon to the Mac App Store.
+                Each one started as a problem worth solving for ourselves. Six are on the App Store today. Duo Scribble is coming soon to the App Store, and Backstamp is coming soon to the Mac App Store.
               </p>
             </div>
             <CatalogTable />

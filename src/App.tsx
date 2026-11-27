@@ -16,6 +16,7 @@ const SetDeck = lazy(() => import('./pages/SetDeck'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Waffle = lazy(() => import('./pages/Waffle'));
 const Backstamp = lazy(() => import('./pages/Backstamp'));
+const DuoScribble = lazy(() => import('./pages/DuoScribble'));
 const Inktape = lazy(() => import('./pages/Inktape'));
 const Opalite = lazy(() => import('./pages/Opalite'));
 const V1Sports = lazy(() => import('./pages/V1Sports'));
@@ -96,6 +97,7 @@ export function AppShell() {
             <Route path="/mygra" element={<Mygra />} />
             <Route path="/stork" element={<Stork />} />
             <Route path="/waffle" element={<Waffle />} />
+            <Route path="/duoscribble" element={<DuoScribble />} />
             <Route path="/backstamp" element={<Backstamp />} />
             {/* Not linked from anywhere yet, and noindex (src/seo/routes.mjs). */}
             <Route path="/inktape" element={<Inktape />} />

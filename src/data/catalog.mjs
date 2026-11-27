@@ -13,8 +13,34 @@
 
 export const SITE_URL = 'https://farsidesoftware.com';
 
+// DUO SCRIBBLE RELEASE SWITCH: set this to true on the day the App Store listing goes
+// live. That one change removes "Coming soon" everywhere and turns on the App Store
+// badges and /go/duoscribble. (Apple id 6840014426.)
+const DUO_SCRIBBLE_LIVE = false;
+
 /** @type {import('./catalog.d.mts').CatalogApp[]} */
 export const apps = [
+  {
+    slug: 'duoscribble',
+    name: 'Duo Scribble',
+    storeName: 'Duo Scribble: Draw & Guess',
+    source: 'DuoScribble',
+    job: 'A draw-and-guess game for the holidays: one person draws, everyone else shouts guesses.',
+    description:
+      'Duo Scribble is a draw-and-guess party game for iPhone, iPad, and iPhone Duo. One player draws a secret word and everyone else shouts guesses. Four modes, five twists, and thousands of words. On iPhone Duo, the drawing shows live on the outer screen.',
+    accent: '#F2542D',
+    ...(DUO_SCRIBBLE_LIVE
+      ? { appStoreUrl: 'https://apps.apple.com/app/id6840014426' }
+      : { comingSoon: true }),
+    platforms: ['iPhone', 'iPad'],
+    languages: ['English'],
+    price: 'Free, Duo Scribble Pro $4.99 one-time',
+    priceDetail:
+      'All four modes and five twists are free, with 10 word packs. Duo Scribble Pro unlocks every pack, custom word lists, and future packs for a single $4.99 purchase, with Family Sharing and no subscription.',
+    category: 'GameApplication',
+    offers: { price: '0', priceCurrency: 'USD' },
+    testimonials: [],
+  },
   {
     slug: 'maestro',
     name: 'Maestro',

@@ -131,4 +131,21 @@ export default [
       'Marketing/Inktape 1.0/store-screenshots/final/duo-*',
     ],
   },
+  {
+    app: 'duoscribble',
+    source: 'DuoScribble',
+    // The shipped Icon Composer file (Design/Icons holds the other drafts).
+    iconComposer: 'DuoScribble/AppIcon.icon',
+    iconFromComposer: true,
+    // PLACEHOLDER: real simulator captures (iPhone, light) until the 1.0 store set exists.
+    // When Marketing/DuoScribble 1.0/store-screenshots/final is ready, point these at it
+    // (for example '.../final/iphone-*', then ipad-, duo-) and re-run `npm run assets -- duoscribble`.
+    screens: [
+      'docs/screenshots/iphone-light-home*',
+      'docs/screenshots/hand4-up*',
+      'docs/screenshots/iphone-light-draw*',
+      'docs/screenshots/iphone-light-result*',
+      'docs/screenshots/iphone-light-gameover*',
+    ],
+  },
 ];

@@ -6,6 +6,7 @@ import { appStoreLink, siteChannel } from '../../utils/appStore';
 import { accentText } from '../../theme/contrast';
 import AppStoreBadge from '../AppStoreBadge';
 import AppIcon from '../AppIcon';
+import ComingSoonBadge from '../ComingSoonBadge';
 
 interface FlagshipBandProps {
   app: SiteApp;
@@ -47,6 +48,7 @@ export default function FlagshipBand({ app, kind, shots, reverse = false, classN
           </p>
           <p className="mt-1 text-sm text-muted">{app.platforms.join(' · ')}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            {app.comingSoon && <ComingSoonBadge store={app.platforms.includes('Mac') && !app.platforms.includes('iPhone') ? 'Mac App Store' : 'App Store'} />}
             {storeLinkOf(app) && (
               <AppStoreBadge href={appStoreLink(storeLinkOf(app)!.url, siteChannel('home'))} appName={app.name} store={storeLinkOf(app)!.store} />
             )}

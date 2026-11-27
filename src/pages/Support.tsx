@@ -8,6 +8,7 @@ import { useRouteMeta } from '../hooks';
 import { apps } from '../data/apps';
 import { CONTACT_EMAIL } from '../config/site';
 import AppIcon from '../components/AppIcon';
+import { PACKS_FREE, PACKS_TOTAL } from '../config/duoscribble';
 
 interface Faq {
   q: string;
@@ -30,6 +31,32 @@ const common: Faq[] = [
 ];
 
 const perApp: Record<string, Faq[]> = {
+  duoscribble: [
+    {
+      q: 'Which devices does Duo Scribble run on?',
+      a: 'iPhone, iPad, and iPhone Duo, with iOS 27.1 or later. It also plays on a TV through AirPlay or a cable.',
+    },
+    {
+      q: 'How does two-screen play work on iPhone Duo?',
+      a: 'Stand the iPhone Duo half-open like a laptop. The artist draws on the inside while the drawing shows live on the outer screen for everyone else. iOS shows the outer screen only while the camera is running, so Duo Scribble asks to use the camera for this. It records video only, with no microphone.',
+    },
+    {
+      q: 'What is free, and what does Duo Scribble Pro unlock?',
+      a: `All four modes (Free Play, Teams, Rush, and Streak) and all five twists are free, with ${PACKS_FREE} of the ${PACKS_TOTAL} word packs. Duo Scribble Pro is a single $4.99 purchase, with no subscription and Family Sharing. It unlocks every pack, custom word lists, and future packs. To get it on another device, open the upgrade screen and tap Restore Purchases.`,
+    },
+    {
+      q: 'How do I play online?',
+      a: 'Online play uses Game Center: make a room and share its code, join a quick game, or invite people on a FaceTime call with SharePlay. Online play has not been tested between real devices yet, so if a room will not connect, email the device models and what you saw. There is no free-text chat.',
+    },
+    {
+      q: 'How do I report a player?',
+      a: 'In an online game, choose Report on the player or the drawing and pick a reason: Offensive drawing, Harassment, Cheating, or Other. Reporting also blocks that player. The report opens an email to support@farsidesoftware.com, sent from your own address, and the developer reads it. If Mail is not set up, Duo Scribble shows the address and a Share button.',
+    },
+    {
+      q: 'Are my drawings or camera clips shared?',
+      a: 'No. Drawings stay on your device. Optional reaction clips also stay on the device unless you save them to Photos.',
+    },
+  ],
   maestro: [
     {
       q: 'The car will not play my show.',
