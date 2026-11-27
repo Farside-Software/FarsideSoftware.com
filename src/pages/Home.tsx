@@ -17,12 +17,12 @@ import opaliteShotA from '../assets/opalite/screens/02.webp';
 import opaliteShotB from '../assets/opalite/screens/03.webp';
 import opaliteShotC from '../assets/opalite/screens/04.webp';
 import AppIcon from '../components/AppIcon';
-// PLACEHOLDER: simulator captures (see src/pages/DuoScribble.tsx).
-import duoShotA from '../assets/duoscribble/screens/01.webp';
-import duoShotB from '../assets/duoscribble/screens/02.webp';
-import duoShotC from '../assets/duoscribble/screens/03.webp';
+// PLACEHOLDER: simulator captures (see src/pages/ScribbleNight.tsx).
+import nightShotA from '../assets/scribblenight/screens/01.webp';
+import nightShotB from '../assets/scribblenight/screens/02.webp';
+import nightShotC from '../assets/scribblenight/screens/03.webp';
 
-const duoscribble = findApp('duoscribble')!;
+const scribblenight = findApp('scribblenight')!;
 const maestro = findApp('maestro')!;
 const opalite = findApp('opalite')!;
 
@@ -129,7 +129,7 @@ export default function Home() {
 
       {/* The catalog: two flagships at full size, then every app in one table. */}
       <div id="apps" className="scroll-mt-16">
-        <FlagshipBand app={duoscribble} kind="Party game" shots={[duoShotA, duoShotB, duoShotC]} className="bg-well" />
+        <FlagshipBand app={scribblenight} kind="Party game" shots={[nightShotA, nightShotB, nightShotC]} className="bg-well" />
         <FlagshipBand app={maestro} kind="Light show studio" shots={[maestroShot]} className="bg-page" />
         <FlagshipBand
           app={opalite}
@@ -147,7 +147,7 @@ export default function Home() {
                 Eight apps. One studio.
               </h2>
               <p className="mt-4 text-lg text-muted">
-                Each one started as a problem worth solving for ourselves. Six are on the App Store today. Duo Scribble is coming soon to the App Store, and Backstamp is coming soon to the Mac App Store.
+                Each one started as a problem worth solving for ourselves. Six are on the App Store today. Scribble Night is coming soon to the App Store, and Backstamp is coming soon to the Mac App Store.
               </p>
             </div>
             <CatalogTable />

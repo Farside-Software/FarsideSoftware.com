@@ -13,30 +13,30 @@
 
 export const SITE_URL = 'https://farsidesoftware.com';
 
-// DUO SCRIBBLE RELEASE SWITCH: set this to true on the day the App Store listing goes
+// SCRIBBLE NIGHT RELEASE SWITCH: set this to true on the day the App Store listing goes
 // live. That one change removes "Coming soon" everywhere and turns on the App Store
-// badges and /go/duoscribble. (Apple id 6840014426.)
-const DUO_SCRIBBLE_LIVE = false;
+// badges and /go/scribblenight. (Apple id 6840014426.)
+const SCRIBBLE_NIGHT_LIVE = false;
 
 /** @type {import('./catalog.d.mts').CatalogApp[]} */
 export const apps = [
   {
-    slug: 'duoscribble',
-    name: 'Duo Scribble',
-    storeName: 'Duo Scribble: Draw & Guess',
+    slug: 'scribblenight',
+    name: 'Scribble Night',
+    storeName: 'Scribble Night: Draw & Guess',
     source: 'DuoScribble',
-    job: 'A draw-and-guess game for the holidays: one person draws, everyone else shouts guesses.',
+    job: 'The drawing and guessing party game for game night. One person draws, everyone else shouts guesses.',
     description:
-      'Duo Scribble is a draw-and-guess party game for iPhone, iPad, and iPhone Duo. One player draws a secret word and everyone else shouts guesses. Four modes, five twists, and thousands of words. On iPhone Duo, the drawing shows live on the outer screen.',
+      'Scribble Night is the drawing and guessing party game for game night, for family and friends of all ages and for holiday nights at the table. One player draws a secret word and everyone else shouts guesses. Four modes, five twists, and over 4,000 words, on iPhone, iPad, and iPhone Duo. Show it on a TV, or use the iPhone Duo outer screen as a second screen.',
     accent: '#F2542D',
-    ...(DUO_SCRIBBLE_LIVE
+    ...(SCRIBBLE_NIGHT_LIVE
       ? { appStoreUrl: 'https://apps.apple.com/app/id6840014426' }
       : { comingSoon: true }),
     platforms: ['iPhone', 'iPad'],
     languages: ['English'],
-    price: 'Free, Duo Scribble Pro $4.99 one-time',
+    price: 'Free, Scribble Night Pro $4.99 one-time',
     priceDetail:
-      'All four modes and five twists are free, with 11 word packs, the holiday pack among them. Duo Scribble Pro unlocks every pack, custom word lists, and future packs for a single $4.99 purchase, with Family Sharing and no subscription.',
+      'All four modes and five twists are free, with 11 word packs, including Holidays & Celebrations. Scribble Night Pro unlocks every pack, custom word lists, and future packs for a single $4.99 purchase, with Family Sharing and no subscription.',
     category: 'GameApplication',
     offers: { price: '0', priceCurrency: 'USD' },
     testimonials: [],

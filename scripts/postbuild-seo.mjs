@@ -145,6 +145,49 @@ async function writeGoPages() {
   }
 }
 
+/**
+ * Static redirect pages for paths that moved. GitHub Pages cannot send HTTP
+ * redirects, so each old path gets a real page (HTTP 200) that forwards to the
+ * new one with a meta refresh and a script that keeps ?query and #hash. Add a
+ * pair here when a page is renamed; the old path never goes in the sitemap.
+ */
+const MOVED = [
+  ['/duoscribble', '/scribblenight'],
+  ['/go/duoscribble', '/go/scribblenight'],
+];
+
+async function writeMovedPages() {
+  for (const [from, to] of MOVED) {
+    const url = SITE_URL + to;
+    const html = [
+      '<!doctype html>',
+      '<html lang="en">',
+      '  <head>',
+      '    <meta charset="UTF-8" />',
+      '    <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+      '    <title>Moved | Farside Software</title>',
+      '    <meta name="robots" content="noindex" />',
+      `    <link rel="canonical" href="${escape(url)}" />`,
+      `    <meta http-equiv="refresh" content="0; url=${escape(to)}" />`,
+      `    <script>location.replace(${JSON.stringify(to).replace(/</g, '\\u003c')}+location.search+location.hash)</script>`,
+      '  </head>',
+      '  <body style="font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:4rem 1.5rem">',
+      `    <p>This page has moved. <a href="${escape(to)}">Continue to ${escape(to)}</a></p>`,
+      '  </body>',
+      '</html>',
+      '',
+    ].join('\n');
+    const file = path.join(DIST, `${from.replace(/^\//, '')}.html`);
+    await fs.mkdir(path.dirname(file), { recursive: true });
+    await fs.writeFile(file, html);
+    if (from.startsWith('/go/')) {
+      await fs.mkdir(file.replace(/\.html$/, ''), { recursive: true });
+      await fs.writeFile(path.join(file.replace(/\.html$/, ''), 'index.html'), html);
+    }
+    console.log(`  dist${from}.html -> ${to}`);
+  }
+}
+
 async function main() {
   const template = await fs.readFile(path.join(DIST, 'index.html'), 'utf8');
   const today = new Date().toISOString().slice(0, 10);
@@ -168,6 +211,7 @@ async function main() {
   }
 
   await writeGoPages();
+  await writeMovedPages();
 
   // SPA fallback: unknown URLs (for example /go/maestro) load the app shell.
   await fs.writeFile(path.join(DIST, '404.html'), render(template, defaultRoute, { noindex: true }));

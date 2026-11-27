@@ -17,14 +17,14 @@ interface AppPolicy {
 
 const policies: AppPolicy[] = [
   {
-    slug: 'duoscribble',
+    slug: 'scribblenight',
     stores: 'Your settings, custom word lists, and the last 40 finished drawings, all on your device. Drawings stay on the device.',
     frameworks: [
-      <>Camera: used only for Two-screen play on iPhone Duo, because iOS shows the outer screen only while the camera is running, and for optional reaction clips. Video only: Duo Scribble does not use the microphone. Reaction clips stay on your device unless you save them to Photos.</>,
+      <>Camera: used only for Two-screen play on iPhone Duo, because iOS shows the outer screen only while the camera is running, and for optional reaction clips. Video only: Scribble Night does not use the microphone. Reaction clips stay on your device unless you save them to Photos.</>,
       <>Online play goes through Apple&rsquo;s Game Center (rooms by code, Quick play, and SharePlay invitations on a FaceTime call) and is covered by Apple&rsquo;s privacy policy. There is no free-text chat, and players can report and block.</>,
-      <>Duo Scribble Pro is a one-time purchase handled by the App Store. We receive no personal purchase details beyond Apple&rsquo;s sales reports.</>,
+      <>Scribble Night Pro is a one-time purchase handled by the App Store. We receive no personal purchase details beyond Apple&rsquo;s sales reports.</>,
     ],
-    leaves: <>Nothing. Duo Scribble has no ads, no analytics, no tracking, and no account for local play, and we run no servers for the game. A report about online behavior reaches us only when you send it by email to {CONTACT_EMAIL}.</>,
+    leaves: <>Nothing. Scribble Night has no ads, no analytics, no tracking, and no account for local play, and we run no servers for the game. A report about online behavior reaches us only when you send it by email to {CONTACT_EMAIL}.</>,
   },
   {
     slug: 'maestro',

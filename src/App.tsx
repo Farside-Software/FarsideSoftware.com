@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import LoadingSpinner from './components/LoadingSpinner';
@@ -16,7 +16,7 @@ const SetDeck = lazy(() => import('./pages/SetDeck'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Waffle = lazy(() => import('./pages/Waffle'));
 const Backstamp = lazy(() => import('./pages/Backstamp'));
-const DuoScribble = lazy(() => import('./pages/DuoScribble'));
+const ScribbleNight = lazy(() => import('./pages/ScribbleNight'));
 const Inktape = lazy(() => import('./pages/Inktape'));
 const Opalite = lazy(() => import('./pages/Opalite'));
 const V1Sports = lazy(() => import('./pages/V1Sports'));
@@ -25,6 +25,12 @@ const Maestro = lazy(() => import('./pages/Maestro'));
 const OpaliteWeb = lazy(() => import('./pages/OpaliteWeb'));
 const Guides = lazy(() => import('./pages/Guides'));
 const Guide = lazy(() => import('./pages/Guide'));
+/** Forward an old path to its new one, keeping ?query and #hash. */
+function MovedTo({ to }: { to: string }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: to, search, hash }} replace />;
+}
+
 const Go = lazy(() => import('./pages/Go'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -97,7 +103,10 @@ export function AppShell() {
             <Route path="/mygra" element={<Mygra />} />
             <Route path="/stork" element={<Stork />} />
             <Route path="/waffle" element={<Waffle />} />
-            <Route path="/duoscribble" element={<DuoScribble />} />
+            <Route path="/scribblenight" element={<ScribbleNight />} />
+            {/* Old address, renamed 2026-11-27. The built site also has static redirect pages (postbuild-seo.mjs). */}
+            <Route path="/duoscribble" element={<MovedTo to="/scribblenight" />} />
+            <Route path="/go/duoscribble" element={<MovedTo to="/go/scribblenight" />} />
             <Route path="/backstamp" element={<Backstamp />} />
             {/* Not linked from anywhere yet, and noindex (src/seo/routes.mjs). */}
             <Route path="/inktape" element={<Inktape />} />

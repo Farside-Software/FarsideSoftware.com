@@ -12,7 +12,7 @@ import { appStoreLink, siteChannel } from '../utils/appStore';
 const SCREENSHOTS = [1, 2, 3];
 
 const companyBlurb =
-  LEGAL_NAME + ' is an independent app studio in Indiana, founded in 2025 by Nick Molargik. It builds native Swift and SwiftUI apps for iPhone, iPad, Mac, Apple Watch, Apple TV, and Vision Pro, each one started to solve a problem the founder ran into himself. The apps are private by design: most collect no data at all, sync through the user\'s own iCloud, and ship without analytics SDKs or ad networks. Six apps are on the App Store today: Maestro, Opalite, SetDeck, Mygra, Stork, and Waffle. Two more are coming soon: Duo Scribble, a draw-and-guess party game for iPhone, iPad, and iPhone Duo, and Backstamp, a Mac app that fixes photo dates.';
+  LEGAL_NAME + ' is an independent app studio in Indiana, founded in 2025 by Nick Molargik. It builds native Swift and SwiftUI apps for iPhone, iPad, Mac, Apple Watch, Apple TV, and Vision Pro, each one started to solve a problem the founder ran into himself. The apps are private by design: most collect no data at all, sync through the user\'s own iCloud, and ship without analytics SDKs or ad networks. Six apps are on the App Store today: Maestro, Opalite, SetDeck, Mygra, Stork, and Waffle. Two more are coming soon: Scribble Night, a drawing and guessing party game for game night on iPhone, iPad, and iPhone Duo, and Backstamp, a Mac app that fixes photo dates.';
 
 const founderLine =
   'Nick Molargik is a senior software engineer and the founder of ' + LEGAL_NAME + '. An electrical engineer by training, he has shipped mobile apps at Sweetwater, V1 Sports, and StreetIQ, and builds the studio\'s apps solo from concept to App Store.';
