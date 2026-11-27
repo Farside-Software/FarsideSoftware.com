@@ -133,9 +133,9 @@ export default [
   },
   {
     app: 'badartist',
-    source: 'ScribbleNight',
+    source: 'BadArtist',
     // The shipped Icon Composer file (Design/Icons holds the other drafts).
-    iconComposer: 'ScribbleNight/AppIcon.icon',
+    iconComposer: 'BadArtist/AppIcon.icon',
     iconFromComposer: true,
     // PLACEHOLDER: night-look iPhone simulator captures (Marketing/Duo Scribble launch/store-screenshots/night-table/captures/iphone:
     // 04-cards, 01-draw, 06-steal, 07-gameover, 05-home), converted by hand into src/assets/badartist/screens until the 1.0 store set exists.

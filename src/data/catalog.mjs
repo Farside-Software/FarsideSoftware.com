@@ -24,7 +24,7 @@ export const apps = [
     slug: 'badartist',
     name: 'Bad Artist',
     storeName: 'Bad Artist: Draw & Guess',
-    source: 'ScribbleNight',
+    source: 'BadArtist',
     job: 'Draw badly. Guess loudly. The drawing and guessing party game for game night.',
     description:
       'Bad Artist is a drawing and guessing party game for game night, for family and friends of all ages and for holiday nights at the table. One player draws a secret word and everyone else shouts guesses. Nobody has to draw well. Four modes, five twists, and over 4,000 words, on iPhone, iPad, and iPhone Duo. Show it on a TV, or use the iPhone Duo outer screen as a second screen.',
