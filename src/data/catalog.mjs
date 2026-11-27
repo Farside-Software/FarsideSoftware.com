@@ -36,7 +36,7 @@ export const apps = [
     languages: ['English'],
     price: 'Free, Duo Scribble Pro $4.99 one-time',
     priceDetail:
-      'All four modes and five twists are free, with 10 word packs. Duo Scribble Pro unlocks every pack, custom word lists, and future packs for a single $4.99 purchase, with Family Sharing and no subscription.',
+      'All four modes and five twists are free, with 11 word packs, the holiday pack among them. Duo Scribble Pro unlocks every pack, custom word lists, and future packs for a single $4.99 purchase, with Family Sharing and no subscription.',
     category: 'GameApplication',
     offers: { price: '0', priceCurrency: 'USD' },
     testimonials: [],
