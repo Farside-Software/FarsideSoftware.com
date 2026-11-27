@@ -133,12 +133,12 @@ export default [
   },
   {
     app: 'scribblenight',
-    source: 'DuoScribble',
+    source: 'ScribbleNight',
     // The shipped Icon Composer file (Design/Icons holds the other drafts).
-    iconComposer: 'DuoScribble/AppIcon.icon',
+    iconComposer: 'ScribbleNight/AppIcon.icon',
     iconFromComposer: true,
     // PLACEHOLDER: real simulator captures (iPhone, light) until the 1.0 store set exists.
-    // When Marketing/DuoScribble 1.0/store-screenshots/final is ready, point these at it
+    // When Marketing/Duo Scribble launch/store-screenshots/final is ready, point these at it
     // (for example '.../final/iphone-*', then ipad-, duo-) and re-run `npm run assets -- scribblenight`.
     screens: [
       'docs/screenshots/iphone-light-home*',

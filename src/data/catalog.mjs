@@ -24,7 +24,7 @@ export const apps = [
     slug: 'scribblenight',
     name: 'Scribble Night',
     storeName: 'Scribble Night: Draw & Guess',
-    source: 'DuoScribble',
+    source: 'ScribbleNight',
     job: 'The drawing and guessing party game for game night. One person draws, everyone else shouts guesses.',
     description:
       'Scribble Night is the drawing and guessing party game for game night, for family and friends of all ages and for holiday nights at the table. One player draws a secret word and everyone else shouts guesses. Four modes, five twists, and over 4,000 words, on iPhone, iPad, and iPhone Duo. Show it on a TV, or use the iPhone Duo outer screen as a second screen.',
