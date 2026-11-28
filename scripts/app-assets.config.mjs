@@ -137,10 +137,10 @@ export default [
     // The shipped Icon Composer file (Design/Icons holds the other drafts).
     iconComposer: 'BadArtist/AppIcon.icon',
     iconFromComposer: true,
-    // PLACEHOLDER: night-look iPhone simulator captures (Marketing/Duo Scribble launch/store-screenshots/night-table/captures/iphone:
-    // 04-cards, 01-draw, 06-steal, 07-gameover, 05-home), converted by hand into src/assets/badartist/screens until the 1.0 store set exists.
-    // 05-home still shows the old title. When the final set is ready, point this at it and re-run `npm run assets -- badartist`.
-    // Do not run the sync for this app until it points at the new set: it would overwrite them with the old light captures.
+    // PLACEHOLDER: Paper-look iPhone simulator captures (Marketing/Duo Scribble launch/store-screenshots/day-table/captures/iphone:
+    // 04-cards, 01-draw, 06-steal, 07-gameover, 05-home), converted by hand into src/assets/badartist/screens (1200 px tall WebP)
+    // until the 1.0 store set exists. The app follows the device's look again (Paper in light mode), so the site shows Paper.
+    // Do not run the sync for this app until `screens` points at the final set: it would overwrite them with older captures.
     screens: [
       'docs/screenshots/iphone-light-home*',
       'docs/screenshots/hand4-up*',
