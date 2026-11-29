@@ -17,7 +17,7 @@ import opaliteShotA from '../assets/opalite/screens/02.webp';
 import opaliteShotB from '../assets/opalite/screens/03.webp';
 import opaliteShotC from '../assets/opalite/screens/04.webp';
 import AppIcon from '../components/AppIcon';
-// PLACEHOLDER: simulator captures (see src/pages/BadArtist.tsx).
+// Paper-look captures, the same ones the Bad Artist page uses.
 import artistShotA from '../assets/badartist/screens/01.webp';
 import artistShotB from '../assets/badartist/screens/02.webp';
 import artistShotC from '../assets/badartist/screens/03.webp';
@@ -129,7 +129,7 @@ export default function Home() {
 
       {/* The catalog: two flagships at full size, then every app in one table. */}
       <div id="apps" className="scroll-mt-16">
-        <FlagshipBand app={badartist} kind="Party game" shots={[artistShotA, artistShotB, artistShotC]} className="bg-well" />
+        <FlagshipBand app={badartist} kind="Newest: a party game" shots={[artistShotA, artistShotB, artistShotC]} className="bg-well" />
         <FlagshipBand app={maestro} kind="Light show studio" shots={[maestroShot]} className="bg-page" />
         <FlagshipBand
           app={opalite}
