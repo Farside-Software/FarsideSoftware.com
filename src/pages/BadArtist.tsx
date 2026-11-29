@@ -42,23 +42,23 @@ export default function BadArtist() {
       about={{
         title: 'Nobody draws well. That is the game.',
         intro:
-          'One person draws a secret word on the phone. Everyone else shouts guesses out loud. When someone gets it, the artist taps Got It, and the phone moves on to the next person, who draws equally badly. No accounts and no setup, so a game starts in seconds, for kids and grandparents alike.',
+          'One person draws a secret word on the phone. Everyone else shouts guesses out loud. When someone gets it, the artist taps Got It, and the phone moves on to the next person, who draws equally badly. No accounts and no setup, so a game starts in seconds, and anyone old enough to hold a crayon can play.',
         sections: [
           {
             title: 'Four ways to play, all free',
-            body: 'Free Play takes turns with no scores. Teams is two to four teams, with an optional steal: when time runs out, the other teams get one guess. Rush is as many words as you can draw before the clock runs out. Streak is everyone against the clock together: it shrinks by 3 seconds with every word you get, and the first miss ends the game.',
+            body: 'Free Play takes turns with no scores. Teams is two to four teams, with an optional steal: when time runs out, the other teams get one guess. Rush is as many words as you can draw before the clock runs out. Streak is everyone against one shared clock: each word you get takes 3 seconds off the next turn’s timer, and the first miss ends the game.',
           },
           {
-            title: 'Pick the word you fear least',
-            body: 'Each turn the artist gets four word cards and chooses one. Stuck? Skip is right there. Five free twists make the drawings even worse: One Line, Vanishing Ink, Tiny Canvas, One Colour, and Blindfold (which needs a second screen, so the artist cannot see their own ink).',
+            title: 'Four words. Pick one.',
+            body: 'Each turn the artist gets four word cards and chooses one. Stuck? Skip is right there. Five free twists make the drawings even worse: One Line, Vanishing Ink, Tiny Canvas, One Colour, and Blindfold, where the artist’s own canvas stays blank and only the guessers see the drawing (on a TV or the Duo’s outer screen).',
           },
           {
             title: 'Words for every age',
             body: `${WORDS_LABEL} words in ${PACKS_TOTAL} packs, from Little Kids and Animals to Sayings. ${PACKS_FREE} packs are free. Write custom word lists for family in-jokes or a class vocabulary list with Bad Artist Pro.`,
           },
           {
-            title: 'Made for laughing at the pictures',
-            body: '24 colours, five brush sizes, undo and redo, and an eraser. Replay every drawing, save the funniest ones, and see your latest on a wall of masterpieces on the Home screen. After each turn the app adds a dry one-line remark.',
+            title: 'Replays, a wall and a remark',
+            body: '24 colours, five brush sizes, undo and redo, and an eraser. Replay every drawing, save the funniest ones, and see your latest drawings pinned to a wall on the Home screen. After each turn the app adds a dry one-line remark.',
           },
           {
             title: 'Light or dark, your call',
@@ -66,7 +66,7 @@ export default function BadArtist() {
           },
           {
             title: 'On a TV',
-            body: 'Put the drawing on a TV with AirPlay or an HDMI cable, because a bigger screen makes a bad drawing funnier. The TV shows the title, who is up, the drawing and the scores. The words stay on the phone.',
+            body: 'Put the guessers’ view on a TV with AirPlay or an HDMI cable: the drawing as it happens, who is up and the scores. The secret word stays on the phone.',
           },
           {
             title: 'Play online',
@@ -74,7 +74,7 @@ export default function BadArtist() {
           },
           {
             title: 'Private',
-            body: 'No ads, no analytics, and no tracking. Local play needs no account, and drawings stay on your device. The camera is used only for two-screen play on iPhone Duo, and records video only, with no microphone.',
+            body: 'No ads, no analytics, and no tracking. Local play needs no account, and drawings stay on your device. The camera is used only for two-screen play on iPhone Duo: the outer camera films the guessers’ faces for a reaction video, with no sound. A video stays on the phone and goes to Photos only if you save it. Nothing is uploaded.',
           },
           {
             title: 'Bad Artist Pro',
@@ -86,7 +86,7 @@ export default function BadArtist() {
           { icon: '🃏', title: 'Four word cards', description: 'The artist chooses from four cards each turn.' },
           { icon: '🖍️', title: 'Five twists', description: 'One Line, Vanishing Ink, Tiny Canvas, One Colour, and Blindfold.' },
           { icon: '📺', title: 'Play on a TV', description: 'Show the drawing through AirPlay or a cable.' },
-          { icon: '💻', title: 'Laptop mode on iPhone Duo', description: 'Draw on the inside while the drawing shows on the outer screen.' },
+          { icon: '💻', title: 'Laptop mode on iPhone Duo', description: 'On the folding iPhone Duo, draw on the inside while the room watches the outer screen.' },
           { icon: '🌐', title: 'Online with Game Center', description: 'Quick play, rooms by code, and SharePlay on a FaceTime call.' },
         ],
         footnote:

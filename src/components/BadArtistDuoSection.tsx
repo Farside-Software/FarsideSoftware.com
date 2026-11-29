@@ -20,7 +20,7 @@ export default function BadArtistDuoSection({ accentColor }: { accentColor: stri
             A laptop for bad drawings.
           </h2>
           <p className="mt-4 max-w-xl text-lg text-muted">
-            Open an iPhone Duo halfway and set it down like a laptop. The artist draws on the inside: the controls sit
+            iPhone Duo is the folding iPhone with a second screen on the outside. Open it halfway and set it down like a laptop. The artist draws on the inside: the controls sit
             on the upright half and the canvas lies on the flat half. The drawing shows live on the outer screen, which
             faces the room, so nobody has to lean over to guess.
           </p>
@@ -30,9 +30,10 @@ export default function BadArtistDuoSection({ accentColor }: { accentColor: stri
               itself. Prefer one screen? Tap “Or play on one screen”.
             </li>
             <li>
-              <strong className="text-ink">Reaction clips are your choice.</strong> Two-screen play uses the outer
-              camera and asks first. A clip of the guessers is offered after each turn, and it only goes to Photos if
-              you tap Save reaction video. To stop the offer, turn off Save reaction clips in Setup.
+              <strong className="text-ink">Reaction videos are your choice.</strong> In two-screen play, the outer
+              camera faces the guessers and films their faces while someone draws, with no sound. It asks before it
+              starts. After each turn you can tap Save reaction video to keep the moment in Photos; otherwise it stays
+              on the phone and nothing is uploaded. To stop the offer, turn off Save reaction clips in Setup.
             </li>
             <li>
               <strong className="text-ink">The same game on any screen.</strong> Without a Duo, the drawing can go to

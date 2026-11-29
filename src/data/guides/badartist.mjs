@@ -55,7 +55,7 @@ export default [
         h2: 'Hand over the phone',
         body: [
           'The first screen says Pass to and a name, or Pass to the next artist if you did not type names. The artist takes the phone and keeps the screen turned away from everyone else.',
-          'The artist taps Show my words. Four word cards turn over, and a line under them says “Tap a card to (try to) draw it”. Tap the card you fear least.',
+          'The artist taps Show my words. Four word cards turn over, and a line under them says “Tap a card to (try to) draw it”. Tap the word you want to draw.',
           'If all four cards are hopeless, the small deck beside them, labelled Deal again, deals four new words. It can be used once per turn.',
         ],
       },
@@ -78,7 +78,7 @@ export default [
         body: [
           'Everyone else shouts guesses. When someone gets it, the artist taps Got It. If the drawing is hopeless, tap Skip. If time runs out, the screen says Time’s up!',
           'The result screen shows the drawing and how long the guess took. Tap Replay to watch it being drawn again, Save to keep it, or Next to hand the phone to the next artist.',
-          'Finished drawings go on the wall of masterpieces on Home, which keeps your latest ones.',
+          'Finished drawings are pinned to the wall on Home, which keeps your latest ones.',
         ],
       },
       {
@@ -196,7 +196,7 @@ export default [
               'Free Play: take turns drawing. No scores, no end.',
               'Teams: teams take turns, with one point per word. You can have two to four teams. Use Add team, give each team a name, and optionally list its players.',
               'Rush: as many words as you can before time is up. Words keep coming. Every Got It adds 5 seconds and loads the next word, and each turn allows 2 skips. A Score by switch picks Player or Team.',
-              'Streak: everyone is on one side against the clock. The clock shrinks by 3 seconds after every correct guess, and the first miss ends the game. Streak keeps your best streak.',
+              'Streak: everyone is on one side against the clock. Each correct guess takes 3 seconds off the next turn’s timer, and the first miss ends the game. Streak keeps your best streak.',
             ],
           },
         ],
@@ -248,7 +248,7 @@ export default [
     faq: [
       { q: 'Are the modes free?', a: 'Yes. All four modes and all five twists are free. Bad Artist Pro adds more word packs and custom lists.' },
       { q: 'What is Rush?', a: 'Rush is as many words as you can draw before the clock runs out. Each correct guess adds 5 seconds and loads the next word, and each turn allows two skips.' },
-      { q: 'What is Streak?', a: 'Streak is everyone against the clock together. The clock shrinks by 3 seconds with every correct word, and the first miss ends it.' },
+      { q: 'What is Streak?', a: 'Streak is everyone against one shared clock. Each correct word takes 3 seconds off the next turn’s timer, and the first miss ends it.' },
       { q: 'Why is Blindfold missing?', a: 'Blindfold appears when a second display is connected, because only the audience can see the drawing. Connect a TV or use an iPhone Duo with two-screen play.' },
     ],
     related: ['badartist-play-your-first-game', 'badartist-play-online-with-friends'],
