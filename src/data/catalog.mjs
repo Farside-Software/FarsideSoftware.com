@@ -27,7 +27,7 @@ export const apps = [
     source: 'BadArtist',
     job: 'Draw badly. Guess loudly. The drawing and guessing party game for game night.',
     description:
-      'Bad Artist is a drawing and guessing party game for game night, for family and friends of all ages and for holiday nights at the table. One player draws a secret word and everyone else shouts guesses. Nobody has to draw well. Four modes, five twists, and over 4,000 words, on iPhone, iPad, and iPhone Duo. Show it on a TV, or use the iPhone Duo outer screen as a second screen.',
+      'Bad Artist is a drawing and guessing party game for game night, for family and friends of all ages. One player draws a secret word and everyone else shouts guesses. Nobody has to draw well. Four modes, five twists, and over 4,000 words, on iPhone, iPad, and iPhone Duo. Show it on a TV, or use the iPhone Duo outer screen as a second screen.',
     accent: '#F2542D',
     ...(BAD_ARTIST_LIVE
       ? { appStoreUrl: 'https://apps.apple.com/app/id6840200981' }
@@ -36,7 +36,7 @@ export const apps = [
     languages: ['English'],
     price: 'Free, Bad Artist Pro $4.99 one-time',
     priceDetail:
-      'All four modes and five twists are free, with 11 word packs, including Holidays & Celebrations. Bad Artist Pro unlocks every pack, custom word lists, and future packs for a single $4.99 purchase, with Family Sharing and no subscription.',
+      'All four modes and five twists are free, with 11 word packs. Bad Artist Pro unlocks every pack, custom word lists, and future packs for a single $4.99 purchase, with Family Sharing and no subscription.',
     category: 'GameApplication',
     offers: { price: '0', priceCurrency: 'USD' },
     testimonials: [],

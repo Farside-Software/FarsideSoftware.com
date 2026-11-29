@@ -2,6 +2,7 @@ import AppShowcase from '../components/AppShowcase';
 import { screensFromGlob } from '../utils/screens';
 import { findApp } from '../data/apps';
 import { PACKS_FREE, PACKS_TOTAL, WORDS_LABEL } from '../config/badartist';
+import BadArtistDuoSection from '../components/BadArtistDuoSection';
 import icon from '../assets/badartist/icon.png';
 
 // Bad Artist's AccentColor (tomato).
@@ -9,10 +10,9 @@ const ACCENT_COLOR = '#F2542D';
 
 const app = findApp('badartist')!;
 
-// PLACEHOLDER screenshots: real iPhone simulator captures from
-// Apps/DuoScribble/docs/screenshots (the Apps folder keeps its old name), imported by `npm run assets -- badartist`
-// (see scripts/app-assets.config.mjs). Replace them with the 1.0 store set by
-// pointing that config entry at the final folder and re-running the script.
+// Paper-look iPhone captures (the app follows the device: Paper in light mode), 1200 px tall WebP in
+// src/assets/badartist/screens. The sync script's entry for this app is held back on purpose (see
+// scripts/app-assets.config.mjs), so do not run it for badartist.
 const screens = screensFromGlob(
   import.meta.glob('../assets/badartist/screens/*', { eager: true, import: 'default' })
 );
@@ -22,83 +22,72 @@ export default function BadArtist() {
     <AppShowcase
       name="Bad Artist"
       heading="Bad Artist"
-      tagline="Draw badly. Guess loudly. The drawing and guessing party game for game night, for family and friends of all ages."
+      tagline="Draw badly. Guess loudly. The party game where nobody can draw, and that is the fun."
       icon={icon}
       accentColor={ACCENT_COLOR}
       app={app}
       comingSoonStore="App Store"
       requirements={['iOS 27.1 or later', 'iPhone, iPad, and iPhone Duo', 'No account needed']}
       screens={screens}
+      preview={{
+        src: '/video/badartist-preview.mp4',
+        poster: '/video/badartist-preview-poster.webp',
+        width: 886,
+        height: 1920,
+        caption:
+          'A quick tour of Bad Artist: pick a word card, draw it badly, tap Got It when someone guesses, and watch the replay.',
+      }}
+      afterScreens={<BadArtistDuoSection accentColor={ACCENT_COLOR} />}
       heroPills={['Free Play', 'Teams', 'Rush', 'Streak']}
       about={{
         title: 'Nobody draws well. That is the game.',
         intro:
-          'Bad Artist is a drawing and guessing party game for game night, for family and friends of all ages. One person draws a secret word and everyone else shouts guesses. Nobody has to draw well, and most people at the table cannot, which is most of the fun. It suits holiday nights too, with a free Holidays & Celebrations pack. No sign-in and no setup, so a game can start in a few seconds.',
+          'One person draws a secret word on the phone. Everyone else shouts guesses out loud. When someone gets it, the artist taps Got It, and the phone moves on to the next person, who draws equally badly. No accounts and no setup, so a game starts in seconds, for kids and grandparents alike.',
         sections: [
           {
-            title: 'Four ways to play',
-            body: 'Free Play takes turns with no scores, which is kind to every drawing. Teams plays two to four teams. Rush is as many words as you can draw before time runs out. Streak is everyone against the clock: it shrinks with every correct word, and the first miss ends the game. All four modes are free.',
+            title: 'Four ways to play, all free',
+            body: 'Free Play takes turns with no scores. Teams is two to four teams, with an optional steal: when time runs out, the other teams get one guess. Rush is as many words as you can draw before the clock runs out. Streak is everyone against the clock together: it shrinks by 3 seconds with every word you get, and the first miss ends the game.',
           },
           {
             title: 'Pick the word you fear least',
-            body: 'Each turn the artist gets four word cards and chooses one, so nobody is stuck with a word they cannot draw. When the drawing is hopeless, Skip is right there. Five twists change how a round plays, and all of them are free.',
+            body: 'Each turn the artist gets four word cards and chooses one. Stuck? Skip is right there. Five free twists make the drawings even worse: One Line, Vanishing Ink, Tiny Canvas, One Colour, and Blindfold (which needs a second screen, so the artist cannot see their own ink).',
           },
           {
-            title: 'Words for everyone',
-            body: `${WORDS_LABEL} words in ${PACKS_TOTAL} packs, all waiting to be drawn badly. ${PACKS_FREE} packs are free, including Holidays & Celebrations.`,
+            title: 'Words for every age',
+            body: `${WORDS_LABEL} words in ${PACKS_TOTAL} packs, from Little Kids and Animals to Sayings. ${PACKS_FREE} packs are free. Write custom word lists for family in-jokes or a class vocabulary list with Bad Artist Pro.`,
           },
           {
-            title: 'Night Table, or Paper',
-            body: 'Bad Artist opens in a dark look called Night Table, made for a room with the lights turned down. If you want a bright page, switch to the Paper look in Setup.',
+            title: 'Made for laughing at the pictures',
+            body: '24 colours, five brush sizes, undo and redo, and an eraser. Replay every drawing, save the funniest ones, and see your latest on a wall of masterpieces on the Home screen. After each turn the app adds a dry one-line remark.',
           },
           {
-            title: 'On a TV, or on a second screen',
-            body: 'Show the drawing on a TV through AirPlay or a cable, because a bigger screen makes a bad drawing funnier. On an iPhone Duo, stand it half-open like a laptop: the artist draws on the inside while the drawing shows live on the outer screen, so everyone else sees it without reaching over. Bad Artist also plays fine on a single screen.',
+            title: 'Light or dark, your call',
+            body: 'Bad Artist follows your device: a bright paper-and-marker look in light mode, and a dark evening table in dark mode. To pin one, open Setup, then Extras, and choose a Look.',
+          },
+          {
+            title: 'On a TV',
+            body: 'Put the drawing on a TV with AirPlay or an HDMI cable, because a bigger screen makes a bad drawing funnier. The TV shows the title, who is up, the drawing and the scores. The words stay on the phone.',
           },
           {
             title: 'Play online',
-            body: 'Online play uses Game Center. Make a room and share its code, join a quick game, or invite people on a FaceTime call with SharePlay. There is no free-text chat, and players can report and block. Online play has not been tested between real devices yet.',
+            body: 'Play with people who are not in the room through Game Center. Tap Quick play to be matched with other players, or Create a room and share its code with friends. On a FaceTime call, invite everyone with SharePlay. There is no free-text chat.',
           },
           {
             title: 'Private',
-            body: 'No ads, no analytics, no tracking, and no account for local play. Drawings stay on your device. Bad Artist uses the camera only for two-screen play on iPhone Duo and for optional reaction clips, and records video only, with no microphone.',
+            body: 'No ads, no analytics, and no tracking. Local play needs no account, and drawings stay on your device. The camera is used only for two-screen play on iPhone Duo, and records video only, with no microphone.',
           },
           {
             title: 'Bad Artist Pro',
-            body: 'One purchase of $4.99 unlocks every word pack, custom word lists, and future packs. No subscription, and Family Sharing is included.',
+            body: 'One purchase of $4.99 unlocks the other word packs, custom word lists, and future packs. No subscription, and Family Sharing is included.',
           },
         ],
         features: [
-          {
-            icon: '🎲',
-            title: 'Four modes',
-            description: 'Free Play, Teams, Rush, and Streak. All free.',
-          },
-          {
-            icon: '🃏',
-            title: 'Four word cards',
-            description: 'The artist chooses from four cards each turn.',
-          },
-          {
-            icon: '🖍️',
-            title: 'Five twists',
-            description: 'Change how a round plays. All five are free.',
-          },
-          {
-            icon: '📺',
-            title: 'Play on a TV',
-            description: 'Show the drawing on a TV through AirPlay or a cable.',
-          },
-          {
-            icon: '📱',
-            title: 'Second screen on iPhone Duo',
-            description: 'Draw on the inside while the drawing shows live on the outer screen.',
-          },
-          {
-            icon: '🌐',
-            title: 'Online with Game Center',
-            description: 'Rooms by code, quick play, and SharePlay invitations on a FaceTime call.',
-          },
+          { icon: '🎲', title: 'Four modes', description: 'Free Play, Teams, Rush, and Streak. All free.' },
+          { icon: '🃏', title: 'Four word cards', description: 'The artist chooses from four cards each turn.' },
+          { icon: '🖍️', title: 'Five twists', description: 'One Line, Vanishing Ink, Tiny Canvas, One Colour, and Blindfold.' },
+          { icon: '📺', title: 'Play on a TV', description: 'Show the drawing through AirPlay or a cable.' },
+          { icon: '💻', title: 'Laptop mode on iPhone Duo', description: 'Draw on the inside while the drawing shows on the outer screen.' },
+          { icon: '🌐', title: 'Online with Game Center', description: 'Quick play, rooms by code, and SharePlay on a FaceTime call.' },
         ],
         footnote:
           'Bad Artist needs iOS 27.1 or later on iPhone, iPad, or iPhone Duo. It is free to play, with an optional one-time $4.99 Bad Artist Pro.',

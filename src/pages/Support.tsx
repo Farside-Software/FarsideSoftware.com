@@ -38,7 +38,7 @@ const perApp: Record<string, Faq[]> = {
     },
     {
       q: 'How do I switch between the dark and bright look?',
-      a: 'Bad Artist opens in the dark Night Table look. To switch to the bright Paper look, open Setup.',
+      a: 'Bad Artist follows your device: the bright Paper look in light mode and the dark Night Table look in dark mode. To pin one, open Setup, tap Extras, and choose a Look: Match system, Paper, or Night.',
     },
     {
       q: 'Which devices does Bad Artist run on?',
