@@ -24,39 +24,21 @@ export default function BadArtistDuoSection({ accentColor }: { accentColor: stri
             on the upright half and the canvas lies on the flat half. The drawing shows live on the outer screen, which
             faces the room, so nobody has to lean over to guess.
           </p>
-          <img
-            src={duoDraw}
-            width={1600}
-            height={900}
-            loading="lazy"
-            decoding="async"
-            alt="An iPhone Duo standing half open like a laptop. The upright half shows the colours, brush sizes, Skip and Got It, and the flat half holds a drawing of a hot air balloon."
-            className="mt-8 h-auto w-full max-w-2xl"
-          />
           <ul className="mt-8 max-w-xl list-none space-y-3 p-0 text-muted">
             <li>
               <strong className="text-ink">No tap needed.</strong> Bad Artist notices the laptop pose and starts by
-              itself. Prefer one screen? Choose Or play on one screen.
+              itself. Prefer one screen? Tap “Or play on one screen”.
             </li>
             <li>
               <strong className="text-ink">Reaction clips are your choice.</strong> Two-screen play uses the outer
               camera and asks first. A clip of the guessers is offered after each turn, and it only goes to Photos if
-              you tap the video button, named Save reaction video. Setup has a Save reaction clips switch to turn the offer off.
+              you tap Save reaction video. To stop the offer, turn off Save reaction clips in Setup.
             </li>
             <li>
               <strong className="text-ink">The same game on any screen.</strong> Without a Duo, the drawing can go to
               a TV, or the whole game can stay on one phone.
             </li>
           </ul>
-          <img
-            src={duoRear}
-            width={1400}
-            height={788}
-            loading="lazy"
-            decoding="async"
-            alt="The same iPhone Duo seen from behind, with the drawing of the hot air balloon showing on the outer screen."
-            className="mt-8 h-auto w-full max-w-md"
-          />
         </div>
         <figure className="m-0 flex flex-col items-center lg:col-span-5">
           <AppPreviewVideo
@@ -71,6 +53,32 @@ export default function BadArtistDuoSection({ accentColor }: { accentColor: stri
           />
           <figcaption className="mt-3 text-sm text-muted">Unfold, draw, turn it to the room. Tap to play.</figcaption>
         </figure>
+        <div className="grid gap-8 sm:grid-cols-2 lg:col-span-12">
+          <figure className="m-0">
+            <img
+              src={duoDraw}
+              width={1600}
+              height={900}
+              loading="lazy"
+              decoding="async"
+              alt="An iPhone Duo standing half open like a laptop. The upright half shows the colours, brush sizes, Skip and Got It, and the flat half holds a drawing of a hot air balloon."
+              className="h-auto w-full"
+            />
+            <figcaption className="mt-2 text-sm text-muted">The artist’s side: controls up top, canvas below.</figcaption>
+          </figure>
+          <figure className="m-0">
+            <img
+              src={duoRear}
+              width={1400}
+              height={788}
+              loading="lazy"
+              decoding="async"
+              alt="The same iPhone Duo seen from behind, with the drawing of the hot air balloon showing on the outer screen."
+              className="h-auto w-full"
+            />
+            <figcaption className="mt-2 text-sm text-muted">The room’s side: the drawing, live on the outer screen.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
