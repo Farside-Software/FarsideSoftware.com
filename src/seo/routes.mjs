@@ -125,7 +125,7 @@ const guideRoutes = [
     path: '/guides',
     title: `Guides: how-tos for every app${SUFFIX}`,
     description:
-      'Plain-language how-tos for Maestro, Opalite, SetDeck, Mygra, Stork, and Waffle: Tesla light shows, color and accessibility, training logs, migraine journals, delivery logs, and grid browsing on iPad.',
+      'Plain-language how-tos for Maestro, Opalite, SetDeck, Mygra, Stork, Waffle, Backstamp, and Bad Artist: Tesla light shows, color and accessibility, training logs, migraine journals, delivery logs, grid browsing on iPad, photo dates, and the drawing and guessing party game.',
     ogImage: '/og/default.png',
     changefreq: 'monthly',
     priority: 0.8,
