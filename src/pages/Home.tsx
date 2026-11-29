@@ -147,7 +147,7 @@ export default function Home() {
                 Eight apps. One studio.
               </h2>
               <p className="mt-4 text-lg text-muted">
-                Each one started as a problem worth solving for ourselves. Six are on the App Store today. Bad Artist is coming soon to the App Store, and Backstamp is coming soon to the Mac App Store.
+                Each one started as a problem worth solving for ourselves. Six apps are on the App Store, Backstamp is a small Mac utility for photo dates, and Bad Artist is coming soon.
               </p>
             </div>
             <CatalogTable />

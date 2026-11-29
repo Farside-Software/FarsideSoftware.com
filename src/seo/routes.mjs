@@ -16,7 +16,7 @@ const staticRoutes = [
     path: '/',
     title: 'Farside Software: Independent apps for every Apple device',
     description:
-      'Independent apps for iPhone, iPad, Mac, Apple Watch, Apple TV, and Vision Pro. Private by design: Maestro, Opalite, SetDeck, Mygra, Stork, and Waffle, with the drawing and guessing party game Bad Artist and Backstamp for the Mac coming soon.',
+      'Independent apps for iPhone, iPad, Mac, Apple Watch, Apple TV, and Vision Pro. Private by design: Maestro, Opalite, SetDeck, Mygra, Stork, Waffle, and Backstamp, with the drawing and guessing party game Bad Artist coming soon.',
     ogImage: DEFAULT_OG,
     changefreq: 'weekly',
     priority: 1.0,
@@ -80,6 +80,14 @@ const staticRoutes = [
     title: `Inktape: Audio Notebook for iPhone and iPad${SUFFIX}`,
     description:
       'Take short notes and let the recording keep the rest. Tap any word or note to hear that moment again. Transcribed on your device. No account, no subscription.',
+    ogImage: '/og/inktape.png',
+    noindex: true,
+  },
+  {
+    // Hidden tester sign-up: linked from nowhere, out of the sitemap, noindex.
+    path: '/inktape-beta',
+    title: `Test Inktape before release${SUFFIX}`,
+    description: 'Request an early TestFlight invite for Inktape, an audio notebook for iPhone and iPad.',
     ogImage: '/og/inktape.png',
     noindex: true,
   },
