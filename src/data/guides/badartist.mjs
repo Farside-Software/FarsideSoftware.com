@@ -22,9 +22,9 @@ export const app = {
   blurb: 'Bad Artist is a drawing and guessing party game for iPhone, iPad, and iPhone Duo. Free to play, no account.',
   button: 'See Bad Artist',
   notice: 'Bad Artist is an independent app from Farside Software.',
-  checked: 'Bad Artist 1.0 source',
-  checkedOn: 'November 28, 2026',
-  checkedIso: '2026-11-28',
+  checked: 'Bad Artist 1.0 source (build 18)',
+  checkedOn: 'November 29, 2026',
+  checkedIso: '2026-11-29',
 };
 
 export default [
@@ -54,7 +54,7 @@ export default [
       {
         h2: 'Hand over the phone',
         body: [
-          'The first screen says Pass to and a name, or Pass to the next artist if you did not type names. The artist takes the phone and keeps the screen turned away from everyone else.',
+          'On the first turn the heading says Pick the first word (Start the first word in Rush). On later turns it says Pass to, followed by a name, or Pass to the next artist if you did not type names. The artist takes the phone and keeps the screen turned away from everyone else.',
           'The artist taps Show my words. Four word cards turn over, and a line under them says “Tap a card to (try to) draw it”. Tap the word you want to draw.',
           'If all four cards are hopeless, the small deck beside them, labelled Deal again, deals four new words. It can be used once per turn.',
         ],
@@ -62,12 +62,13 @@ export default [
       {
         h2: 'Draw it',
         body: [
-          'A short Go! countdown runs, and then the clock starts. The artist draws with a finger or an Apple Pencil. The word is hidden on screen: touch and hold the bar that says Hold to peek at your word to look at it again.',
+          'A short Go! countdown runs, and then the clock starts. The artist draws with a finger or an Apple Pencil. The word is hidden on screen: tap the bar that says Tap to see your word to look at it. It hides the word again after about five seconds, or when you tap it a second time.',
           {
             ul: [
               'Colour: 24 marker colours.',
               'Brush size: five sizes.',
               'Icon buttons for Eraser, Undo, Redo, and Clear canvas. Those are the names VoiceOver reads.',
+              'A paint bucket button (VoiceOver reads Fill canvas) fills the whole canvas with the colour you picked. Undo takes the fill back. It is not offered under the One Line and One Colour twists, two optional rules you can switch on in Setup.',
               'The Pause button stops the clock.',
             ],
           },
@@ -263,43 +264,42 @@ export default [
     title: 'How to Play Bad Artist Online with Friends',
     h1: 'How to play Bad Artist online with friends',
     description:
-      'Play Bad Artist with people who are not in the room: Quick play, a private room with a code, or a SharePlay invitation on a FaceTime call.',
-    summary: 'Quick play, a room code for friends, and SharePlay on a FaceTime call.',
+      'Play Bad Artist with friends who are not in the room: send a SharePlay invitation through Messages, or start for everyone on a FaceTime call. Quick play finds other players.',
+    summary: 'Play with friends over SharePlay, from Messages or a FaceTime call, or try Quick play.',
     intro: [
-      'Online play lets people on different devices draw and guess together through Game Center. There is no free-text chat, and Bad Artist runs no server of its own.',
+      'Online play lets people on different devices draw and guess together. Friends play over SharePlay, the Apple feature for sharing an app through Messages or FaceTime. Quick play uses Game Center to match you with strangers. There is no free-text chat, and Bad Artist runs no server of its own.',
     ],
     sections: [
       {
         h2: 'Open Play online',
         body: [
-          'On Home, tap Play online, directly under Play. Bad Artist signs in to Game Center the first time you open it, so the screen shows Signing in to Game Center for a moment. If sign-in fails, tap Try again. Local play keeps working either way.',
+          'On Home, tap Play online, directly under Play. Quick play needs Game Center, so the screen shows Signing in to Game Center for a moment, and a Try Game Center again button if sign-in fails. Playing with friends does not need Game Center. Local play keeps working either way.',
+        ],
+      },
+      {
+        h2: 'Play with friends',
+        body: [
+          {
+            ol: [
+              'Tap Play with friends. The first time, Bad Artist asks for a name to show to friends. If you are signed in to Game Center, your Game Center name is used instead. You can change the name later in Setup, on the Extras tab, under Name in friend rooms.',
+              'The screen says Invite your friends. Tap Invite friends to send an invitation through Messages. A friend taps the invitation to join.',
+              'Everyone arrives in the Waiting room. Under Players you see who has joined. Under Rules the host picks the mode (Free Play, Teams, Rush, or Streak), Rounds, and the Turn timer. In Teams, the host also sets the number of teams.',
+              'The host taps Start. It says Waiting for a second player until at least two people are in.',
+            ],
+          },
+          'There are no room codes. Anyone in the invited Messages conversation or FaceTime call can join at any point, even in the middle of a game. A friend who leaves can come back by accepting the invitation again, and the game carries on if the host (the person who started it) leaves.',
+        ],
+      },
+      {
+        h2: 'Start from a FaceTime call',
+        body: [
+          'If you are already on a FaceTime call, the button reads Play with this FaceTime call. It starts the game for everyone on the call, and everyone gets an invitation. To bring in someone who was not on the call, or who missed it, tap Invite the FaceTime call in the Waiting room.',
         ],
       },
       {
         h2: 'Quick play with other players',
         body: [
           'Tap Quick play to draw and guess with players from anywhere: three rounds, 80 seconds a turn, no chat. The screen says Finding a game while it looks for other players. Tap Cancel to stop.',
-        ],
-      },
-      {
-        h2: 'Make a room for friends',
-        body: [
-          {
-            ol: [
-              'Under Play with friends, tap Create a room.',
-              'The screen shows Your room code, in the form ABC-DEF. Tap Copy or Share to send it to your friends.',
-              'Friends open Play online, type the code into the Room code field, and tap Join.',
-              'Everyone arrives in the Waiting room. Under Players you see who has joined. Under Rules the host picks the mode (Free Play, Teams, Rush, or Streak), Rounds, and the Turn timer. In Teams, the host also sets the number of teams.',
-              'The host taps Start. It says Waiting for a second player until at least two people are in.',
-            ],
-          },
-        ],
-      },
-      {
-        h2: 'Invite a FaceTime call with SharePlay',
-        body: [
-          'If you are on a FaceTime call, the Online menu shows Play with this FaceTime call, which creates a room and invites everyone on the call in one tap.',
-          'If you already made a room, tap Invite the FaceTime call, or Invite with SharePlay to send it through Messages or FaceTime. When it works, the button turns into Shared with the FaceTime call. A friend whose invitation does not connect can tap Type the code instead.',
         ],
       },
       {
@@ -311,15 +311,18 @@ export default [
       },
     ],
     steps: [
-      { name: 'Tap Play online', text: 'On Home, tap Play online and let Game Center sign in.' },
-      { name: 'Choose how to play', text: 'Tap Quick play, or tap Create a room to play with friends.' },
-      { name: 'Share the code', text: 'Tap Copy or Share on the room code, and friends enter it in Room code, then tap Join.' },
+      { name: 'Tap Play online', text: 'On Home, tap Play online.' },
+      { name: 'Tap Play with friends', text: 'Tap Play with friends, or Play with this FaceTime call if you are on a call.' },
+      { name: 'Invite friends', text: 'Tap Invite friends to send the invitation through Messages. Friends tap it to join, at any time.' },
       { name: 'Set the rules', text: 'In the Waiting room, the host picks the mode, Rounds, and Turn timer.' },
       { name: 'Tap Start', text: 'The host taps Start once a second player has joined.' },
     ],
     howTo: { name: 'How to play Bad Artist online with friends' },
     faq: [
-      { q: 'Do I need a Game Center account?', a: 'For online play, yes. Local play needs no account at all.' },
+      { q: 'Do I need a Game Center account?', a: 'Not to play with friends. Game Center is Apple’s built-in gaming account, and you only need to be signed in to it for Quick play. Friends are named by their Game Center name if they are signed in, and otherwise by a name they choose once. Quick play does need Game Center. Local play needs no account at all.' },
+      { q: 'Is there a room code?', a: 'No. Friends join through the SharePlay invitation in Messages, or from the FaceTime call.' },
+      { q: 'Can someone join after the game has started?', a: 'Yes. Anyone in the invited Messages conversation or FaceTime call can join at any point, and can leave and come back.' },
+      { q: 'What happens if the host leaves?', a: 'The game carries on with the people still in the room.' },
       { q: 'Is there chat?', a: 'No. Online play has no free-text chat. Players can send quick reaction stamps, and can report and block other players.' },
       { q: 'Can we pick Teams online?', a: 'Yes, in a room for friends. The host chooses Free Play, Teams, Rush, or Streak. Quick play uses a fixed three rounds of 80 seconds.' },
     ],

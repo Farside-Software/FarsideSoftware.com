@@ -58,7 +58,7 @@ export default function BadArtist() {
           },
           {
             title: 'Replays, a wall and a remark',
-            body: '24 colours, five brush sizes, undo and redo, and an eraser. Replay every drawing, save the funniest ones, and see your latest drawings pinned to a wall on the Home screen. After each turn the app adds a dry one-line remark.',
+            body: '24 colours, five brush sizes, a paint bucket, undo and redo, and an eraser. Replay every drawing, save the funniest ones, and see your latest drawings pinned to a wall on the Home screen. After each turn the app adds a dry one-line remark.',
           },
           {
             title: 'Light or dark, your call',
@@ -70,7 +70,7 @@ export default function BadArtist() {
           },
           {
             title: 'Play online',
-            body: 'Play with people who are not in the room through Game Center. Tap Quick play to be matched with other players, or Create a room and share its code with friends. On a FaceTime call, invite everyone with SharePlay. There is no free-text chat.',
+            body: 'Play with friends who are not in the room, using SharePlay, the Apple feature that lets people share an app over Messages or FaceTime. Tap Play with friends to send an invitation through Messages, or to start the game for everyone on a FaceTime call. Friends can join at any point, even mid-game, and the game carries on if the person who started it leaves. Quick play is separate: it matches you with strangers through Game Center. There is no free-text chat.',
           },
           {
             title: 'Private',
@@ -87,7 +87,7 @@ export default function BadArtist() {
           { icon: '🖍️', title: 'Five twists', description: 'One Line, Vanishing Ink, Tiny Canvas, One Colour, and Blindfold.' },
           { icon: '📺', title: 'Play on a TV', description: 'Show the drawing through AirPlay or a cable.' },
           { icon: '💻', title: 'Laptop mode on iPhone Duo', description: 'On the folding iPhone Duo, draw on the inside while the room watches the outer screen.' },
-          { icon: '🌐', title: 'Online with Game Center', description: 'Quick play, rooms by code, and SharePlay on a FaceTime call.' },
+          { icon: '🌐', title: 'Online with friends', description: 'Friends join from Messages or a FaceTime call at any time. Quick play matches you with strangers.' },
         ],
         footnote:
           'Bad Artist needs iOS 27.1 or later on iPhone, iPad, or iPhone Duo. It is free to play, with an optional one-time $4.99 Bad Artist Pro.',
