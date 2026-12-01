@@ -21,20 +21,20 @@ const IMAGE_EXT = /\.(png|jpe?g|webp)$/i;
 export async function writeScreenSizes() {
   for (const entry of await fs.readdir(ASSETS_DIR, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
-    const dir = path.join(ASSETS_DIR, entry.name, 'screens');
-    let files;
-    try {
-      files = (await fs.readdir(dir)).filter((f) => IMAGE_EXT.test(f)).sort();
-    } catch {
-      continue;
+    // "screens" plus any extra sets such as "screens-ipad".
+    const appDir = path.join(ASSETS_DIR, entry.name);
+    for (const sub of await fs.readdir(appDir, { withFileTypes: true })) {
+      if (!sub.isDirectory() || !/^screens(-.+)?$/.test(sub.name)) continue;
+      const dir = path.join(appDir, sub.name);
+      const files = (await fs.readdir(dir)).filter((f) => IMAGE_EXT.test(f)).sort();
+      const sizes = {};
+      for (const file of files) {
+        const { width, height } = await sharp(path.join(dir, file)).metadata();
+        sizes[file] = [width, height];
+      }
+      await fs.writeFile(path.join(dir, 'sizes.json'), `${JSON.stringify(sizes, null, 2)}\n`);
+      console.log(`  sizes.json  ${entry.name}/${sub.name} (${files.length} screens)`);
     }
-    const sizes = {};
-    for (const file of files) {
-      const { width, height } = await sharp(path.join(dir, file)).metadata();
-      sizes[file] = [width, height];
-    }
-    await fs.writeFile(path.join(dir, 'sizes.json'), `${JSON.stringify(sizes, null, 2)}\n`);
-    console.log(`  sizes.json  ${entry.name} (${files.length} screens)`);
   }
 }
 

@@ -4,12 +4,12 @@
  * built image URL, so callers can look up any URL that screensFromGlob gave
  * them.
  */
-const urls = import.meta.glob('../assets/*/screens/*.{webp,png,jpg,jpeg}', {
+const urls = import.meta.glob('../assets/*/screens*/*.{webp,png,jpg,jpeg}', {
   eager: true,
   import: 'default',
 }) as Record<string, string>;
 
-const manifests = import.meta.glob('../assets/*/screens/sizes.json', {
+const manifests = import.meta.glob('../assets/*/screens*/sizes.json', {
   eager: true,
   import: 'default',
 }) as Record<string, Record<string, [number, number]>>;

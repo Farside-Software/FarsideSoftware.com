@@ -115,6 +115,31 @@ async function syncScreens(app, source) {
     }
   }
   console.log(`  ${index} screenshots, ${kb(total)} total`);
+  await syncExtraScreens(app, source);
+}
+
+/**
+ * Extra screenshot sets (app.extraScreens: [{ name, files }]) become src/assets/<app>/screens-<name>/NN.webp, in the
+ * order `files` lists them (paths relative to the app source folder), at the same size and quality as the main set.
+ */
+async function syncExtraScreens(app, source) {
+  for (const set of app.extraScreens ?? []) {
+    const outDir = path.join(ASSETS_DIR, app.app, `screens-${set.name}`);
+    await fs.rm(outDir, { recursive: true, force: true });
+    await fs.mkdir(outDir, { recursive: true });
+    let total = 0;
+    for (const [i, file] of set.files.entries()) {
+      const out = path.join(outDir, `${String(i + 1).padStart(2, '0')}.webp`);
+      await sharp(path.join(source, file))
+        .resize({ height: SCREEN_MAX_HEIGHT, withoutEnlargement: true })
+        .webp({ quality: WEBP_QUALITY })
+        .toFile(out);
+      const { size } = await fs.stat(out);
+      total += size;
+      console.log(`  screens-${set.name} ${path.basename(out)}  ←  ${file}  (${kb(size)})`);
+    }
+    console.log(`  ${set.files.length} ${set.name} screenshots, ${kb(total)} total`);
+  }
 }
 
 /** Renders the Icon Composer file's Dark appearance with Xcode's ictool. */

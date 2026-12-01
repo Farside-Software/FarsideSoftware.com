@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import AppHero from './AppHero';
 import BuyBar from './BuyBar';
 import ScreensCarousel from './ScreensCarousel';
+import PlatformScreens, { type ScreenSet } from './PlatformScreens';
 import FeatureCard from './FeatureCard';
 import ScrollToTop from './ScrollToTop';
 import DownloadCTA from './DownloadCTA';
@@ -67,6 +68,15 @@ export interface AppShowcaseProps {
   requirements?: string[];
   /** Ordered screenshot URLs (see `screensFromGlob`). */
   screens: string[];
+  /** Alt text for `screens`, in order (used by the gallery). */
+  screensAlts?: string[];
+  /**
+   * More platforms' screenshot sets. When given, the gallery gets a segmented
+   * switch: `screens` is the first segment (named `screensLabel`), these follow.
+   */
+  extraScreenSets?: ScreenSet[];
+  /** Label of the `screens` segment when `extraScreenSets` is given. */
+  screensLabel?: string;
   /**
    * Hero screenshots: `pair` (two portrait, the default), `wide` (one
    * landscape), or `panorama` (two portrait screenshots that form one
@@ -132,6 +142,9 @@ export default function AppShowcase({
   webHref,
   requirements = [],
   screens,
+  screensAlts,
+  extraScreenSets,
+  screensLabel = 'iPhone',
   heroLayout = 'pair',
   screensClassName = 'bg-well',
   afterScreens,
@@ -180,7 +193,12 @@ export default function AppShowcase({
   // place; the gallery carries the rest, as long as that still leaves a
   // gallery worth scrolling.
   const lead = previewInHero || heroVideo ? 0 : heroLayout === 'wide' ? 1 : 2;
-  const gallery = screens.length - lead >= 3 ? screens.slice(lead) : screens;
+  const galleryFrom = screens.length - lead >= 3 ? lead : 0;
+  const gallery = screens.slice(galleryFrom);
+  const switchSets: ScreenSet[] | undefined =
+    extraScreenSets && extraScreenSets.length > 0 && !preview
+      ? [{ label: screensLabel, slides: gallery, alts: screensAlts?.slice(galleryFrom) }, ...extraScreenSets]
+      : undefined;
   const others = allApps.filter((other) => other.slug !== app?.slug);
   const howTos = app ? guidesIn(app.slug) : [];
   const howToBlurb = guideGroups.find((g) => g.id === app?.slug)?.blurb;
@@ -227,18 +245,31 @@ export default function AppShowcase({
 
       {(gallery.length > 0 || !!preview) && (
         <section aria-label={`${name} screenshots`} className={`${screensClassName} border-b border-line/10 py-14`}>
-          <ScreensCarousel
-            slides={gallery}
-            loaded={loaded}
-            offset={0}
-            markLoaded={markLoaded}
-            desktopRef={carouselRefDesktop}
-            mobileRef={carouselRefMobile}
-            altPrefix={name}
-            video={preview}
-            videoPlacement={previewInHero ? 'belowLg' : 'both'}
-            videoAccent={accentColor}
-          />
+          {switchSets ? (
+            <PlatformScreens
+              sets={switchSets}
+              name={name}
+              accentColor={accentColor}
+              loaded={loaded}
+              markLoaded={markLoaded}
+              desktopRef={carouselRefDesktop}
+              mobileRef={carouselRefMobile}
+            />
+          ) : (
+            <ScreensCarousel
+              slides={gallery}
+              alts={screensAlts?.slice(galleryFrom)}
+              loaded={loaded}
+              offset={0}
+              markLoaded={markLoaded}
+              desktopRef={carouselRefDesktop}
+              mobileRef={carouselRefMobile}
+              altPrefix={name}
+              video={preview}
+              videoPlacement={previewInHero ? 'belowLg' : 'both'}
+              videoAccent={accentColor}
+            />
+          )}
         </section>
       )}
 

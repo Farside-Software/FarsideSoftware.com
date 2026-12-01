@@ -1,5 +1,6 @@
 import AppShowcase from '../components/AppShowcase';
 import DevicePreviews, { type DevicePreviewTile } from '../components/DevicePreviews';
+import type { ScreenSet } from '../components/PlatformScreens';
 import { screensFromGlob } from '../utils/screens';
 import { findApp } from '../data/apps';
 import { PACKS_FREE, PACKS_TOTAL, WORDS_LABEL } from '../config/badartist';
@@ -43,13 +44,38 @@ const devicePreviews: DevicePreviewTile[] = [
   },
 ];
 
-// The final App Store iPhone 6.9 set (01-08, Paper look: the app follows the device, Paper in light mode), 1200 px tall
-// WebP in src/assets/badartist/screens. `npm run assets -- badartist` rebuilds them from Marketing/Duo Scribble launch/final/iphone-6.9
-// (see scripts/app-assets.config.mjs). Like the other app pages, the site shows the iPhone set only; the iPad and
-// iPhone Duo sets stay in final/ipad-13 and final/duo for the store.
+// The final App Store screenshot sets (01-08, Paper look: the app follows the device, Paper in light mode), 1200 px tall
+// WebP in src/assets/badartist/screens (iPhone 6.9), screens-ipad (iPad 13) and screens-duo (iPhone Duo; its order is
+// 01, 03, 02, 04-08). `npm run assets -- badartist` rebuilds all three from Marketing/Duo Scribble launch/final
+// (see scripts/app-assets.config.mjs). The gallery switches between them; the hero uses the video.
 const screens = screensFromGlob(
   import.meta.glob('../assets/badartist/screens/*', { eager: true, import: 'default' })
 );
+const ipadScreens = screensFromGlob(
+  import.meta.glob('../assets/badartist/screens-ipad/*', { eager: true, import: 'default' })
+);
+const duoScreens = screensFromGlob(
+  import.meta.glob('../assets/badartist/screens-duo/*', { eager: true, import: 'default' })
+);
+
+// Every set carries the same eight headlines. The Duo set swaps the TV and "Draw inside" shots, so it has its own list.
+const headlines = [
+  'Bad drawings, big laughs. Pass one phone and everyone shouts guesses.',
+  'Put it on the TV, by AirPlay or cable.',
+  'Draw inside, show outside, on a foldable iPhone.',
+  'Four words, pick one. Easy to hard.',
+  'Four ways to play: Free Play, Teams, Rush and Streak.',
+  'Race the other team. Two to four teams steal missed words.',
+  'Replay every drawing and save the funniest to Photos.',
+  'Over 4,000 things to draw. Eleven word packs are free.',
+];
+const alt = (device: string, list: string[]) => list.map((text) => `Bad Artist on ${device}: ${text}`);
+const duoHeadlines = [headlines[0], headlines[2], headlines[1], ...headlines.slice(3)];
+const screensAlts = alt('iPhone', headlines);
+const extraScreenSets: ScreenSet[] = [
+  { label: 'iPad', slides: ipadScreens, alts: alt('iPad', headlines) },
+  { label: 'iPhone Duo', slides: duoScreens, alts: alt('iPhone Duo', duoHeadlines) },
+];
 
 export default function BadArtist() {
   return (
@@ -62,6 +88,8 @@ export default function BadArtist() {
       app={app}
       requirements={['iOS 27.1 or later', 'iPhone, iPad, and iPhone Duo', 'No account needed']}
       screens={screens}
+      screensAlts={screensAlts}
+      extraScreenSets={extraScreenSets}
       // The 9:16 gameplay loop takes the hero. To swap in a newer cut, replace public/video/badartist-hero.mp4 and
       // badartist-hero-poster.webp (same 720x1280 size) and nothing else.
       heroVideo={{

@@ -14,6 +14,8 @@ interface ScreensCarouselProps {
   desktopWrapperClassName?: string;
   mobileWrapperClassName?: string;
   altPrefix?: string;
+  /** Alt text per slide; a slide without one falls back to "<altPrefix> screenshot N". */
+  alts?: string[];
   /** Preview video shown as the first slide; it never opens the lightbox. */
   video?: AppPreview;
   videoAccent?: string;
@@ -34,12 +36,14 @@ const ScreensCarousel: React.FC<ScreensCarouselProps> = ({
   desktopWrapperClassName,
   mobileWrapperClassName,
   altPrefix = 'Screenshot',
+  alts,
   video,
   videoAccent,
   videoPlacement = 'both',
 }) => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [lightboxLoaded, setLightboxLoaded] = useState(false);
+  const altFor = (idx: number) => alts?.[idx] ?? `${altPrefix} screenshot ${idx + 1}`;
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
 
@@ -153,7 +157,7 @@ const ScreensCarousel: React.FC<ScreensCarouselProps> = ({
                 )}
                 <img
                   src={src}
-                  alt={`${altPrefix} screenshot ${idx + 1}`}
+                  alt={altFor(idx)}
                   // The image's real shape, so its slot and placeholder are the right width before it loads.
                   width={screenSize(src)[0]}
                   height={screenSize(src)[1]}
@@ -210,7 +214,7 @@ const ScreensCarousel: React.FC<ScreensCarouselProps> = ({
                 )}
                 <img
                   src={src}
-                  alt={`${altPrefix} screenshot ${idx + 1}`}
+                  alt={altFor(idx)}
                   // The image's real shape, so its slot and placeholder are the right width before it loads.
                   width={screenSize(src)[0]}
                   height={screenSize(src)[1]}
@@ -282,7 +286,7 @@ const ScreensCarousel: React.FC<ScreensCarouselProps> = ({
             )}
             <img
               src={slides[lightboxIndex]}
-              alt={`${altPrefix} screenshot ${lightboxIndex + 1}`}
+              alt={altFor(lightboxIndex)}
               className={`max-h-[85vh] max-w-[90vw] w-auto h-auto object-contain transition-opacity duration-300 ${
                 lightboxLoaded ? 'opacity-100' : 'opacity-0'
               }`}

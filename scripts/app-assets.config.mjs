@@ -21,7 +21,7 @@ export const APPS_DIR_FALLBACKS = ['../../../Molargik Software LLC/Apps'];
  * icon-dark.png, which the site fades to while an icon is hovered.
  * An app with no exported `Icons/AppIcon.png` sets `iconFromComposer: true`
  * and both its icons are rendered from the Icon Composer file (Default and Dark).
- * @type {Array<{ app: string; source: string; icon?: string; iconComposer?: string; iconFromComposer?: boolean; screens: string[] }>}
+ * @type {Array<{ app: string; source: string; icon?: string; iconComposer?: string; iconFromComposer?: boolean; screens: string[]; extraScreens?: Array<{ name: string; files: string[] }> }>}
  */
 export default [
   {
@@ -141,5 +141,17 @@ export default [
     // Apps/BadArtist to the Farside Software root). "0*" skips contact.png. The site shows the iPhone set only,
     // like the other app pages; the iPad 13 and iPhone Duo sets live beside it in final/ipad-13 and final/duo.
     screens: ['../../Marketing/Duo Scribble launch/final/iphone-6.9/0*'],
+    // The iPad 13 and iPhone Duo sets become screens-ipad/ and screens-duo/ for the page's platform switch. Files are
+    // listed in display order: the Duo set runs 01, 03, 02, 04-08 (the owner's App Store order).
+    extraScreens: [
+      {
+        name: 'ipad',
+        files: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `../../Marketing/Duo Scribble launch/final/ipad-13/0${n}.png`),
+      },
+      {
+        name: 'duo',
+        files: [1, 3, 2, 4, 5, 6, 7, 8].map((n) => `../../Marketing/Duo Scribble launch/final/duo/0${n}.png`),
+      },
+    ],
   },
 ];
