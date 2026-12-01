@@ -70,7 +70,7 @@ export default function BadArtist() {
         width: 720,
         height: 1280,
         caption:
-          'A short looping video of Bad Artist on an iPhone Duo: unfold it into laptop mode, draw a word, and turn the outer screen to the room.',
+          'A short looping video of Bad Artist: on iPhone Duo in laptop mode, a flying saucer appears on the outside screen as the room shouts guesses; then one iPhone passed around the table, and two friends playing online.',
       }}
       afterScreens={
         <>
