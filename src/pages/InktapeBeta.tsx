@@ -51,7 +51,7 @@ export default function InktapeBeta() {
   const link = 'text-link underline underline-offset-4';
 
   return (
-    <section className="bg-well px-4 py-16 sm:px-6 lg:py-24">
+    <section className="bg-well px-4 pt-28 pb-16 sm:px-6 lg:pt-36 lg:pb-24">
       <div className="mx-auto max-w-md text-center">
         <img src={icon} alt="" width={96} height={96} className="mx-auto h-24 w-24 rounded-[22px]" />
         <h1 className="mt-6 text-3xl font-extrabold tracking-[-0.02em] text-ink">Test Inktape before release</h1>
