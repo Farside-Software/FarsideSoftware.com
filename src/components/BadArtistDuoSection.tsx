@@ -20,24 +20,22 @@ export default function BadArtistDuoSection() {
             A laptop for bad drawings.
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-muted">
-            iPhone Duo is the folding iPhone with a second screen on the outside. Open it halfway and set it down like a laptop. The artist draws on the inside: the controls sit
-            on the upright half and the canvas lies on the flat half. The drawing shows live on the outer screen, which
-            faces the room, so nobody has to lean over to guess.
+            Stand iPhone Duo up like a laptop and Bad Artist turns it into a game table. You draw on the inside; the
+            drawing appears live on the outside screen, facing the whole room, so everyone can shout at every terrible
+            line.
           </p>
           <ul className="mt-8 max-w-2xl list-none space-y-3 p-0 text-muted">
             <li>
-              <strong className="text-ink">No tap needed.</strong> Bad Artist notices the laptop pose and starts by
-              itself. Prefer one screen? Tap “Or play on one screen”.
+              <strong className="text-ink">Nobody crowds the artist.</strong> The guessers watch the outside screen
+              while the artist keeps the secret word to themselves.
             </li>
             <li>
-              <strong className="text-ink">Reaction videos are your choice.</strong> In two-screen play, the outer
-              camera faces the guessers and films their faces while someone draws, with no sound. It asks before it
-              starts. After each turn you can tap Save reaction video to keep the moment in Photos; otherwise it stays
-              on the phone and nothing is uploaded. To stop the offer, turn off Save reaction clips in Setup.
+              <strong className="text-ink">Catch their faces, if you like.</strong> Switch on reaction clips and the
+              outside camera films the guessers as they shout. Keep the best ones in Photos; nothing is uploaded.
             </li>
             <li>
-              <strong className="text-ink">The same game on any screen.</strong> Without a Duo, the drawing can go to
-              a TV, or the whole game can stay on one phone.
+              <strong className="text-ink">Don’t have a Duo?</strong> Put the drawing on a TV, or pass one phone
+              around the table.
             </li>
           </ul>
         </div>

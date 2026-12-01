@@ -27,7 +27,7 @@ export const apps = [
     source: 'BadArtist',
     job: 'Draw badly. Guess loudly. The drawing and guessing party game for game night.',
     description:
-      'Bad Artist is a drawing and guessing party game for game night, for family and friends of all ages. One player draws a secret word and everyone else shouts guesses. Nobody has to draw well. Pass one phone around, show it on a TV, or play online with friends over Messages or FaceTime. Four modes, five twists, and over 4,000 words in 21 themed packs, on iPhone, iPad, and the folding iPhone Duo, whose outer screen faces the room. No ads and no tracking.',
+      'Bad Artist is a drawing and guessing party game for game night, for family and friends of all ages. One player draws a secret word and everyone else shouts guesses. Nobody has to draw well. Pass one phone around, show it on a TV, or play online with friends over Messages or FaceTime. Four modes, five twists, and over 4,000 words in 21 themed packs, on iPhone, iPad, and iPhone Duo. No ads and no tracking.',
     accent: '#F2542D',
     ...(BAD_ARTIST_LIVE
       ? { appStoreUrl: 'https://apps.apple.com/app/id6840200981' }

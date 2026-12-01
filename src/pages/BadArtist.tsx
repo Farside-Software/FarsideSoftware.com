@@ -131,7 +131,7 @@ export default function BadArtist() {
           { icon: '🃏', title: 'Four word cards', description: 'The artist chooses from four cards each turn.' },
           { icon: '🖍️', title: 'Five twists', description: 'One Line, Vanishing Ink, Tiny Canvas, One Colour, and Blindfold.' },
           { icon: '📺', title: 'Play on a TV', description: 'Show the drawing through AirPlay or a cable.' },
-          { icon: '💻', title: 'Laptop mode on iPhone Duo', description: 'On the folding iPhone Duo, draw on the inside while the room watches the outer screen.' },
+          { icon: '💻', title: 'Laptop mode on iPhone Duo', description: 'Draw on the inside while the whole room watches the outside.' },
           { icon: '🌐', title: 'Online with friends', description: 'Friends join from Messages or a FaceTime call at any time. Quick play matches you with strangers.' },
         ],
         footnote:
