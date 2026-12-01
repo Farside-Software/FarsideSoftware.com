@@ -92,6 +92,14 @@ const staticRoutes = [
     noindex: true,
   },
   {
+    // Where the home page's Inktape icon points until release: Reels and one line. Out of the sitemap, noindex.
+    path: '/inktape-soon',
+    title: `Inktape: see ya in January${SUFFIX}`,
+    description: 'Inktape, an audio notebook for iPhone and iPad, arrives in January.',
+    ogImage: '/og/inktape.png',
+    noindex: true,
+  },
+  {
     path: '/streetiq',
     title: `StreetIQ / SCOUT${SUFFIX}`,
     description: 'Employment: building SCOUT, the native iOS field app behind StreetIQ pavement assessments.',

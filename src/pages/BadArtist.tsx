@@ -82,7 +82,7 @@ export default function BadArtist() {
     <AppShowcase
       name="Bad Artist"
       heading="Bad Artist"
-      tagline="Draw badly. Guess loudly. The party game where nobody can draw, and that is the fun."
+      tagline="Draw badly. Guess loudly. The party game where nobody can draw, and that's the fun."
       icon={icon}
       accentColor={ACCENT_COLOR}
       app={app}
@@ -112,7 +112,7 @@ export default function BadArtist() {
       }
       heroPills={['Free Play', 'Teams', 'Rush', 'Streak']}
       about={{
-        title: 'Nobody draws well. That is the game.',
+        title: "Nobody draws well. That's the game.",
         intro:
           'One person draws a secret word on the phone. Everyone else shouts guesses out loud. When someone gets it, the artist taps Got It, and the phone moves on to the next person, who draws equally badly. No accounts and no setup, so a game starts in seconds, and anyone old enough to hold a crayon can play.',
         sections: [

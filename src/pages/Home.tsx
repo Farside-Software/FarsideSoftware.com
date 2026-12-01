@@ -17,6 +17,8 @@ import opaliteShotA from '../assets/opalite/screens/02.webp';
 import opaliteShotB from '../assets/opalite/screens/03.webp';
 import opaliteShotC from '../assets/opalite/screens/04.webp';
 import AppIcon from '../components/AppIcon';
+import inktapeIcon from '../assets/inktape/icon.png';
+import inktapeIconDark from '../assets/inktape/icon-dark.png';
 // Paper-look captures, the same ones the Bad Artist page uses.
 import artistShotA from '../assets/badartist/screens/01.webp';
 import artistShotB from '../assets/badartist/screens/02.webp';
@@ -97,7 +99,7 @@ export default function Home() {
                 About the studio
               </GlassButton>
             </div>
-            <ul className="mt-12 grid w-fit list-none grid-cols-4 gap-x-5 gap-y-4 p-0" aria-label="Apps">
+            <ul className="mt-12 grid w-fit list-none grid-cols-3 gap-x-5 gap-y-4 p-0 sm:grid-cols-5" aria-label="Apps">
               {apps.slice(0, 8).map((app) => (
                 <li key={app.slug}>
                   <Link
@@ -114,6 +116,21 @@ export default function Home() {
                   </Link>
                 </li>
               ))}
+              {/* Inktape is not out until January: its icon leads to Reels saying so. */}
+              <li>
+                <Link
+                  to="/inktape-soon"
+                  className="group flex w-[60px] flex-col items-center gap-2 text-xs font-semibold text-muted hover:text-ink"
+                >
+                  <AppIcon
+                    src={inktapeIcon}
+                    darkSrc={inktapeIconDark}
+                    size={56}
+                    className="h-14 w-14 rounded-[15px] transition-transform duration-200 group-hover:-translate-y-1"
+                  />
+                  Inktape
+                </Link>
+              </li>
             </ul>
           </div>
 

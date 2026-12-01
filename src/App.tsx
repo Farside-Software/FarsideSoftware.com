@@ -19,6 +19,7 @@ const Backstamp = lazy(() => import('./pages/Backstamp'));
 const BadArtist = lazy(() => import('./pages/BadArtist'));
 const Inktape = lazy(() => import('./pages/Inktape'));
 const InktapeBeta = lazy(() => import('./pages/InktapeBeta'));
+const InktapeSoon = lazy(() => import('./pages/InktapeSoon'));
 const Opalite = lazy(() => import('./pages/Opalite'));
 const V1Sports = lazy(() => import('./pages/V1Sports'));
 const StreetIQ = lazy(() => import('./pages/StreetIQ'));
@@ -114,6 +115,7 @@ export function AppShell() {
             {/* Not linked from anywhere yet, and noindex (src/seo/routes.mjs). */}
             <Route path="/inktape" element={<Inktape />} />
             <Route path="/inktape-beta" element={<InktapeBeta />} />
+            <Route path="/inktape-soon" element={<InktapeSoon />} />
             <Route path="/v1sports" element={<LightScope><V1Sports /></LightScope>} />
             <Route path="/streetiq" element={<LightScope><StreetIQ /></LightScope>} />
             <Route path="/about" element={<About />} />
