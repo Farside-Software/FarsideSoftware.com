@@ -31,7 +31,8 @@ Each app's marketing assets are imported from the sibling `Apps` directory
 It writes:
 
 - `src/assets/<app>/icon.png` – 512px icon
-- `src/assets/<app>/screens/NN.webp` – screenshots resized to 1200px tall, numbered in the order listed in the config
+- `src/assets/<app>/screens/NN.webp` – screenshots resized to 1200px tall, numbered in the order listed in the config. This is the app's first platform (iPhone, or Mac for Maestro and Backstamp)
+- `src/assets/<app>/screens-<name>/NN.webp` – the other platforms' sets (`extraScreens` in the config: `iphone`, `ipad`, `duo`, `mac`, `vision`, `tv`, `watch`). `AppShowcase` picks them up through `src/data/screenSets.ts` and gives the gallery a platform switch (`PlatformScreens`). The App Preview video rides on the first segment, and a page with one set gets a plain gallery
 
 Pages load screenshots with `screensFromGlob(import.meta.glob('../assets/<app>/screens/*', ...))`
 from `src/utils/screens.ts`, so updating screenshots is just `npm run assets -- <app>`

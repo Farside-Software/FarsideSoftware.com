@@ -32,10 +32,12 @@ export default [
     // The 2.0 store set (build 41), kept with the app's marketing files.
     screens: [
       'Marketing/Maestro 2.0/store-screenshots/draft-2/mac',
-      'Marketing/Maestro 2.0/store-screenshots/draft-2/iphone',
-      'Marketing/Maestro 2.0/store-screenshots/draft-2/ipad',
-      'Marketing/Maestro 2.0/store-screenshots/draft-2/duo-outer',
-      'Marketing/Maestro 2.0/store-screenshots/draft-2/duo-inner',
+    ],
+    // The other platforms' sets become screens-<name>/ for the page's platform switch (src/data/screenSets.ts).
+    extraScreens: [
+      { name: 'iphone', dirs: ['Marketing/Maestro 2.0/store-screenshots/draft-2/iphone'] },
+      { name: 'ipad', dirs: ['Marketing/Maestro 2.0/store-screenshots/draft-2/ipad'] },
+      { name: 'duo', dirs: ['Marketing/Maestro 2.0/store-screenshots/draft-2/duo-outer', 'Marketing/Maestro 2.0/store-screenshots/draft-2/duo-inner'] },
     ],
   },
   {
@@ -46,13 +48,15 @@ export default [
     // The 2.0 store set: one folder of exports, picked out by device prefix.
     screens: [
       'Marketing/Opalite 2.0/store-screenshots/final/exports/iphone-*',
-      'Marketing/Opalite 2.0/store-screenshots/final/exports/ipad-*',
-      'Marketing/Opalite 2.0/store-screenshots/final/exports/duo-outer-*',
-      'Marketing/Opalite 2.0/store-screenshots/final/exports/duo-inner-*',
-      'Marketing/Opalite 2.0/store-screenshots/final/exports/mac-*',
-      'Marketing/Opalite 2.0/store-screenshots/final/exports/vision-*',
-      'Marketing/Opalite 2.0/store-screenshots/final/exports/tv-*',
-      'Marketing/Opalite 2.0/store-screenshots/final/exports/watch-*',
+    ],
+    // The other platforms' sets become screens-<name>/ for the page's platform switch (src/data/screenSets.ts).
+    extraScreens: [
+      { name: 'ipad', dirs: ['Marketing/Opalite 2.0/store-screenshots/final/exports/ipad-*'] },
+      { name: 'duo', dirs: ['Marketing/Opalite 2.0/store-screenshots/final/exports/duo-outer-*', 'Marketing/Opalite 2.0/store-screenshots/final/exports/duo-inner-*'] },
+      { name: 'mac', dirs: ['Marketing/Opalite 2.0/store-screenshots/final/exports/mac-*'] },
+      { name: 'vision', dirs: ['Marketing/Opalite 2.0/store-screenshots/final/exports/vision-*'] },
+      { name: 'tv', dirs: ['Marketing/Opalite 2.0/store-screenshots/final/exports/tv-*'] },
+      { name: 'watch', dirs: ['Marketing/Opalite 2.0/store-screenshots/final/exports/watch-*'] },
     ],
   },
   {
@@ -63,10 +67,12 @@ export default [
     // The 3.0 store set.
     screens: [
       'Marketing/SetDeck 3.0/store-screenshots/final/iphone-*',
-      'Marketing/SetDeck 3.0/store-screenshots/final/ipad-*',
-      'Marketing/SetDeck 3.0/store-screenshots/final/duo-folded-*',
-      'Marketing/SetDeck 3.0/store-screenshots/final/duo-unfolded-*',
-      'Marketing/SetDeck 3.0/store-screenshots/final/watch-*',
+    ],
+    // The other platforms' sets become screens-<name>/ for the page's platform switch (src/data/screenSets.ts).
+    extraScreens: [
+      { name: 'ipad', dirs: ['Marketing/SetDeck 3.0/store-screenshots/final/ipad-*'] },
+      { name: 'duo', dirs: ['Marketing/SetDeck 3.0/store-screenshots/final/duo-folded-*', 'Marketing/SetDeck 3.0/store-screenshots/final/duo-unfolded-*'] },
+      { name: 'watch', dirs: ['Marketing/SetDeck 3.0/store-screenshots/final/watch-*'] },
     ],
   },
   {
@@ -77,10 +83,12 @@ export default [
     // The 3.0 store set: one folder of exports, picked out by device prefix.
     screens: [
       'Marketing/Mygra 3.0/store-screenshots/final/iphone-*',
-      'Marketing/Mygra 3.0/store-screenshots/final/ipad-*',
-      'Marketing/Mygra 3.0/store-screenshots/final/duo-outer-*',
-      'Marketing/Mygra 3.0/store-screenshots/final/duo-inner-*',
-      'Marketing/Mygra 3.0/store-screenshots/final/watch-*',
+    ],
+    // The other platforms' sets become screens-<name>/ for the page's platform switch (src/data/screenSets.ts).
+    extraScreens: [
+      { name: 'ipad', dirs: ['Marketing/Mygra 3.0/store-screenshots/final/ipad-*'] },
+      { name: 'duo', dirs: ['Marketing/Mygra 3.0/store-screenshots/final/duo-outer-*', 'Marketing/Mygra 3.0/store-screenshots/final/duo-inner-*'] },
+      { name: 'watch', dirs: ['Marketing/Mygra 3.0/store-screenshots/final/watch-*'] },
     ],
   },
   {
@@ -92,10 +100,12 @@ export default [
     // The 4.0 store set lives outside the repo.
     screens: [
       '../../Marketing/Stork 4.0/store-screenshots/draft-1/iphone',
-      '../../Marketing/Stork 4.0/store-screenshots/draft-1/ipad',
-      '../../Marketing/Stork 4.0/store-screenshots/draft-1/duo-outer',
-      '../../Marketing/Stork 4.0/store-screenshots/draft-1/duo-inner',
-      '../../Marketing/Stork 4.0/store-screenshots/draft-1/watch-framed',
+    ],
+    // The other platforms' sets become screens-<name>/ for the page's platform switch (src/data/screenSets.ts).
+    extraScreens: [
+      { name: 'ipad', dirs: ['../../Marketing/Stork 4.0/store-screenshots/draft-1/ipad'] },
+      { name: 'duo', dirs: ['../../Marketing/Stork 4.0/store-screenshots/draft-1/duo-outer', '../../Marketing/Stork 4.0/store-screenshots/draft-1/duo-inner'] },
+      { name: 'watch', dirs: ['../../Marketing/Stork 4.0/store-screenshots/draft-1/watch-framed'] },
     ],
   },
   {
@@ -106,8 +116,11 @@ export default [
     // The 2.0 store set.
     screens: [
       '../../Marketing/Waffle 2.0/store-screenshots/final/iphone-*',
-      '../../Marketing/Waffle 2.0/store-screenshots/final/ipad-*',
-      '../../Marketing/Waffle 2.0/store-screenshots/final/duo-*',
+    ],
+    // The other platforms' sets become screens-<name>/ for the page's platform switch (src/data/screenSets.ts).
+    extraScreens: [
+      { name: 'ipad', dirs: ['../../Marketing/Waffle 2.0/store-screenshots/final/ipad-*'] },
+      { name: 'duo', dirs: ['../../Marketing/Waffle 2.0/store-screenshots/final/duo-*'] },
     ],
   },
   {
@@ -127,8 +140,11 @@ export default [
     // The 1.0 store set (not the overview or header images).
     screens: [
       'Marketing/Inktape 1.0/store-screenshots/final/iphone-*',
-      'Marketing/Inktape 1.0/store-screenshots/final/ipad-*',
-      'Marketing/Inktape 1.0/store-screenshots/final/duo-*',
+    ],
+    // The other platforms' sets become screens-<name>/ for the page's platform switch (src/data/screenSets.ts).
+    extraScreens: [
+      { name: 'ipad', dirs: ['Marketing/Inktape 1.0/store-screenshots/final/ipad-*'] },
+      { name: 'duo', dirs: ['Marketing/Inktape 1.0/store-screenshots/final/duo-*'] },
     ],
   },
   {

@@ -4,6 +4,7 @@ import AppHero from './AppHero';
 import BuyBar from './BuyBar';
 import ScreensCarousel from './ScreensCarousel';
 import PlatformScreens, { type ScreenSet } from './PlatformScreens';
+import { extraScreenSetsFor, firstScreensLabel } from '../data/screenSets';
 import FeatureCard from './FeatureCard';
 import ScrollToTop from './ScrollToTop';
 import DownloadCTA from './DownloadCTA';
@@ -71,11 +72,13 @@ export interface AppShowcaseProps {
   /** Alt text for `screens`, in order (used by the gallery). */
   screensAlts?: string[];
   /**
-   * More platforms' screenshot sets. When given, the gallery gets a segmented
-   * switch: `screens` is the first segment (named `screensLabel`), these follow.
+   * More platforms' screenshot sets. When there are any, the gallery gets a
+   * segmented switch: `screens` is the first segment (named `screensLabel`),
+   * these follow. Defaults to the app's src/assets/<app>/screens-<name>/
+   * folders (see src/data/screenSets.ts); pass `[]` for a plain gallery.
    */
   extraScreenSets?: ScreenSet[];
-  /** Label of the `screens` segment when `extraScreenSets` is given. */
+  /** Label of the `screens` segment; defaults by app (iPhone, or Mac for Mac-first apps). */
   screensLabel?: string;
   /**
    * Hero screenshots: `pair` (two portrait, the default), `wide` (one
@@ -144,7 +147,7 @@ export default function AppShowcase({
   screens,
   screensAlts,
   extraScreenSets,
-  screensLabel = 'iPhone',
+  screensLabel,
   heroLayout = 'pair',
   screensClassName = 'bg-well',
   afterScreens,
@@ -195,9 +198,15 @@ export default function AppShowcase({
   const lead = previewInHero || heroVideo ? 0 : heroLayout === 'wide' ? 1 : 2;
   const galleryFrom = screens.length - lead >= 3 ? lead : 0;
   const gallery = screens.slice(galleryFrom);
+  // Pages not in the catalog yet (Inktape) are known by their path.
+  const slug = app?.slug ?? path?.replace(/^\//, '');
+  const moreSets = extraScreenSets ?? extraScreenSetsFor(slug);
   const switchSets: ScreenSet[] | undefined =
-    extraScreenSets && extraScreenSets.length > 0 && !preview
-      ? [{ label: screensLabel, slides: gallery, alts: screensAlts?.slice(galleryFrom) }, ...extraScreenSets]
+    moreSets.length > 0
+      ? [
+          { label: screensLabel ?? firstScreensLabel(slug), slides: gallery, alts: screensAlts?.slice(galleryFrom) },
+          ...moreSets,
+        ]
       : undefined;
   const others = allApps.filter((other) => other.slug !== app?.slug);
   const howTos = app ? guidesIn(app.slug) : [];
@@ -254,6 +263,8 @@ export default function AppShowcase({
               markLoaded={markLoaded}
               desktopRef={carouselRefDesktop}
               mobileRef={carouselRefMobile}
+              video={preview}
+              videoPlacement={previewInHero ? 'belowLg' : 'both'}
             />
           ) : (
             <ScreensCarousel

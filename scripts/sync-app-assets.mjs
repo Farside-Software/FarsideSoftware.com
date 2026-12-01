@@ -118,9 +118,27 @@ async function syncScreens(app, source) {
   await syncExtraScreens(app, source);
 }
 
+/** Files named by `screens`-style entries ("folder" or "folder/prefix-*"), in order, relative to the source folder. */
+async function filesFromDirs(source, entries) {
+  const out = [];
+  for (const entry of entries) {
+    const star = entry.endsWith('*');
+    const folder = star ? path.dirname(entry) : entry;
+    const prefix = star ? path.basename(entry).slice(0, -1) : '';
+    const listed = await listImages(path.join(source, folder));
+    if (listed === null) {
+      console.warn(`  ⚠️  missing folder: ${path.join(source, folder)}`);
+      continue;
+    }
+    for (const f of listed.filter((name) => name.startsWith(prefix))) out.push(path.join(folder, f));
+  }
+  return out;
+}
+
 /**
- * Extra screenshot sets (app.extraScreens: [{ name, files }]) become src/assets/<app>/screens-<name>/NN.webp, in the
- * order `files` lists them (paths relative to the app source folder), at the same size and quality as the main set.
+ * Extra screenshot sets become src/assets/<app>/screens-<name>/NN.webp for the page's platform switch, at the same
+ * size and quality as the main set. A set names its sources either as `files` (exact paths, in display order) or as
+ * `dirs` (entries written like `screens`: "folder" or "folder/prefix-*"), relative to the app source folder.
  */
 async function syncExtraScreens(app, source) {
   for (const set of app.extraScreens ?? []) {
@@ -128,7 +146,8 @@ async function syncExtraScreens(app, source) {
     await fs.rm(outDir, { recursive: true, force: true });
     await fs.mkdir(outDir, { recursive: true });
     let total = 0;
-    for (const [i, file] of set.files.entries()) {
+    const files = set.files ?? (await filesFromDirs(source, set.dirs ?? []));
+    for (const [i, file] of files.entries()) {
       const out = path.join(outDir, `${String(i + 1).padStart(2, '0')}.webp`);
       await sharp(path.join(source, file))
         .resize({ height: SCREEN_MAX_HEIGHT, withoutEnlargement: true })
@@ -138,7 +157,7 @@ async function syncExtraScreens(app, source) {
       total += size;
       console.log(`  screens-${set.name} ${path.basename(out)}  ←  ${file}  (${kb(size)})`);
     }
-    console.log(`  ${set.files.length} ${set.name} screenshots, ${kb(total)} total`);
+    console.log(`  ${files.length} ${set.name} screenshots, ${kb(total)} total`);
   }
 }
 
