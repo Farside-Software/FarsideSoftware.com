@@ -60,7 +60,6 @@ export default function BadArtist() {
       icon={icon}
       accentColor={ACCENT_COLOR}
       app={app}
-      comingSoonStore="App Store"
       requirements={['iOS 27.1 or later', 'iPhone, iPad, and iPhone Duo', 'No account needed']}
       screens={screens}
       // The 9:16 gameplay loop takes the hero. To swap in a newer cut, replace public/video/badartist-hero.mp4 and

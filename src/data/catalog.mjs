@@ -16,7 +16,7 @@ export const SITE_URL = 'https://farsidesoftware.com';
 // BAD ARTIST RELEASE SWITCH: set this to true on the day the App Store listing goes
 // live. That one change removes "Coming soon" everywhere and turns on the App Store
 // badges and /go/badartist. (Apple id 6840200981.)
-const BAD_ARTIST_LIVE = false;
+const BAD_ARTIST_LIVE = true;
 
 /** @type {import('./catalog.d.mts').CatalogApp[]} */
 export const apps = [
