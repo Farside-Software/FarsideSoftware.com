@@ -26,6 +26,8 @@ export interface CatalogApp {
   comingSoon?: boolean;
   macAppStoreUrl?: string;
   platforms: string[];
+  /** An iPhone/iPad app that Apple silicon Macs can also run ("Designed for iPad"); the catalog table shows a half dot under Mac. */
+  iosOnMac?: boolean;
   languages: string[];
   price: string;
   priceDetail: string;

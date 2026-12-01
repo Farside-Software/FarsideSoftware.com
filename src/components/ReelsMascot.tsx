@@ -166,10 +166,15 @@ interface Props {
   audioSrc: string;
   /** Called with how many words are said so far, then null when done; only on the first time, and never under Reduce Motion. */
   onReveal?: (count: number | null) => void;
+  /**
+   * Say the line on his own this many seconds after mounting (no giggle). Browsers may refuse sound before the visitor
+   * has interacted with the page; he then mouths the line silently, and a tap still plays it.
+   */
+  speakAfter?: number;
   className?: string;
 }
 
-function Reels({ line, audioSrc, onReveal, className }: Props) {
+function Reels({ line, audioSrc, onReveal, speakAfter, className }: Props) {
   const svg = useRef<SVGSVGElement>(null);
   const trigger = useRef<() => void>(() => {});
 
@@ -225,17 +230,22 @@ function Reels({ line, audioSrc, onReveal, className }: Props) {
       raf = requestAnimationFrame(frame);
     };
 
-    const tap = () => {
-      // Sound always plays on a tap; Reduce Motion only holds him still.
+    const speak = (giggle: boolean) => {
+      // Sound always plays (when the browser allows it); Reduce Motion only holds him still.
       audio.currentTime = 0;
       void audio.play().catch(() => {});
-      if (motion.matches) return;
+      if (motion.matches) {
+        // Held still, so nothing paces the words: show the whole line at once.
+        if (!revealed && onReveal) { revealed = true; onReveal(null); }
+        return;
+      }
       const t = now();
-      giggleAt = t;
+      if (giggle) giggleAt = t;
       speakAt = t;
       if (!revealed && onReveal) { revealed = true; revealing = true; onReveal(0); }
     };
-    trigger.current = tap;
+    trigger.current = () => speak(true);
+    const auto = speakAfter === undefined ? 0 : window.setTimeout(() => speak(false), speakAfter * 1000);
 
     const run = () => {
       cancelAnimationFrame(raf);
@@ -245,12 +255,13 @@ function Reels({ line, audioSrc, onReveal, className }: Props) {
     run();
     motion.addEventListener('change', run);
     return () => {
+      window.clearTimeout(auto);
       cancelAnimationFrame(raf);
       motion.removeEventListener('change', run);
       audio.pause();
       trigger.current = () => {};
     };
-  }, [line, audioSrc, onReveal]);
+  }, [line, audioSrc, onReveal, speakAfter]);
 
   const eye = (i: number) => {
     const cx = EYES[i];

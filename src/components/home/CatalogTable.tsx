@@ -62,7 +62,7 @@ export default function CatalogTable() {
                     )}
                     <span className="mt-0.5 block text-[0.95rem] leading-snug text-muted">{app.job}</span>
                     <span className="mt-2 block text-sm text-muted/70 lg:hidden">
-                      {app.platforms.join(' · ')}
+                      {(app.iosOnMac && !app.platforms.includes('Mac') ? [...app.platforms, 'Mac (iPad app)'] : app.platforms).join(' · ')}
                       <span className="mx-2" aria-hidden="true">
                         /
                       </span>
@@ -73,14 +73,23 @@ export default function CatalogTable() {
               </th>
               {columns.map((c) => {
                 const has = app.platforms.includes(c.key);
+                // An iPhone/iPad app that Apple silicon Macs can run: a half dot (outlined, left half filled).
+                const half = !has && c.key === 'Mac' && !!app.iosOnMac;
+                const colour = accentText(app.accent);
                 return (
                   <td key={c.key} className="hidden text-center align-middle lg:table-cell">
                     <span
                       aria-hidden="true"
-                      className={`inline-block rounded-full ${has ? 'h-3 w-3' : 'h-1.5 w-1.5 bg-line/15'}`}
-                      style={has ? { background: accentText(app.accent) } : undefined}
+                      className={`inline-block rounded-full ${has || half ? 'h-3 w-3' : 'h-1.5 w-1.5 bg-line/15'}`}
+                      style={
+                        has
+                          ? { background: colour }
+                          : half
+                            ? { background: `linear-gradient(90deg, ${colour} 50%, transparent 50%)`, boxShadow: `inset 0 0 0 1.5px ${colour}` }
+                            : undefined
+                      }
                     />
-                    <span className="sr-only">{has ? 'Yes' : 'No'}</span>
+                    <span className="sr-only">{has ? 'Yes' : half ? 'Runs the iPad app on Apple silicon Macs' : 'No'}</span>
                   </td>
                 );
               })}
@@ -95,6 +104,16 @@ export default function CatalogTable() {
           ))}
         </tbody>
       </table>
+      {apps.some((app) => app.iosOnMac && !app.platforms.includes('Mac')) && (
+        <p className="mt-4 hidden items-center gap-2 text-xs text-muted/70 lg:flex">
+          <span
+            aria-hidden="true"
+            className="inline-block h-3 w-3 rounded-full"
+            style={{ background: 'linear-gradient(90deg, currentColor 50%, transparent 50%)', boxShadow: 'inset 0 0 0 1.5px currentColor' }}
+          />
+          The iPhone and iPad app also runs on Macs with Apple silicon.
+        </p>
+      )}
     </div>
   );
 }

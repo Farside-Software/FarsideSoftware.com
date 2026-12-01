@@ -33,6 +33,8 @@ export const apps = [
       ? { appStoreUrl: 'https://apps.apple.com/app/id6840200981' }
       : { comingSoon: true }),
     platforms: ['iPhone', 'iPad'],
+    // The App Store says Apple silicon Macs can run it (isIOSBinaryMacOSCompatible, checked 1 Dec 2026).
+    iosOnMac: true,
     languages: ['English'],
     price: 'Free, Bad Artist Pro $4.99 one-time',
     priceDetail:
@@ -102,6 +104,8 @@ export const apps = [
     accent: '#3CB371',
     appStoreUrl: 'https://apps.apple.com/us/app/setdeck/id6484503374',
     platforms: ['iPhone', 'iPad', 'Apple Watch', 'Vision Pro'],
+    // The App Store says Apple silicon Macs can run it (isIOSBinaryMacOSCompatible, checked 1 Dec 2026).
+    iosOnMac: true,
     languages: ['English', 'Spanish', 'French (Canada)', 'Japanese'],
     price: 'Free',
     priceDetail: 'Every feature is free. No accounts, no ads, no upsell.',
@@ -120,6 +124,8 @@ export const apps = [
     accent: '#6E60FF',
     appStoreUrl: 'https://apps.apple.com/us/app/mygra/id6747298583',
     platforms: ['iPhone', 'iPad', 'Apple Watch', 'Vision Pro'],
+    // The App Store says Apple silicon Macs can run it (isIOSBinaryMacOSCompatible, checked 1 Dec 2026).
+    iosOnMac: true,
     languages: ['English', 'Spanish', 'French (Canada)', 'Japanese'],
     price: 'Free, Mygra Plus from $2.99/mo',
     priceDetail: 'Logging, history, the dashboard, and Apple Health are free. Mygra Plus is $2.99 a month or $14.99 a year with a 7-day free trial, or $29.99 once.',
@@ -156,6 +162,8 @@ export const apps = [
     accent: '#C98A2E',
     appStoreUrl: 'https://apps.apple.com/us/app/waffle-browser/id6751783473',
     platforms: ['iPhone', 'iPad'],
+    // The App Store says Apple silicon Macs can run it (isIOSBinaryMacOSCompatible, checked 1 Dec 2026).
+    iosOnMac: true,
     languages: ['English', 'Spanish', 'French (Canada)', 'Japanese'],
     price: 'Free, Syrup $4.99 one-time',
     priceDetail: 'Waffle is free to use. On iPad, Syrup unlocks larger grids, rearranging, pop-out windows, fullscreen, and presets; on iPhone, unlimited saved layouts; on iPhone Duo, a third and fourth pane and Desk Mode. One $4.99 purchase covers iPhone and iPad.',
