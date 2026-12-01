@@ -62,7 +62,7 @@ export default function BadArtistDuoSection() {
               alt="The same iPhone Duo seen from behind, with the drawing of the hot air balloon showing on the outer screen."
               className="h-auto w-full"
             />
-            <figcaption className="mt-2 text-sm text-muted">The room’s side: the drawing, live on the outer screen.</figcaption>
+            <figcaption className="mt-2 text-sm text-muted">The room’s side: every line, live as it’s drawn.</figcaption>
           </figure>
         </div>
       </div>
