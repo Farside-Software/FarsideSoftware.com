@@ -19,7 +19,7 @@ const linkClass = `${linkBase} font-semibold text-muted hover:text-ink`;
 const activeLinkClass = `${linkBase} font-bold text-ink bg-line/[0.08]`;
 
 /**
- * Site header. The six apps live behind one "Apps" disclosure (a full-width
+ * Site header. The apps live behind one "Apps" disclosure (a full-width
  * panel on desktop, the top of the sheet on mobile) so the bar itself stays
  * at four destinations.
  */
