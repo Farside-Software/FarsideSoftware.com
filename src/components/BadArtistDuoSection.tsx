@@ -1,17 +1,17 @@
-import AppPreviewVideo from './AppPreviewVideo';
 import duoDraw from '../assets/badartist/duo-laptop-1-main.webp';
 import duoRear from '../assets/badartist/duo-laptop-3-rear.webp';
 
 /**
  * Bad Artist on iPhone Duo, in laptop mode: the artist draws on the inside (console on the upright half, canvas on
  * the flat half) while the drawing faces the room on the outer screen. Never shown folded: that is the wrong pose
- * for this game.
+ * for this game. The hero already plays the gameplay loop and the previews row has the Duo App Preview, so this section
+ * is text plus the two laptop-mode stills, with no video.
  */
-export default function BadArtistDuoSection({ accentColor }: { accentColor: string }) {
+export default function BadArtistDuoSection() {
   return (
     <section aria-labelledby="duo-section" className="border-b border-line/10 bg-well py-16 lg:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-12">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">On iPhone Duo</p>
           <h2
             id="duo-section"
@@ -19,12 +19,12 @@ export default function BadArtistDuoSection({ accentColor }: { accentColor: stri
           >
             A laptop for bad drawings.
           </h2>
-          <p className="mt-4 max-w-xl text-lg text-muted">
+          <p className="mt-4 max-w-2xl text-lg text-muted">
             iPhone Duo is the folding iPhone with a second screen on the outside. Open it halfway and set it down like a laptop. The artist draws on the inside: the controls sit
             on the upright half and the canvas lies on the flat half. The drawing shows live on the outer screen, which
             faces the room, so nobody has to lean over to guess.
           </p>
-          <ul className="mt-8 max-w-xl list-none space-y-3 p-0 text-muted">
+          <ul className="mt-8 max-w-2xl list-none space-y-3 p-0 text-muted">
             <li>
               <strong className="text-ink">No tap needed.</strong> Bad Artist notices the laptop pose and starts by
               itself. Prefer one screen? Tap “Or play on one screen”.
@@ -41,19 +41,6 @@ export default function BadArtistDuoSection({ accentColor }: { accentColor: stri
             </li>
           </ul>
         </div>
-        <figure className="m-0 flex flex-col items-center lg:col-span-5">
-          <AppPreviewVideo
-            src="/video/badartist-duo.mp4"
-            poster="/video/badartist-duo-poster.webp"
-            width={720}
-            height={1280}
-            title="Bad Artist on iPhone Duo"
-            caption="An iPhone Duo unfolds into laptop mode, a drawing appears under an Apple Pencil, and the Duo turns to face the room."
-            accent={accentColor}
-            className="w-[270px] max-w-full sm:w-[320px]"
-          />
-          <figcaption className="mt-3 text-sm text-muted">Unfold, draw, turn it to the room. Tap to play.</figcaption>
-        </figure>
         <div className="grid gap-8 sm:grid-cols-2 lg:col-span-12">
           <figure className="m-0">
             <img

@@ -136,7 +136,7 @@ export default function Press() {
                       </a>
                     ) : (
                       <span className={`${chip} cursor-default border-dashed hover:bg-transparent hover:text-muted`}>
-                        Coming soon to the Mac App Store
+                        {app.platforms.includes('Mac') ? 'Coming soon to the Mac App Store' : 'Coming soon to the App Store'}
                       </span>
                     )}
                   </div>

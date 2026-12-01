@@ -1,4 +1,5 @@
 import AppShowcase from '../components/AppShowcase';
+import DevicePreviews, { type DevicePreviewTile } from '../components/DevicePreviews';
 import { screensFromGlob } from '../utils/screens';
 import { findApp } from '../data/apps';
 import { PACKS_FREE, PACKS_TOTAL, WORDS_LABEL } from '../config/badartist';
@@ -10,9 +11,42 @@ const ACCENT_COLOR = '#F2542D';
 
 const app = findApp('badartist')!;
 
-// Paper-look iPhone captures (the app follows the device: Paper in light mode), 1200 px tall WebP in
-// src/assets/badartist/screens. The sync script's entry for this app is held back on purpose (see
-// scripts/app-assets.config.mjs), so do not run it for badartist.
+// The three App Store previews (v4, 28 fps web copies in public/video), shown the way Maestro shows its device tours.
+// Tiles share one height (about 340 px), so each width follows its video's shape.
+const devicePreviews: DevicePreviewTile[] = [
+  {
+    label: 'iPhone',
+    title: 'Bad Artist on iPhone',
+    src: '/video/badartist-preview.mp4',
+    poster: '/video/badartist-preview-poster.webp',
+    width: 540,
+    height: 1170,
+    frame: 'w-[157px]',
+  },
+  {
+    label: 'iPad',
+    title: 'Bad Artist on iPad',
+    src: '/video/badartist-preview-ipad.mp4',
+    poster: '/video/badartist-preview-ipad-poster.webp',
+    width: 720,
+    height: 960,
+    frame: 'w-[255px]',
+  },
+  {
+    label: 'iPhone Duo, in laptop mode',
+    title: 'Bad Artist on iPhone Duo',
+    src: '/video/badartist-preview-duo.mp4',
+    poster: '/video/badartist-preview-duo-poster.webp',
+    width: 960,
+    height: 444,
+    frame: 'w-[735px]',
+  },
+];
+
+// The final App Store iPhone 6.9 set (01-08, Paper look: the app follows the device, Paper in light mode), 1200 px tall
+// WebP in src/assets/badartist/screens. `npm run assets -- badartist` rebuilds them from Marketing/Duo Scribble launch/final/iphone-6.9
+// (see scripts/app-assets.config.mjs). Like the other app pages, the site shows the iPhone set only; the iPad and
+// iPhone Duo sets stay in final/ipad-13 and final/duo for the store.
 const screens = screensFromGlob(
   import.meta.glob('../assets/badartist/screens/*', { eager: true, import: 'default' })
 );
@@ -29,15 +63,26 @@ export default function BadArtist() {
       comingSoonStore="App Store"
       requirements={['iOS 27.1 or later', 'iPhone, iPad, and iPhone Duo', 'No account needed']}
       screens={screens}
-      preview={{
-        src: '/video/badartist-preview.mp4',
-        poster: '/video/badartist-preview-poster.webp',
-        width: 886,
-        height: 1920,
+      // The 9:16 gameplay loop takes the hero. To swap in a newer cut, replace public/video/badartist-hero.mp4 and
+      // badartist-hero-poster.webp (same 720x1280 size) and nothing else.
+      heroVideo={{
+        src: '/video/badartist-hero.mp4',
+        poster: '/video/badartist-hero-poster.webp',
+        width: 720,
+        height: 1280,
         caption:
-          'A quick tour of Bad Artist: pick a word card, draw it badly, tap Got It when someone guesses, and watch the replay.',
+          'A short looping video of Bad Artist on an iPhone Duo: unfold it into laptop mode, draw a word, and turn the outer screen to the room.',
       }}
-      afterScreens={<BadArtistDuoSection accentColor={ACCENT_COLOR} />}
+      afterScreens={
+        <>
+          <DevicePreviews
+            accentColor={ACCENT_COLOR}
+            intro="Half-minute tours of Bad Artist on iPhone, iPad and iPhone Duo. Tap to play."
+            tiles={devicePreviews}
+          />
+          <BadArtistDuoSection />
+        </>
+      }
       heroPills={['Free Play', 'Teams', 'Rush', 'Streak']}
       about={{
         title: 'Nobody draws well. That is the game.',
@@ -46,11 +91,11 @@ export default function BadArtist() {
         sections: [
           {
             title: 'Four ways to play, all free',
-            body: 'Free Play takes turns with no scores. Teams is two to four teams, with an optional steal: when time runs out, the other teams get one guess. Rush is as many words as you can draw before the clock runs out. Streak is everyone against one shared clock: each word you get takes 3 seconds off the next turn’s timer, and the first miss ends the game.',
+            body: 'Free Play takes turns with no scores. Teams is two to four teams, with an optional steal: when time runs out, the other teams get one guess. Rush is as many words as you can draw before the clock runs out, and each correct guess adds 5 seconds. Streak is everyone against one shared clock: each word you get takes 3 seconds off the next turn’s timer, and the first miss ends the game.',
           },
           {
             title: 'Four words. Pick one.',
-            body: 'Each turn the artist gets four word cards and chooses one. Stuck? Skip is right there. Five free twists make the drawings even worse: One Line, Vanishing Ink, Tiny Canvas, One Colour, and Blindfold, where the artist’s own canvas stays blank and only the guessers see the drawing (on a TV or the Duo’s outer screen).',
+            body: 'Each turn the artist gets four word cards and chooses one. The word stays hidden while you draw: tap the bar that says Tap to see your word to peek. Stuck? Skip is right there. Five free twists make the drawings even worse: One Line, Vanishing Ink, Tiny Canvas, One Colour, and Blindfold, where the artist’s own canvas stays blank and only the guessers see the drawing (on a TV or the Duo’s outer screen).',
           },
           {
             title: 'Words for every age',

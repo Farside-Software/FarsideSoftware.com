@@ -137,16 +137,9 @@ export default [
     // The shipped Icon Composer file (Design/Icons holds the other drafts).
     iconComposer: 'BadArtist/AppIcon.icon',
     iconFromComposer: true,
-    // PLACEHOLDER: Paper-look iPhone simulator captures (Marketing/Duo Scribble launch/store-screenshots/day-table/captures/iphone:
-    // 04-cards, 01-draw, 06-steal, 07-gameover, 05-home), converted by hand into src/assets/badartist/screens (1200 px tall WebP)
-    // until the 1.0 store set exists. The app follows the device's look again (Paper in light mode), so the site shows Paper.
-    // Do not run the sync for this app until `screens` points at the final set: it would overwrite them with older captures.
-    screens: [
-      'docs/screenshots/iphone-light-home*',
-      'docs/screenshots/hand4-up*',
-      'docs/screenshots/iphone-light-draw*',
-      'docs/screenshots/iphone-light-result*',
-      'docs/screenshots/iphone-light-gameover*',
-    ],
+    // The final App Store iPhone 6.9 set (01-08, Paper look), from the launch marketing folder (../../ climbs from
+    // Apps/BadArtist to the Farside Software root). "0*" skips contact.png. The site shows the iPhone set only,
+    // like the other app pages; the iPad 13 and iPhone Duo sets live beside it in final/ipad-13 and final/duo.
+    screens: ['../../Marketing/Duo Scribble launch/final/iphone-6.9/0*'],
   },
 ];
