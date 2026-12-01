@@ -72,7 +72,7 @@ const PlatformScreens: React.FC<PlatformScreensProps> = ({
                   onKeyDown={(e) => onKeyDown(e, i)}
                   style={on ? { backgroundColor: accentColor } : undefined}
                   className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
-                    on ? 'text-white' : 'text-muted hover:text-ink'
+                    on ? 'text-[#1C1B1A]' : 'text-muted hover:text-ink'
                   }`}
                 >
                   {set.label}
