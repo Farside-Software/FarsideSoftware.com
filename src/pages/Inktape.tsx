@@ -14,8 +14,10 @@ const ACCENT_COLOR = '#2B3A8C';
 // and never claim that nothing leaves the device (iCloud sync is on by default).
 // When it launches: add it to the catalog, drop the route's noindex, and
 // replace comingSoon with its App Store link.
+// The Mac lines follow the listing's Mac block (Store/App Store listing.md), which is for use once the Mac
+// version is live: drop the "On your Mac" section, feature card and macOS requirement if Inktape launches without it.
 // App previews: the iPhone cut sits in the hero, iPad and iPhone Duo below the
-// screenshots. Web encodes of the files in Apps/Inktape/Marketing/Inktape 1.0/app-preview.
+// screenshots. Web encodes (2 December 2026 cuts) of the files in Apps/Inktape/Marketing/Inktape 1.0/app-preview/exports.
 const devicePreviews: DevicePreviewTile[] = [
   {
     label: 'iPad',
@@ -54,7 +56,7 @@ export default function Inktape() {
       comingSoonStore="App Store"
       price="Free, Inktape Pro one-time"
       priceDetail="Recording, notes and replay are free for as long as you like. One purchase, not a subscription, adds full-length transcripts, summaries and answers."
-      requirements={['iOS 27.1+', 'iPadOS 27.1+', 'Data Not Collected']}
+      requirements={['iOS 27.1+', 'iPadOS 27.1+', 'watchOS 27.1+', 'macOS 27+', 'Data Not Collected']}
       screens={screens}
       preview={{
         src: '/video/inktape-preview.mp4',
@@ -62,7 +64,7 @@ export default function Inktape() {
         width: 720,
         height: 1560,
         caption:
-          'Thirty seconds of Inktape: a live transcript of what is said, tap a word to hear the moment, write on your slides, ask Reels what was said, and dog-ear a moment to find it later.',
+          'Thirty seconds of Inktape: a live transcript of what is said, tap a word to hear the moment, write on your slides, ask Reels what was said, and bookmark a moment to find it later.',
       }}
       afterScreens={
         <DevicePreviews
@@ -78,27 +80,39 @@ export default function Inktape() {
         sections: [
           {
             title: 'Record and write',
-            body: 'A live transcript appears as people speak. Write by hand with Apple Pencil or your finger, type, or add a photo, and dog-ear (bookmark) a moment with one tap. Inktape keeps recording with the screen locked, and shows the running time on your Lock Screen.',
+            body: 'A live transcript appears as people speak, in more than 20 languages, among them English, Spanish, French, German and Portuguese. Write by hand with Apple Pencil or your finger, with a pen and a highlighter in the colours you choose, type, or add a photo. Bookmark a moment with one tap, or with a squeeze of Apple Pencil Pro while recording. Inktape keeps recording with the screen locked, and shows the running time on your Lock Screen.',
           },
           {
             title: 'Tap to hear it again',
-            body: 'Tap a word in the transcript, a line of handwriting, a typed note, a photo or a dog-ear, and playback starts there. Replay a page and watch your handwriting appear as it was written. Correct a misheard word with a tap, and trim the start and end of a recording.',
+            body: 'Tap a word in the transcript, a line of handwriting, a typed note, a photo or a bookmark, and playback starts there. Replay a page and watch your handwriting appear as it was written. Correct a misheard word with a tap, and trim the start and end of a recording.',
           },
           {
             title: 'Write on your slides',
             body: 'Bring in a PDF of the slides and write on each one. Tap a slide to hear what was said while it was up.',
           },
           {
+            title: 'Find it later',
+            body: 'Search every session, handwriting included. Keep sessions in notebooks with their own emoji and colour, and archive old ones. Start a recording from Siri, the Action button, a widget or Control Center.',
+          },
+          {
+            title: 'On your Apple Watch',
+            body: 'Record from your wrist, even away from your iPhone. The recording is sent to your iPhone when it is near. While your iPhone is recording, bookmark, pause or stop it from your watch. Start a recording from a watch face or, if your watch has one, the Action button.',
+          },
+          {
+            title: 'On your Mac',
+            body: 'A Mac app built for the Mac. One Inktape Pro purchase covers iPhone, iPad and Mac.',
+          },
+          {
             title: 'Private',
-            body: 'Recording and transcription happen on your device. Inktape has no servers and no account, so there is nowhere for your recordings to be sent. Sync uses your own iCloud account to keep sessions on your other devices. Turn it off in Settings and they stay on the device. No ads, no analytics, no tracking.',
+            body: 'Recording and transcription happen on your device. Inktape has no servers and no account, so there is nowhere for your recordings to be sent. Sync uses your own iCloud account to keep sessions on your other devices. Turn it off in Settings and they stay on the device. No ads, no analytics, no tracking. Lock any session behind Face ID, Touch ID or your passcode.',
           },
           {
             title: 'What is free',
-            body: 'Recording of any length, handwriting, typed notes, photos, dog-ears, replay, search, and export of your audio and plain-text notes. The free transcript covers the first 15 minutes of each session. The rest is still recorded, and still plays when you tap your notes.',
+            body: 'Recording of any length, handwriting, typed notes, photos, bookmarks, replay, search, and export of your audio and plain-text notes. The free transcript covers the first 15 minutes of each session. The rest is still recorded, and still plays when you tap your notes.',
           },
           {
             title: 'Inktape Pro',
-            body: 'One purchase, not a subscription, with Family Sharing. It adds transcripts of a whole session, however long, and a summary, highlights and action items, ready when you stop recording. Ask a question about anything you have recorded and get an answer with the moment it came from.',
+            body: 'One purchase, not a subscription, with Family Sharing. It adds transcripts of a whole session, however long, including ones you already recorded, and a summary, highlights and action items, ready when you stop recording, with action items to Reminders and dates to Calendar in a tap. Ask a question about your own recordings and get an answer, written on your device, with the moment it came from. The first five answers are free, and a question your recordings cannot answer does not use one up. Pro also adds study cards and chapters, "Catch me up" for when you lose the thread mid-recording, and export as PDF, Markdown or subtitles, with a full backup file.',
           },
         ],
         features: [
@@ -110,7 +124,7 @@ export default function Inktape() {
           {
             icon: '✍️',
             title: 'Tap to hear it again',
-            description: 'Tap a word, a line of handwriting, a typed note, a photo or a dog-ear, and playback starts there.',
+            description: 'Tap a word, a line of handwriting, a typed note, a photo or a bookmark, and playback starts there.',
           },
           {
             icon: '📑',
@@ -132,15 +146,25 @@ export default function Inktape() {
             title: 'iPhone, iPad and iPhone Duo',
             description: 'On iPad, the transcript and your page sit side by side. On iPhone Duo, Inktape has layouts for the phone closed, half open and open.',
           },
+          {
+            icon: '⌚️',
+            title: 'On your wrist',
+            description: 'Record on Apple Watch, even away from your iPhone, or use it as the remote for a recording on your iPhone.',
+          },
+          {
+            icon: '💻',
+            title: 'On your Mac',
+            description: 'A Mac app built for the Mac. One Inktape Pro purchase covers iPhone, iPad and Mac.',
+          },
         ],
         footnote:
-          'Summaries and answers are written on your device with Apple Intelligence where it is available. Where it is not, a simpler built-in summary is used. Before you record, Inktape reminds you to ask the people you are recording.',
+          'Summaries and answers are written on your device with Apple Intelligence where it is available. Where it is not, a simpler built-in summary is used. Before you record, Inktape reminds you to let people know you\'re recording.',
       }}
       jsonLd={{
         name: 'Inktape: Audio Notebook',
         applicationCategory: 'ProductivityApplication',
-        operatingSystem: 'iOS 27.1, iPadOS 27.1',
-        inLanguage: ['en'],
+        operatingSystem: 'iOS 27.1, iPadOS 27.1, watchOS 27.1, macOS 27',
+        inLanguage: ['en', 'de', 'fr', 'es', 'pt-BR'],
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       }}
     />

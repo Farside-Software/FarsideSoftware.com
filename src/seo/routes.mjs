@@ -77,7 +77,7 @@ const staticRoutes = [
     // Inktape is not in the catalog yet: this page is linked from nowhere on
     // the site, stays out of the sitemap, and asks search engines not to index it.
     path: '/inktape',
-    title: `Inktape: Audio Notebook for iPhone and iPad${SUFFIX}`,
+    title: `Inktape: Audio Notebook for iPhone, iPad, Apple Watch and Mac${SUFFIX}`,
     description:
       'Take short notes and let the recording keep the rest. Tap any word or note to hear that moment again. Transcribed on your device. No account, no subscription.',
     ogImage: '/og/inktape.png',

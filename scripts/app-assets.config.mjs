@@ -145,6 +145,8 @@ export default [
     extraScreens: [
       { name: 'ipad', dirs: ['Marketing/Inktape 1.0/store-screenshots/final/ipad-*'] },
       { name: 'duo', dirs: ['Marketing/Inktape 1.0/store-screenshots/final/duo-*'] },
+      // The five Apple Watch shots (not overview-watch.png). There is no Mac store set yet.
+      { name: 'watch', dirs: ['Marketing/Inktape 1.0/store-screenshots/final/watch/watch-*'] },
     ],
   },
   {
