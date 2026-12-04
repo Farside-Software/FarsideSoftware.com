@@ -145,7 +145,12 @@ export default [
     extraScreens: [
       { name: 'ipad', dirs: ['Marketing/Inktape 1.0/store-screenshots/final/ipad-*'] },
       { name: 'duo', dirs: ['Marketing/Inktape 1.0/store-screenshots/final/duo-*'] },
-      // The five Apple Watch shots (not overview-watch.png). There is no Mac store set yet.
+      // The Mac store set (4 December 2026): mac-01 to mac-06 without mac-04 ("Ask Reels", held back from the store).
+      {
+        name: 'mac',
+        files: [1, 2, 3, 5, 6].map((n) => `Marketing/Inktape 1.0/store-screenshots/final/mac-0${n}.png`),
+      },
+      // The five Apple Watch shots (not overview-watch.png).
       { name: 'watch', dirs: ['Marketing/Inktape 1.0/store-screenshots/final/watch/watch-*'] },
     ],
   },
