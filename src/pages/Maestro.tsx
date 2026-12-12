@@ -31,7 +31,7 @@ const devicePreviews: DevicePreviewTile[] = [
     frame: 'w-[453px]',
   },
   {
-    label: 'iPhone Duo, folded',
+    label: 'iPhone Duo',
     title: 'Maestro on iPhone Duo',
     src: '/video/maestro-preview-duo.mp4',
     poster: '/video/maestro-preview-duo-poster.webp',
@@ -63,7 +63,8 @@ export default function Maestro() {
         poster: '/video/maestro-social-poster.webp',
         width: 720,
         height: 1280,
-        caption: 'A short looping video introducing Maestro. It opens with the question: Light show for your Tesla?',
+        caption:
+          'A looping video of Maestro’s 3-D stage. Cars from every Tesla model play a light show while their doors and trunks open and close to the music.',
       }}
       preview={{
         src: '/video/maestro-preview-mac.mp4',
