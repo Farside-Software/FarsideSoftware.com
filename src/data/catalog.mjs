@@ -47,7 +47,7 @@ export const apps = [
     slug: 'maestro',
     name: 'Maestro',
     storeName: 'Maestro - Light Show Studio',
-    source: 'Maestro',
+    source: 'Maestro-3d',
     job: 'Turn any song into a Tesla light show, choreographed on your iPhone, iPad, or Mac.',
     description:
       'Maestro turns any song into a Tesla light show. Watch it on a 3-D stage you can turn and zoom, with every Tesla detailed inside and out. Made on your device, no AI, nothing uploaded.',

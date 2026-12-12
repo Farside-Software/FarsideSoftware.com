@@ -50,7 +50,7 @@ export default function Maestro() {
     <AppShowcase
       name="Maestro"
       heading="Maestro - Light Show Studio"
-      tagline="Drop in a song. Get a Tesla light show you can watch on a 3-D stage, then play on your car. Made on your iPhone, iPad, or Mac."
+      tagline="Drop in a song. Get a Tesla light show you can watch on a 3-⁠D stage, then play on your car. Made on your iPhone, iPad, or Mac."
       icon={icon}
       accentColor={ACCENT_COLOR}
       app={app}

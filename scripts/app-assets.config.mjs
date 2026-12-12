@@ -26,18 +26,18 @@ export const APPS_DIR_FALLBACKS = ['../../../Molargik Software LLC/Apps'];
 export default [
   {
     app: 'maestro',
-    source: 'Maestro',
+    source: 'Maestro-3d',
     icon: 'Icons/AppIcon.png',
     iconComposer: 'App/Shared/AppIcon.icon',
-    // The 2.0 store set (build 41), kept with the app's marketing files.
+    // The 2.2.0 store set (the 3-D stage release), kept with the app's marketing files.
     screens: [
-      'Marketing/Maestro 2.0/store-screenshots/draft-2/mac',
+      'Marketing/Maestro 2.2.0/store-screenshots/final/mac',
     ],
     // The other platforms' sets become screens-<name>/ for the page's platform switch (src/data/screenSets.ts).
     extraScreens: [
-      { name: 'iphone', dirs: ['Marketing/Maestro 2.0/store-screenshots/draft-2/iphone'] },
-      { name: 'ipad', dirs: ['Marketing/Maestro 2.0/store-screenshots/draft-2/ipad'] },
-      { name: 'duo', dirs: ['Marketing/Maestro 2.0/store-screenshots/draft-2/duo-outer', 'Marketing/Maestro 2.0/store-screenshots/draft-2/duo-inner'] },
+      { name: 'iphone', dirs: ['Marketing/Maestro 2.2.0/store-screenshots/final/iphone'] },
+      { name: 'ipad', dirs: ['Marketing/Maestro 2.2.0/store-screenshots/final/ipad'] },
+      { name: 'duo', dirs: ['Marketing/Maestro 2.2.0/store-screenshots/final/duo-outer', 'Marketing/Maestro 2.2.0/store-screenshots/final/duo-inner'] },
     ],
   },
   {

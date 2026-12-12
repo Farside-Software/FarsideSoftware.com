@@ -39,8 +39,8 @@ const naturalCompare = new Intl.Collator('en', { numeric: true, sensitivity: 'ba
  */
 const SCREENSHOT_DIRS = {
   maestro: [
-    'Marketing/Maestro 2.0/store-screenshots/draft-2/iphone',
-    'Marketing/Maestro 2.0/store-screenshots/draft-2/mac',
+    'Marketing/Maestro 2.2.0/store-screenshots/final/iphone',
+    'Marketing/Maestro 2.2.0/store-screenshots/final/mac',
   ],
   opalite: [
     '../../Marketing/Opalite 2.0/store-screenshots/final/exports/iphone-*',
