@@ -99,7 +99,7 @@ const coreGuides = [
       {
         h2: 'Option 3: generate one from a song with Maestro',
         body: [
-          'Maestro is an app for iPhone, iPad, and Mac that turns any song into a Tesla light show in seconds. You drop in a song, preview the show on a model of your car, and export the .fseq and audio pair. It supports every Tesla model that supports light shows. On the Mac you can also edit the show channel by channel and use Install to USB, which checks the drive first.',
+          'Maestro is an app for iPhone, iPad, and Mac that turns any song into a Tesla light show in seconds. You drop in a song, watch it play on a 3-D model of your car, and export the .fseq and audio pair. It supports every Tesla model that supports light shows. On the Mac you can also edit the show channel by channel and use Install to USB, which checks the drive first.',
           'The trade-off is control. Maestro makes the creative choices for you, then lets you change them in the editor. If you want to place every flash yourself, xLights is the tool. If you want a good show from a song tonight, Maestro is built for that. There is a [side-by-side comparison](/guides/maestro-vs-xlights) if you are undecided.',
         ],
       },

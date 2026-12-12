@@ -114,7 +114,7 @@ export default function About() {
   useRouteMeta();
 
   const projects = [
-    { title: 'Maestro', tagline: 'Turns any song into a Tesla light show on iPhone, iPad, and Mac: on-device signal processing, a hardware-accurate fleet preview, a Sequence Editor, and USB-ready exports.', image: maestroIcon, path: '/maestro', accentColor: '#2D7FF9' },
+    { title: 'Maestro', tagline: 'Turns any song into a Tesla light show on iPhone, iPad, and Mac: on-device signal processing, a 3-D stage you can turn and zoom, a Sequence Editor, and USB-ready exports.', image: maestroIcon, path: '/maestro', accentColor: '#2D7FF9' },
     { title: 'Opalite', tagline: 'The ultimate color manager: six pickers, smart palettes, WCAG and color-blindness checks, a canvas, a community, and export to Procreate, Adobe, SwiftUI, and CSS.', image: opaliteIcon, path: '/opalite', accentColor: '#CAC0E8' },
     { title: 'SetDeck', tagline: 'Strength training companion: weekly routines, set-by-set logging, stats and achievements, hydration and calories, Apple Watch and Siri.', image: setDeckIcon, path: '/setdeck', accentColor: '#65DA92' },
     { title: 'Mygra', tagline: 'Intelligent migraine journal with on-device Apple Intelligence insights, weather correlations, Apple Health, and iCloud sync.', image: mygraIcon, path: '/mygra', accentColor: '#6E60FF' },

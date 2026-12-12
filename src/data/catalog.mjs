@@ -50,12 +50,12 @@ export const apps = [
     source: 'Maestro',
     job: 'Turn any song into a Tesla light show, choreographed on your iPhone, iPad, or Mac.',
     description:
-      'Maestro turns any song into a Tesla light show. On-device signal processing, a hardware-accurate fleet preview, a channel-level Sequence Editor on the Mac, and USB-ready exports. No AI, nothing uploaded.',
+      'Maestro turns any song into a Tesla light show. Watch it on a 3-D stage you can turn and zoom, with every Tesla detailed inside and out. Made on your device, no AI, nothing uploaded.',
     accent: '#2D7FF9',
     appStoreUrl: 'https://apps.apple.com/us/app/maestro-light-show-studio/id6803264666',
     macAppStoreUrl: 'https://apps.apple.com/us/app/maestro-light-show-studio/id6803264666?platform=mac',
     platforms: ['iPhone', 'iPad', 'Mac'],
-    languages: ['English', 'Spanish', 'German', 'Dutch', 'Norwegian'],
+    languages: ['English', 'Spanish', 'German', 'Dutch', 'Norwegian', 'French', 'Italian', 'Swedish', 'Danish', 'Simplified Chinese', 'Japanese', 'Korean'],
     price: 'Free to try, $12.99 one-time unlock',
     priceDetail: 'A sample show and your first two exports are free. One purchase unlocks unlimited shows and exports on every device. No subscription.',
     // HOLIDAY SALE: delete this whole `promo` block after November 22, 2026 to remove the

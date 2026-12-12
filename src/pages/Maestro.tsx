@@ -50,11 +50,11 @@ export default function Maestro() {
     <AppShowcase
       name="Maestro"
       heading="Maestro - Light Show Studio"
-      tagline="Drop in a song. Get a Tesla light show. Choreographed on your iPhone, iPad, or Mac, played on your car."
+      tagline="Drop in a song. Get a Tesla light show you can watch on a 3-D stage, then play on your car. Made on your iPhone, iPad, or Mac."
       icon={icon}
       accentColor={ACCENT_COLOR}
       app={app}
-      requirements={['iOS 17+', 'iPadOS 17+', 'macOS 14+', 'Model S · 3 · X · Y · Cybertruck']}
+      requirements={['iOS 18+', 'iPadOS 18+', 'macOS 15+', 'Model S · 3 · X · Y · Cybertruck']}
       screens={screens}
       heroLayout="wide"
       screensClassName="bg-well"
@@ -90,7 +90,7 @@ export default function Maestro() {
       about={{
         title: 'Maestro — Your Tesla’s Light Show Studio',
         intro:
-          'Drop in a song. Maestro listens to it the way a choreographer would, then writes a complete Tesla light show around what it hears: the beats, the key, the builds, the drops, the solos, even the quiet moments that deserve darkness. Preview it on a stage of hardware-accurate vehicles, fine-tune every channel in the Sequence Editor, then export the exact files the car wants.',
+          'Drop in a song. Maestro listens to it the way a choreographer would, then writes a complete Tesla light show around what it hears: the beats, the key, the builds, the drops, the solos, even the quiet moments that deserve darkness. Watch it play on a real 3-D stage, fine-tune every channel in the Sequence Editor on the Mac, then export the exact files the car wants.',
         sections: [
           {
             title: 'No AI. Just signal processing.',
@@ -101,8 +101,20 @@ export default function Maestro() {
             body: 'Every Tesla lamp has a personality, and Maestro knows all of them. Headlights that ramp, signatures that snap, pixel light bars on the cars that have them, interior ambient strips, and the closures: mirrors that fold on the hush, windows that dance, falcon doors that open for the finale, a charge port that saves its rainbow for the last chorus. Command budgets and thermal limits are respected so the car never refuses your show.',
           },
           {
-            title: 'See it before the driveway does',
-            body: 'A live preview stage plays your show on Model S, Model 3, Model X, Model Y, and Cybertruck, including pre-refresh 3 and Y bodies with their real lamp responses. Build a fleet of up to 15 of each, arrange rows or a circle, and watch the light wash between cars. Presentation mode turns your iPad or Mac into the party screen.',
+            title: 'A real 3-D stage',
+            body: 'The preview is a 3-D stage on asphalt at night. Turn it, zoom in, and move around the cars while the lamps throw their color on the ground. Every Tesla is a detailed 3-D car, inside and out: Model S, Model 3, Model X, Model Y, and Cybertruck, including the earlier Model 3 and Model Y. Stage Only mode turns your iPad or Mac into the party screen.',
+          },
+          {
+            title: 'Moving parts play along',
+            body: 'Falcon Wing doors, Model X front doors, liftgates and trunks, windows, mirrors, Model S door handles, charge ports, and the Cybertruck frunk all move with the show on the stage.',
+          },
+          {
+            title: 'Set up your own lineup',
+            body: 'Put as many as 15 of each model on the stage. Pick a layout, such as rows, columns, a ring, or a wedge, or move and turn each car by hand. Then watch the whole fleet play together.',
+          },
+          {
+            title: 'Shape every section',
+            body: 'If a section is not right, make it calmer or busier, or reroll it and keep the rest. You can also move where a section starts and ends, or change its type.',
           },
           {
             title: 'One library, every device',
@@ -122,9 +134,27 @@ export default function Maestro() {
           },
           {
             icon: '🚗',
-            title: 'Hardware-Accurate Fleet Preview',
+            title: 'A Real 3-D Stage',
             description:
-              'Five body styles with real lamp physics, ramping channels, diffused pixel bars, beams that wash the pavement, and one shared light field across the whole stage.',
+              'Turn it, zoom in, and move around every Tesla, inside and out, on blacktop at night. The lamps throw their color on the ground.',
+          },
+          {
+            icon: '🚪',
+            title: 'Moving Parts Play Along',
+            description:
+              'Falcon Wing doors, liftgates, trunks, windows, mirrors, and charge ports move with the show.',
+          },
+          {
+            icon: '🧩',
+            title: 'Your Own Lineup',
+            description:
+              'Up to 15 of each model. Pick a layout, or move and turn each car by hand.',
+          },
+          {
+            icon: '✂️',
+            title: 'Edit Song Sections',
+            description:
+              'Move where a section of the song starts and ends, or switch its type, from the section’s menu.',
           },
           {
             icon: '🎛️',
@@ -140,27 +170,15 @@ export default function Maestro() {
           },
           {
             icon: '📱',
-            title: 'Share-Ready Video',
+            title: 'Video From Your Camera Angle',
             description:
-              'Render the preview stage to video, including a vertical cut sized for TikTok, Reels, and Shorts.',
-          },
-          {
-            icon: '✨',
-            title: 'What’s New on Mac (1.6.0)',
-            description:
-              'Install to USB checks, Export for Multiple Cars, and German, Spanish, Norwegian, and Dutch.',
-          },
-          {
-            icon: '✨',
-            title: 'What’s New in 1.5.0',
-            description:
-              'Composition Shows stitch several songs into one performance, finished videos share straight to TikTok, Reels, and Shorts from the share sheet, and the whole app now supports VoiceOver.',
+              'Render the 3-D stage to video from the angle you pick, including a vertical cut sized for TikTok, Reels, and Shorts.',
           },
           {
             icon: '🌍',
-            title: 'Five Languages',
+            title: 'App in Twelve Languages',
             description:
-              'English, Spanish, German, Dutch, and Norwegian, with hardware-accurate previews in every one of them. German, Spanish, Norwegian, and Dutch arrive on the Mac in 1.6.0.',
+              'English, Spanish, German, Dutch, Norwegian, French, Italian, Swedish, Danish, Simplified Chinese, Japanese, and Korean.',
           },
         ],
         footnote:
@@ -170,7 +188,7 @@ export default function Maestro() {
         name: 'Maestro - Light Show Studio',
         applicationCategory: 'EntertainmentApplication',
         operatingSystem: 'iOS, iPadOS, macOS',
-        inLanguage: ['en', 'es', 'de', 'nl', 'nb'],
+        inLanguage: ['en', 'es', 'de', 'nl', 'nb', 'fr', 'it', 'sv', 'da', 'zh-Hans', 'ja', 'ko'],
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         url: APP_STORE_URL,
       }}
