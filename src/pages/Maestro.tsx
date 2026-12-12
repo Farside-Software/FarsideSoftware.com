@@ -72,13 +72,13 @@ export default function Maestro() {
         width: 1280,
         height: 720,
         caption:
-          'Thirty seconds of Maestro on the Mac: add a song, get a show for every Tesla, reroll a busy section, edit single lights, and export for the feed.',
+          'Thirty seconds of Maestro on the Mac: a light show on a 3-D stage with seven Teslas, seen from the front and the rear. It zooms in on a Model S, opens and closes the Model X doors and liftgate, arranges the cars in a ring, then shows the Sequence Editor and the video export.',
       }}
       afterScreens={
         <>
           <DevicePreviews
             accentColor={ACCENT_COLOR}
-            intro="Thirty-second tours of Maestro on iPhone, iPad and iPhone Duo. Tap to play."
+            intro="Thirty-second tours of Maestro’s light show on a 3-D stage, on iPhone, iPad and iPhone Duo. Tap to play."
             tiles={devicePreviews}
           />
           <section aria-label="Exported show counter" className="bg-deep py-16 sm:py-20">
