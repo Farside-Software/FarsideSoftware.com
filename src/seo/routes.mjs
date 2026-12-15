@@ -16,7 +16,7 @@ const staticRoutes = [
     path: '/',
     title: 'Farside Software: Independent apps for every Apple device',
     description:
-      'Independent apps for iPhone, iPad, Mac, Apple Watch, Apple TV, and Vision Pro. Private by design: Maestro, Opalite, SetDeck, Mygra, Stork, Waffle, and Backstamp, with the drawing and guessing party game Bad Artist coming soon.',
+      'Independent apps for iPhone, iPad, Mac, Apple Watch, Apple TV, and Vision Pro. Private by design: Maestro, Opalite, SetDeck, Mygra, Stork, Waffle, Backstamp, and the drawing and guessing party game Bad Artist.',
     ogImage: DEFAULT_OG,
     changefreq: 'weekly',
     priority: 1.0,
