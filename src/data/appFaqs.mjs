@@ -20,7 +20,7 @@ export const appFaqs = {
     },
     {
       "q": "Is my music uploaded anywhere?",
-      "a": "No. Maestro analyses your song on your device and does not use a generative model. Nothing is uploaded."
+      "a": "No. Maestro analyses your song on your device. Nothing is uploaded, and no generative model is involved."
     },
     {
       "q": "What files does Maestro export?",
@@ -34,7 +34,7 @@ export const appFaqs = {
   "opalite": [
     {
       "q": "Which devices does Opalite run on?",
-      "a": "Opalite runs on iPhone, iPad, Mac, Apple Watch, Apple TV and Vision Pro."
+      "a": "iPhone, iPad, Mac, Apple Watch, Apple TV and Vision Pro."
     },
     {
       "q": "What is free and what needs Onyx?",
@@ -60,7 +60,7 @@ export const appFaqs = {
   "mygra": [
     {
       "q": "Which devices does Mygra run on?",
-      "a": "Mygra is built for iPhone, iPad, Apple Watch, and Apple Vision Pro, and the App Store lists it as runnable on Apple silicon Macs."
+      "a": "iPhone, iPad, Apple Watch and Apple Vision Pro. The App Store also lists it as runnable on Apple silicon Macs."
     },
     {
       "q": "What is free and what does Mygra Plus add?",
@@ -86,7 +86,7 @@ export const appFaqs = {
   "badartist": [
     {
       "q": "Which devices does Bad Artist run on?",
-      "a": "Bad Artist is a drawing and guessing party game for iPhone Duo, iPhone, and iPad."
+      "a": "iPhone Duo, iPhone and iPad."
     },
     {
       "q": "How does Bad Artist pricing work?",
@@ -94,7 +94,7 @@ export const appFaqs = {
     },
     {
       "q": "Does Bad Artist Pro support Family Sharing?",
-      "a": "Yes. Bad Artist Pro is Family Shareable."
+      "a": "Yes. Bad Artist Pro supports Family Sharing."
     },
     {
       "q": "Does Bad Artist have ads or tracking?",
@@ -112,7 +112,7 @@ export const appFaqs = {
   "stork": [
     {
       "q": "Which devices does Stork run on?",
-      "a": "Stork runs on iPhone, iPad, Apple Watch and iPhone Duo. On a Mac or Apple Vision Pro it runs as the iPad app."
+      "a": "iPhone, iPad, Apple Watch and iPhone Duo. On a Mac or Apple Vision Pro it runs as the iPad app."
     },
     {
       "q": "What is free and what is Stork Pro?",
@@ -145,8 +145,8 @@ export const appFaqs = {
       "a": "On iPad, a free grid goes up to 2×2 and Syrup raises it to 4×4. On iPhone it is two panes, and on an unfolded iPhone Duo it is two free and up to four with Syrup."
     },
     {
-      "q": "What is free and what does Syrup cost?",
-      "a": "Waffle is free to use. Syrup is a one-time purchase that covers iPhone and iPad: larger grids, rearranging, pop-out windows, fullscreen and presets on iPad, unlimited saved layouts on iPhone, and a third and fourth pane and Desk Mode on iPhone Duo. Auto-refresh and content blocking are free."
+      "q": "What is free and what needs Syrup?",
+      "a": "Waffle is free to use. Syrup is a one-time purchase for iPhone and iPad: larger grids, rearranging, pop-out windows, fullscreen and presets on iPad, unlimited saved layouts on iPhone, and a third and fourth pane and Desk Mode on iPhone Duo. Auto-refresh and content blocking are free."
     },
     {
       "q": "Does Syrup support Family Sharing?",
@@ -164,7 +164,7 @@ export const appFaqs = {
   "backstamp": [
     {
       "q": "What do I need to run Backstamp?",
-      "a": "A Mac running macOS 26 or later. Backstamp is a Mac-only app on the Mac App Store and works with iCloud Photos libraries."
+      "a": "A Mac running macOS 26 or later. Backstamp is a Mac-only app that works on your Apple Photos library."
     },
     {
       "q": "How does Backstamp pricing work?",
@@ -172,7 +172,7 @@ export const appFaqs = {
     },
     {
       "q": "Does Backstamp Unlimited work with Family Sharing?",
-      "a": "Yes. The Unlimited product is configured as family shareable, and the app says it is shared with your family through Family Sharing."
+      "a": "Yes. Backstamp Unlimited supports Family Sharing."
     },
     {
       "q": "Does Backstamp change my library while scanning?",

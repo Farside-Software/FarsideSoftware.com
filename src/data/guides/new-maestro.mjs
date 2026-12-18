@@ -20,30 +20,30 @@ export default [
     summary: 'Song, colors, shape, export: a holiday show from start to finish.',
     ...CHECKED,
     intro: [
-      'A holiday light show is a regular Tesla light show with a song and a color scheme that suit the season. The car plays a .fseq sequence and an audio file from a USB drive, and the music comes out of the cabin speakers. The steps below use Maestro on iPhone, iPad, or Mac, and the result works on every Tesla that supports light shows.',
-      'Maestro has no special holiday mode. What it does have is occasion color presets, including Christmas and New Year’s Eve, and a set of controls for how busy and how bright a show feels. This guide walks through them in the order you will use them.',
+      'A holiday light show is a regular Tesla light show with a seasonal song and colors. The car plays a .fseq sequence and an audio file from a USB drive, and the music comes out of the cabin speakers. The steps below use Maestro on iPhone, iPad or Mac, and the result works on every Tesla that supports light shows.',
+      'Maestro has no holiday mode. It has occasion color presets, including Christmas and New Year’s Eve, and controls for how busy and bright a show feels. Here they are in the order you will use them.',
     ],
     sections: [
       {
         h2: 'Step 1: choose the song',
         body: [
-          'Any song can become a show, so pick one that people in the driveway will recognise. Quiet carols and big, loud arrangements both work, but they feel different: Maestro measures the beat, the builds, the drops, and the solos, then choreographs around them. A song with clear sections gives the show more to play with.',
+          'Pick a song people in the driveway will recognise. Quiet carols and loud arrangements both work, but they feel different. Maestro finds the beat, builds, drops and solos and choreographs around them, so a song with clear sections gives the show more to work with.',
           'On iPhone and iPad, tap New Show and choose where the song comes from:',
           {
             ul: [
-              'Song or Video File opens Files. Maestro accepts WAV, MP3, M4A, AAC, AIFF, FLAC, and also video files in MP4 or MOV.',
-              'Song from Music picks from your Music library. Songs bought from the iTunes Store or synced from a computer work. Songs from an Apple Music subscription are copy-protected and cannot be used, and a song that is not downloaded to the device has to be downloaded in the Music app first.',
+              'Song or Video File opens Files. Maestro takes WAV, MP3, M4A, AAC, AIFF and FLAC, plus video files in MP4 or MOV.',
+              'Song from Music picks from your Music library. Songs bought from the iTunes Store or synced from a computer work. Songs from an Apple Music subscription are copy-protected and cannot be used. A song that is not on the device has to be downloaded in the Music app first.',
               'Video from Photos uses the sound of a video. A video with no sound cannot make a show.',
             ],
           },
-          'On the Mac, New Show opens a file panel, and you can also drop a song onto the app. Songs can be up to 15 minutes long. Maestro converts whatever you pick into the 44.1 kHz WAV that the car needs, so you do not have to prepare the audio first. If the file is copy-protected or damaged, Maestro says so and offers to let you choose another song.',
-          'Maestro analyses the song on your device. It does not use a generative model, and nothing is uploaded. Seasonal songs often start with a long quiet intro, so listen for where the first real beat lands. The analysis marks the sections, drops, and solos it finds along the timeline, and you can see them before you export anything.',
+          'On the Mac, New Show opens a file panel, and you can also drop a song onto the app. Songs can be up to 15 minutes long. Maestro converts whatever you pick to the 44.1 kHz WAV the car needs, so there is nothing to prepare. If the file is copy-protected or damaged, Maestro says so and lets you choose another song.',
+          'Maestro analyses the song on your device and uploads nothing. Seasonal songs often open with a long quiet intro, so note where the first real beat lands. The sections, drops and solos it finds are marked on the timeline, and you can see them before you export.',
         ],
       },
       {
         h2: 'Step 2: set the colors and the energy',
         body: [
-          'Open the Look tab in the show workspace. It sits beside Sections and Lineup. Four controls matter for a holiday show:',
+          'Open the Look tab, next to Sections and Lineup. Four controls matter for a holiday show:',
           {
             ul: [
               'Intensity is a slider for how hard the choreography hits. Lower settings leave more room between effects.',
@@ -53,20 +53,20 @@ export default [
             ],
           },
           'For a seasonal palette, choose Manual Colors and open the Preset menu. Under Occasions you will find Christmas, New Year’s Eve, Valentine’s Day, Halloween, Fourth of July, and Birthday, and under Moods you will find Romantic, Spooky, and Party. Choosing Christmas fills the swatches with red, green, white, and gold, and New Year’s Eve uses gold, white, and blue. A preset also moves the intensity slider to a level that suits it. You can still change any swatch or the slider afterwards.',
-          'One honest limit: colors light the cabin and the screen only. Tesla’s exterior lamps have fixed colors, so the swatches do not change the headlights or tail lights. Exterior lights still flash and chase to the music. Settings apply the next time you generate or reroll a show.',
+          'One limit: colors light the cabin and the screen only. Tesla’s exterior lamps have fixed colors, so the swatches do not change the headlights or tail lights. The exterior lights still flash and chase to the music. Settings apply the next time you generate or reroll a show.',
         ],
       },
       {
         h2: 'Step 3: preview it on the 3-D stage',
         body: [
-          'The show plays on a 3-D stage with each Tesla modelled inside and out, and you can turn and zoom the view. Use the transport controls to play, pause, and scrub. Open the Lineup tab to choose which cars stand on the stage: you can place from 0 to 15 cars per model and body, and pick an arrangement. The Lineup is only for your preview and for videos. It does not change the file the car plays.',
-          'If a show flashes more than you like on screen, Settings has a Reduce Flashing choice that limits the preview to three flashes a second, or follows the system setting for Dim Flashing Lights and Reduce Motion. It affects the preview only. Exported shows are not changed, and light shows can contain bright flashes.',
+          'The show plays on a 3-D stage with each Tesla modelled inside and out. Turn and zoom the view, and use the transport controls to play, pause and scrub. The Lineup tab sets which cars stand on the stage, from 0 to 15 per model and body, and how they are arranged. The Lineup is for your preview and for videos only. It does not change the file the car plays.',
+          'If the preview flashes more than you like, Settings has a Reduce Flashing choice. It limits the preview to three flashes a second, or follows the system setting for Dim Flashing Lights and Reduce Motion. Exported shows are not changed, and light shows can contain bright flashes.',
         ],
       },
       {
         h2: 'Step 4: reshape the parts you do not like',
         body: [
-          'You rarely have to start over. The Sections tab lists the parts of the song, and each one has its own controls:',
+          'You rarely need to start over. The Sections tab lists the parts of the song, and each has its own controls:',
           {
             ul: [
               'Calmer and Busier regenerate only that section with fewer, gentler effects or with more.',
@@ -76,16 +76,16 @@ export default [
               'Undo steps back through your edits.',
             ],
           },
-          'For a holiday show, the quiet verse and the big chorus are good places to try Calmer and Busier. The Regenerate button on the Look tab makes a whole new show with a fresh seed instead. Editing needs a show that Maestro generated. The sample show and imported shows are read-only, so duplicate the sample first if you want to experiment.',
+          'A quiet verse and a big chorus are good places to try Calmer and Busier. The Regenerate button on the Look tab makes a whole new show with a fresh seed. Editing needs a show Maestro generated. The sample show and imported shows are read-only, so duplicate the sample first if you want to experiment.',
         ],
       },
       {
         h2: 'Step 5: export it for the car',
         body: [
-          'On iPhone and iPad, tap Export. The share sheet lets you choose where each file goes, and the confirmation says where they went: Files, AirDrop, or a USB drive. The two files are a .fseq and a .wav with the same base name. Maestro names both for you.',
+          'On iPhone and iPad, tap Export. The share sheet lets you choose where each file goes, and the confirmation says where they went: Files, AirDrop, or a USB drive. The two files are a .fseq and a .wav with the same base name, which Maestro sets for you.',
           'On the Mac, Export writes the files into a folder you choose, ideally the LightShow folder on your USB drive. The Mac also has Install to USB, which checks the drive before it writes anything. The [drive check guide](/guides/maestro-usb-drive-check-explained) explains each message it can show.',
           'Either way, the files must sit inside a top-level folder named LightShow, with a capital L and a capital S. The [USB drive guide](/guides/tesla-light-show-usb-drive) covers the drive format and the car side. When the drive is in, open Toybox, choose Light Show, and tap Schedule Show.',
-          'Maestro includes a sample show and two exported shows free. A single purchase unlocks unlimited shows and exports on iPhone, iPad, and Mac, with no subscription. A show is not tied to one model, so the same files run on any supported Tesla, and each car plays the lights it has. The [lights by model guide](/guides/tesla-light-show-lights-by-model) explains what that means in practice.',
+          'Maestro includes a sample show and two free exports. One purchase unlocks unlimited shows and exports on iPhone, iPad and Mac, with no subscription. A show is not tied to one model. The same files run on any supported Tesla, and each car plays the lights it has. The [lights by model guide](/guides/tesla-light-show-lights-by-model) has the details.',
         ],
       },
       {
@@ -93,11 +93,11 @@ export default [
         body: [
           {
             ul: [
-              'Pick the show’s mood first. Use a lower intensity and the Romantic or Christmas colors for a gentle tune, and a higher one for a party song.',
-              'Try two or three takes. Regenerate uses a fresh seed each time, so every take is different, and you can keep the one you like best.',
-              'Keep closures modest if the show is long. Doors, windows, and mirrors have their own limits, as the [troubleshooting checklist](/guides/tesla-light-show-not-working) explains.',
+              'Match intensity to the song: lower with the Romantic or Christmas colors for a gentle tune, higher for a party song.',
+              'Try two or three takes. Regenerate uses a fresh seed each time, so keep the one you like best.',
+              'Keep closures modest for a long show. Doors, windows and mirrors have their own limits, as the [troubleshooting checklist](/guides/tesla-light-show-not-working) explains.',
               'Running several cars? On the Mac, [multi-car export](/guides/tesla-light-show-multiple-cars) builds a folder for each car.',
-              'Test the drive at home before you invite anyone over. The popup should say Custom Light Show.',
+              'Test the drive at home before guests arrive. The popup should say Custom Light Show.',
             ],
           },
         ],
@@ -124,15 +124,15 @@ export default [
     summary: 'Every finding Maestro’s Mac drive check can show, and the fix for each.',
     ...CHECKED,
     intro: [
-      'Most light shows that fail to appear in a Tesla fail because of the drive, not the show. The [USB drive guide](/guides/tesla-light-show-usb-drive) lists Tesla’s rules, and the [troubleshooting checklist](/guides/tesla-light-show-not-working) works through symptoms. This guide is a companion: it explains what Maestro’s drive check on the Mac looks at, what each message means, and how to clear it.',
-      'The check is a Mac feature. On iPhone and iPad, Maestro exports the files through the share sheet and does not inspect a drive. The rules in this guide still apply to any drive, whichever tool made the show.',
+      'Most light shows that fail to appear in a Tesla fail because of the drive, not the show. The [USB drive guide](/guides/tesla-light-show-usb-drive) lists Tesla’s rules, and the [troubleshooting checklist](/guides/tesla-light-show-not-working) works through symptoms. This guide explains what Maestro’s drive check on the Mac looks at, what each message means and how to clear it.',
+      'The check is a Mac feature. On iPhone and iPad, Maestro exports the files through the share sheet and does not inspect a drive. The rules below apply to any drive, whichever tool made the show.',
     ],
     sections: [
       {
         h2: 'Where the drive check appears',
         body: [
           'On the Mac, open a show and choose File, then Install to USB. The sheet lists the drives it can see, with each drive’s format and size, for example exFAT and a capacity. Plug the stick in, and use Rescan if it does not appear. Each row carries a verdict: Looks good, Has a warning, or Has a problem.',
-          'Select a drive and the Drive doctor panel lists every finding for it, worst first. The sheet checks the stick before it writes anything, and it counts the show you are about to install, so it can warn about free space and name clashes.',
+          'Select a drive and the Drive doctor panel lists every finding, worst first. The sheet checks the stick before it writes anything, and it counts the show you are about to install, so it can warn about free space and name clashes.',
         ],
       },
       {
@@ -171,7 +171,7 @@ export default [
         h2: 'The TeslaCam warning',
         body: [
           'If there is a TeslaCam folder on the drive, the check warns you. Maestro’s message is to use one stick for TeslaCam and a second one just for light shows, because with both on one drive the car may treat it as a dashcam drive and not list your shows. Tesla’s own guide says the drive must not contain a top-level TeslaCam folder.',
-          'This is the one finding that is easy to miss, because everything else on the drive can look perfect. A dedicated light show stick avoids it for good.',
+          'This one is easy to miss, because everything else on the drive can look perfect. A stick used only for light shows avoids it.',
           'Maestro only reads the top level of the drive for this, and it ignores hidden entries whose names start with a dot. Case does not matter for this check, so TeslaCam, teslacam, and any other capitalization all trigger the warning.',
         ],
       },
@@ -193,15 +193,15 @@ export default [
       {
         h2: 'How to read the traffic light',
         body: [
-          'The icon beside each finding follows the verdict on the drive row. A check means the finding is fine. An informational note, such as several shows on one drive, also reads as fine. A triangle means a warning: the show may still install, but the car could misbehave, so read it. A red octagon means a problem. The worst finding sets the verdict for the drive, so one bad file name is enough to turn a whole row from Looks good to Has a warning.',
-          'Run the check again after every fix. Tap Rescan, and the list is rebuilt from what is on the drive now, not from what it held a minute ago.',
+          'The icon beside each finding follows the verdict on the drive row. A check means the finding is fine. An informational note, such as several shows on one drive, also reads as fine. A triangle is a warning: the show may still install, but the car could misbehave. A red octagon is a problem. The worst finding sets the drive’s verdict, so one odd file name turns a row from Looks good to Has a warning.',
+          'After every fix, tap Rescan. The list is rebuilt from what is on the drive now.',
         ],
       },
       {
         h2: 'After the install',
         body: [
-          'Eject the drive in Finder before you unplug it. A drive pulled out mid-write is a common cause of a file the car cannot read. Then plug the drive into a front USB or USB-C port, or the glovebox port, wait a few seconds, and open Toybox, Light Show, Schedule Show.',
-          'If the show is still not listed, Maestro’s own advice is a soft reset: hold both scroll wheels on the steering wheel until the screen restarts, then try again. Check the popup title too. Custom Light Show means the car found valid files, and plain Light Show means the drive, folder, or files still fall short.',
+          'Eject the drive in Finder before you unplug it, since a drive pulled mid-write often leaves a file the car cannot read. Then plug the drive into a front USB or USB-C port, or the glovebox port, wait a few seconds, and open Toybox, Light Show, Schedule Show.',
+          'If the show is still not listed, try a soft reset: hold both scroll wheels on the steering wheel until the screen restarts, then try again. Check the popup title too: Custom Light Show means the car found valid files, and plain Light Show means the drive, folder, or files still fall short.',
         ],
       },
       {

@@ -16,8 +16,8 @@ export default [
       'See two or more live webpages on one screen: a grid on iPad, two panes on iPhone, and up to four on an unfolded iPhone Duo. What is free, and what Syrup adds.',
     summary: 'Two live pages on iPhone, a grid on iPad, four panes on iPhone Duo.',
     intro: [
-      'Switching between tabs hides one page every time you look at another. If you are watching a score, a dashboard, or a delivery map while you read something else, that gets old quickly.',
-      'Waffle shows several live webpages on the screen together. Each one is a real, running page, not a screenshot. How many you get depends on the device, so this guide covers iPad, iPhone, and iPhone Duo, and says what is free and what needs Syrup, the one-time unlock.',
+      'Switching tabs hides one page every time you look at another. That gets old fast when you are watching a score, a dashboard or a delivery map while reading something else.',
+      'Waffle shows several live webpages on the screen together. Each is a real, running page, not a screenshot. How many you get depends on the device, so this guide covers iPad, iPhone and iPhone Duo, and says what is free and what needs Syrup, the one-time unlock.',
     ],
     sections: [
       {
@@ -31,32 +31,32 @@ export default [
               'iPhone Duo, unfolded: up to four panes on the inner display, arranged around the fold. Without Syrup you get two there. Panes three and four need Syrup.',
             ],
           },
-          'The rest of this guide goes device by device. The basics are the same everywhere: one pane or cell is selected at a time, and the address bar, Back, and Reload act on that one.',
+          'The basics are the same everywhere. One pane or cell is selected at a time, and the address bar, Back and Reload act on that one.',
         ],
       },
       {
         h2: 'On iPad: a grid of cells',
         body: [
-          'The iPad version is a grid of rows and columns. Each cell is its own browser, so what you do in one cell does not change the others. Use the grid icon in the toolbar, named Grid options, to add or remove rows and columns.',
+          'On iPad the screen is a grid of rows and columns. Each cell is its own browser, so what you do in one never changes the others. The grid icon in the toolbar, named Grid options, adds or removes rows and columns.',
           'Free grids stop at 2×2. With Syrup, the limit is 4 rows and 4 columns. Syrup also adds Rearrange, Fullscreen, and Pop Out for a cell.',
-          'Two shortcuts help once the grid fills up. Touch and hold a cell that is not selected and choose Copy To Selected Cell to load that page into the selected cell. On a keyboard, Command-L jumps to the address bar.',
-          'The full walkthrough is in [how to set up a grid of web pages](/guides/waffle-set-up-grid-of-pages). It covers sizing the grid, loading a page into each cell, and filling cells from bookmarks.',
+          'Two shortcuts help once the grid fills. Touch and hold a cell that is not selected and choose Copy To Selected Cell to load that page into the selected cell. On a keyboard, Command-L jumps to the address bar.',
+          'For sizing the grid, loading a page into each cell and filling cells from bookmarks, see [how to set up a grid of web pages](/guides/waffle-set-up-grid-of-pages).',
         ],
       },
       {
         h2: 'On iPhone: two panes',
         body: [
-          'A new iPhone layout starts with two panes. Tap a pane to select it. The bar at the bottom of the screen controls the selected pane.',
-          'The two panes stack one above the other when the phone is upright. Turn the phone sideways and they sit next to each other. Waffle works this out from the size of the screen, so there is nothing to switch on.',
+          'A new iPhone layout starts with two panes. Tap a pane to select it, and the bar at the bottom controls it.',
+          'The two panes stack one above the other when the phone is upright. Turn the phone sideways and they sit side by side. Waffle works this out from the screen size, so there is nothing to switch on.',
           'A divider sits between the two panes. Drag it to give one page more room. The split can be anywhere from 20 percent to 80 percent. A new pane shows the card Empty Pane until you open a page in it.',
-          'If you want one page to take the whole screen for a moment, open the ••• menu and choose Maximize Pane. The same menu item then reads Show All Panes. Swap Panes in that menu trades the two pages.',
+          'To give one page the whole screen, open the ••• menu and choose Maximize Pane. The item then reads Show All Panes. Swap Panes in the same menu trades the two pages.',
         ],
       },
       {
         h2: 'On iPhone Duo: up to four panes',
         body: [
           'Folded, iPhone Duo behaves like a regular iPhone: two panes. Its controls sit in a column along the edge of the screen instead of in a bottom bar.',
-          'Unfold it and the inner display opens up to four panes. The fold is the seam between two groups of panes, so no page is ever cut in half by it. Waffle keeps the pages loaded when you fold and unfold, so the pages do not reload.',
+          'Unfold it and the inner display opens up to four panes. The fold is the seam between two groups of panes, so no page is ever cut in half by it. Waffle keeps the pages loaded when you fold and unfold, so nothing reloads.',
           'If you fold the phone again with more than two panes open, the folded display shows the selected pane, and a hint reads Unfold your iPhone Duo to see all of them. The other panes wait. Use the pane switcher, which reads like 1 of 3, to move between them. Tap it for the next pane, or touch and hold to choose one.',
           'Syrup adds the third and fourth pane on the inner display, and Desk Mode. In Desk Mode you half-fold the phone like a laptop: live pages on the upright half, controls on the flat half.',
         ],
@@ -73,7 +73,7 @@ export default [
       {
         h2: 'Pairings that work well',
         body: [
-          'Two panes are enough for more jobs than you might expect. The point is to keep one page you are watching next to one page you are using.',
+          'Two panes cover more than you would think: one page you are watching next to one you are using.',
           {
             ul: [
               'A live scoreboard or dashboard in one pane, with an article or a game thread in the other.',
@@ -82,32 +82,32 @@ export default [
               'A reference page next to a form you are filling in, so you stop flipping back and forth.',
             ],
           },
-          'On iPad, the larger grid suits a wall of pages you check in a row, such as several dashboards, with a timer on each. Set a timer only on the ones that change.',
-          'Because each pane is separate, signing in or scrolling in one pane never moves another. Back and Forward also act on the selected pane only, so you can step back through one page’s history while the other stays where it is.',
+          'On iPad, a larger grid suits a wall of dashboards you check in a row. Put a refresh timer only on the ones that change.',
+          'Each pane is separate, so signing in or scrolling in one never moves another. Back and Forward act on the selected pane only.',
         ],
       },
       {
         h2: 'Keep a pane current',
         body: [
-          'Side-by-side viewing is most useful for pages that change. Touch and hold the Reload button to set auto-refresh on the selected pane: every 30 seconds, every minute, every 5 minutes, or every 15 minutes. It is free, and each pane keeps its own timer. See [how to auto-refresh a page](/guides/waffle-auto-refresh-a-cell).',
+          'Side by side works best for pages that change. Touch and hold the Reload button to set auto-refresh on the selected pane: every 30 seconds, every minute, every 5 minutes, or every 15 minutes. It is free, and each pane keeps its own timer. See [how to auto-refresh a page](/guides/waffle-auto-refresh-a-cell).',
           'When a pane is tucked away behind another one, its timer pauses.',
         ],
       },
       {
         h2: 'Fewer ads and trackers in each pane',
         body: [
-          'With several pages on screen, clutter adds up fast. Waffle has a Content Blocking switch, named Block Ads, Trackers & Cookie Banners, in Settings. It is on by default and it is free.',
-          'It applies to every pane. To change it for one pane, open ••• then This Page then Content Blocking, and choose Follow Settings, Always Block, or Never Block. If a site breaks, choose Don’t Block on This Site and Waffle remembers it under Never Blocked in Settings.',
+          'Several pages on screen means several times the clutter. Settings has a Content Blocking switch, named Block Ads, Trackers & Cookie Banners. It is free and on by default.',
+          'It applies to every pane. To change one pane, open ••• then This Page then Content Blocking, and choose Follow Settings, Always Block, or Never Block. If a site breaks, choose Don’t Block on This Site and Waffle remembers it under Never Blocked in Settings.',
           'When blocking is active on a pane, the This Page submenu also shows how many items were blocked on the current page.',
         ],
       },
       {
         h2: 'Save the arrangement',
         body: [
-          'A layout is a saved set of panes: how many, the pages in them, the split, and each pane’s refresh timer. On iPhone and iPhone Duo, open ••• and choose Save Layout, or use New in the Layouts section of Layouts & Bookmarks and pick Save Open Panes.',
+          'A layout is a saved set of panes: how many, their pages, the split and each pane’s refresh timer. On iPhone and iPhone Duo, open ••• and choose Save Layout, or use New in the Layouts section of Layouts & Bookmarks and pick Save Open Panes.',
           'The free plan keeps one saved layout. Syrup lets you keep as many as you like.',
           'Bookmarks and presets sync through iCloud, so the library is the same across your own devices. On iPad, the same idea is called a preset. See [how to save and share a preset](/guides/waffle-save-and-share-a-preset).',
-          'A layout saved with four panes opens with its first two on a screen that holds two, or on a free plan, so it never fails to open.',
+          'A layout saved with four panes opens its first two on a screen that holds two, or on a free plan, so it always opens.',
         ],
       },
     ],

@@ -20,17 +20,17 @@ export default [
       'See exactly what Opalite writes for OKLCH and Display P3 in CSS, SwiftUI, Tailwind and design tokens, with real output samples and which exports need Onyx.',
     summary: 'The real CSS, SwiftUI and Tailwind output for OKLCH and Display P3 colors.',
     intro: [
-      'A hex code tells you very little about how a color behaves. OKLCH tells you how light it looks, how vivid it is, and where it sits on the hue wheel, and Display P3 describes colors that sRGB cannot reach. Developers meet both when a design system grows past a handful of hex values.',
-      'This guide shows what Opalite does with each. It covers where the values appear in the app, then the exact text the CSS, SwiftUI and Tailwind exports produce, so you know what lands in your project before you export. The samples use a made-up palette called Brand.',
+      'A hex code says little about how a color behaves. OKLCH says how light it looks, how vivid it is and where it sits on the hue wheel. Display P3 covers colors sRGB cannot reach. Developers meet both once a design system grows past a handful of hex values.',
+      'This guide shows what Opalite does with each: where the values appear in the app, then the exact text the CSS, SwiftUI and Tailwind exports produce, so you know what lands in your project. The samples use a made-up palette called Brand.',
     ],
     sections: [
       {
         h2: 'OKLCH in two minutes',
         body: [
-          'OKLCH describes a color with three numbers. L is perceived lightness, C is chroma (how vivid it is), and H is the hue angle in degrees. Because L tracks how bright a color looks, you can change only L to get a lighter or darker version that still reads as the same color. That is the property that makes it useful for tints and shades.',
-          'Hex and RGB mix lightness, hue and vividness together, so nudging one channel changes all three in ways that are hard to predict. In OKLCH you can hold hue and chroma steady and move lightness alone, or hold lightness and rotate the hue to find a companion color that looks equally bright.',
-          'OKLCH is a way of describing a color, not a display gamut. An OKLCH value can name a color that sRGB cannot show. Opalite takes that into account in both directions, as the next sections explain.',
-          'Opalite writes OKLCH in CSS syntax: lightness as a percentage with one decimal, chroma with three decimals, and hue with two, as in oklch(58.9% 0.096 190.32). A color with opacity gets a slash and the alpha at the end.',
+          'OKLCH describes a color with three numbers. L is perceived lightness, C is chroma (how vivid it is) and H is the hue angle in degrees. Because L tracks how bright a color looks, changing only L gives a lighter or darker version that still reads as the same color. That makes it good for tints and shades.',
+          'Hex and RGB mix lightness, hue and vividness together, so nudging one channel changes all three unpredictably. In OKLCH you can hold hue and chroma and move lightness alone, or hold lightness and rotate the hue to find a companion color that looks equally bright.',
+          'OKLCH describes a color. It is not a display gamut, and an OKLCH value can name a color sRGB cannot show. Opalite handles that in both directions, as the next sections explain.',
+          'Opalite writes OKLCH in CSS syntax: lightness as a percentage with one decimal, chroma with three and hue with two, as in oklch(58.9% 0.096 190.32). A color with opacity gets a slash and the alpha at the end.',
         ],
       },
       {
@@ -45,8 +45,8 @@ export default [
       {
         h2: 'What the CSS export writes',
         body: [
-          'Each color becomes four custom properties at most: an rgb() value under the plain name, then -hex, -oklch, and, only for a color outside sRGB, -p3. Names come from the color name in lowercase with hyphens, and exporting a palette puts the palette name in front. A paired dark palette adds a prefers-color-scheme: dark block that redeclares the same names.',
-          'This is the output for a palette called Brand with a teal, Lagoon, and a wide-gamut green, Neon Lime, plus a dark Lagoon:',
+          'Each color becomes up to four custom properties: an rgb() value under the plain name, then -hex, -oklch and, only for a color outside sRGB, -p3. Names come from the color name in lowercase with hyphens, and exporting a palette puts the palette name in front. A paired dark palette adds a prefers-color-scheme: dark block that redeclares the same names.',
+          'Here is the output for the Brand palette: a teal, Lagoon, a wide-gamut green, Neon Lime, and a dark Lagoon:',
           { code: `/* Brand - Exported from Opalite */
 :root {
   --brand-lagoon: rgb(26, 143, 138);
@@ -65,19 +65,19 @@ export default [
     --brand-lagoon-oklch: oklch(76.7% 0.108 190.60);
   }
 }` },
-          'Notice that --brand-neon-lime is the clipped sRGB version of a color sRGB cannot hold, and its true value is in -p3. Opalite does not decide which one your site uses. You do. A common pattern, written by hand and not part of the export, is to start with the sRGB value and swap in the P3 one only where the browser understands it:',
+          '--brand-neon-lime is the clipped sRGB version of a color sRGB cannot hold. Its true value is in -p3, and you decide which one your site uses. A common pattern, written by hand and not part of the export, starts with the sRGB value and swaps in the P3 one where the browser supports it:',
           { code: `@supports (color: color(display-p3 0 0 0)) {
   :root {
     --brand-neon-lime: var(--brand-neon-lime-p3);
   }
 }` },
-          'Check the browsers you target before you rely on oklch() or color(display-p3 ...) without a fallback. The export always includes the rgb() and hex values so a fallback is one line away.',
+          'Check your target browsers before using oklch() or color(display-p3 ...) without a fallback. The export always includes the rgb() and hex values, so a fallback is one line away.',
         ],
       },
       {
         h2: 'What the SwiftUI export writes',
         body: [
-          'The SwiftUI export is a Color extension with one static constant per color, named in lowerCamelCase with the palette name as a prefix. Channels are written with three decimals. This is the same Brand palette:',
+          'The SwiftUI export is a Color extension with one static constant per color, named in lowerCamelCase with the palette name as a prefix, and channels to three decimals. Same Brand palette:',
           { code: `// Brand - Exported from Opalite
 import SwiftUI
 
@@ -104,7 +104,7 @@ extension Color {
       {
         h2: 'Tailwind, tokens and the other formats',
         body: [
-          'Other code and token exports treat wide colors differently. Each of these is read from the exporter, so you can pick the one that matches your pipeline:',
+          'The other code and token exports handle wide colors differently. Pick the one that matches your pipeline:',
           {
             ul: [
               'Tailwind: a v4 @theme block with --color-<palette>-<name> variables written in oklch(). A color outside sRGB gets a comment with its sRGB fallback, such as --color-brand-neon-lime: oklch(82.9% 0.321 144.49); /* outside sRGB, fallback #00F03D */.',
@@ -115,21 +115,21 @@ extension Color {
               'Sass, Android and Figma Variables: these keep an sRGB value. Sass and Android add a comment that the color is an sRGB approximation, and Figma Variables are flattened to sRGB with the Display P3 original kept in the description.',
             ],
           },
-          'Under the export list, Opalite says “Colors keep their wide-gamut values where the format supports them. Other formats get an sRGB approximation.” That sentence summarizes the list above.',
+          'Under the export list, Opalite says: “Colors keep their wide-gamut values where the format supports them. Other formats get an sRGB approximation.”',
         ],
       },
       {
         h2: 'Building a lightness scale with OKLCH',
         body: [
-          'The easiest way to put OKLCH to work is the Scale tab, next to Contrast and Color Vision in a palette’s accessibility sheet. Pick a base color and Opalite builds 11 steps, 50 through 950. Each step keeps the base color’s hue and chroma while lightness moves in even steps from 0.97 to 0.17. Where a vivid color cannot reach a step inside sRGB, the chroma is reduced to fit, and the step says so.',
-          'When Display P3 holds more chroma than the sRGB step, the detail view also shows the P3 value and notes that the sRGB color is the one saved. Add as Palette saves the 11 colors, which you can then export with any format above. Run the result through the [contrast checker](/guides/check-palette-contrast-all-pairs) before it ships, since even lightness steps do not guarantee readable text pairs.',
-          'If your starting point is a photo rather than a brand color, [build the palette from the image first](/guides/build-a-color-palette-from-a-photo) and generate the scale from your accent.',
+          'The quickest way to use OKLCH is the Scale tab, next to Contrast and Color Vision in a palette’s accessibility sheet. Pick a base color and Opalite builds 11 steps, 50 through 950. Each keeps the base hue and chroma while lightness moves in even steps from 0.97 to 0.17. Where a vivid color cannot reach a step inside sRGB, the chroma is reduced to fit, and the step says so.',
+          'When Display P3 holds more chroma than the sRGB step, the detail view also shows the P3 value and notes that the sRGB color is the one saved. Add as Palette saves the 11 colors, which you can then export with any format above. Run the result through the [contrast checker](/guides/check-palette-contrast-all-pairs) before it ships. Even lightness steps do not guarantee readable text pairs.',
+          'Starting from a photo instead? [Build the palette from the image first](/guides/build-a-color-palette-from-a-photo), then generate the scale from your accent.',
         ],
       },
       {
         h2: 'What needs Onyx',
         body: [
-          'Exporting as an Opalite File or an Image is free, and a palette can also be exported as a PDF for free. Every other format in this guide, including CSS, SwiftUI, Tailwind, the token formats, Adobe ASE, GIMP and Procreate, needs Onyx. Onyx is a one-time purchase with no subscription. You can see the OKLCH and Display P3 values and copy them in any free session.',
+          'Exporting as an Opalite File or an Image is free, and a palette can also be exported as a PDF for free. Every other format in this guide, including CSS, SwiftUI, Tailwind, the token formats, Adobe ASE, GIMP and Procreate, needs Onyx. Onyx is a one-time purchase with no subscription. You can view and copy the OKLCH and Display P3 values for free.',
           'For more on Opalite, see the [Opalite page](/opalite).',
         ],
       },

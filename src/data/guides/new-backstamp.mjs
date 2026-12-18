@@ -18,42 +18,42 @@ export default [
       'A photo can lack a date or carry the wrong one. See how Backstamp flags suspects, which evidence it reads, how Confident, Likely and Rough differ, and what you review before Apply.',
     summary: 'Which photos get flagged, where each suggested date comes from, and what you check before Apply.',
     intro: [
-      'Fixing a photo date is easy when you know the right date. The hard part is the photos where you do not. A scan with today’s date, a picture saved from a message, or a file copied from an old drive can all land in the wrong year with nothing to say what the right one is.',
-      'Backstamp is a small Mac utility that looks for that missing information. This guide explains how it decides a date looks wrong, what evidence it reads, how to interpret the confidence badges, and what you review before anything changes. For the click-by-click scan, see [how to scan your library and fix photo dates in Backstamp](/guides/backstamp-fix-photo-dates).',
+      'Fixing a photo date is easy when you know the right one. Often you do not. A scan, a picture saved from a message or a file copied off an old drive can land in the wrong year with nothing to say which year is right.',
+      'Backstamp is a small Mac utility that goes looking for that missing information. This guide covers how it decides a date looks wrong, what evidence it reads, what the confidence badges mean and what you check before anything changes. For the click-by-click scan, see [how to scan your library and fix photo dates in Backstamp](/guides/backstamp-fix-photo-dates).',
     ],
     sections: [
       {
         h2: 'Why a photo has no date or the wrong one',
         body: [
-          'Photos files each item by the capture date it finds. A photo can arrive with no usable date, or with the date of the day it was imported. The usual causes are covered in the guide on [fixing wrong or missing photo dates in Apple Photos](/guides/fix-wrong-photo-dates-apple-photos-mac): scans of prints, photos saved from apps, files copied from drives, and cameras with an unset clock.',
+          'Photos files each item by its capture date. A photo can arrive with no usable date, or with the day it was imported. The usual causes are in the guide on [fixing wrong or missing photo dates in Apple Photos](/guides/fix-wrong-photo-dates-apple-photos-mac): scans of prints, photos saved from apps, files copied from drives, and cameras with an unset clock.',
           'Backstamp flags two kinds of problem. A photo with no creation date is always flagged, and its reason reads No date. A photo is also flagged when it was part of a bulk import and its date sits on the import day. The reason then reads like Imported with 40 others · dated on its import day.',
           'A bulk import means at least 25 items added within ten minutes of each other. A creation date within a day of the added date counts as the import day. A photo dated in the last 3 days is flagged only if it was part of a bulk import too. That guard keeps ordinary new iPhone photos out of the list.',
           'You can change these limits in Settings under Date suspects. Turn on Flag every recent photo if you want recent photos flagged without the bulk-import condition. Changes apply at the next scan.',
-          'The flag is a prompt to look, not a verdict. Plenty of flagged photos turn out to be right, and Backstamp tells you so after it reads the original.',
+          'A flag is a prompt to look, not a verdict. Plenty of flagged photos turn out to be fine, and Backstamp says so once it reads the original.',
         ],
       },
       {
         h2: 'Where Backstamp looks for the real date',
         body: [
-          'Flagging is only the start. When you click Find Dates, Backstamp reads each suspect’s original file and compares it with the rest of your library. It keeps every candidate date it finds, sorted by how much it trusts the source. The most trusted one becomes the suggestion. The rest stay in the inspector under Date evidence.',
+          'When you click Find Dates, Backstamp reads each suspect’s original file and compares it with the rest of your library. It keeps every candidate date, ranked by how much it trusts the source. The top one becomes the suggestion. The rest stay in the inspector under Date evidence.',
           'In order of trust, the evidence is:',
           {
             ol: [
               'Dates stored inside the file. For photos this includes EXIF DateTimeOriginal, XMP dates, EXIF DateTimeDigitized, a GPS date stamp, and a PNG Creation Time. For videos it includes the QuickTime creation date and the movie header’s creation time.',
-              'A library match. A photo elsewhere in your library that looks the same or comes from the same moment, and that has a trustworthy date.',
+              'A library match: a photo elsewhere in your library that looks the same or comes from the same moment, and has a trustworthy date.',
               'A phone file-number sequence. An IMG_ file number that sits between library photos from the same phone.',
               'The file name, when it contains a date, such as IMG_20150312_143015 or a screenshot name.',
               'An app comment clue, where an app wrote an iOS version into the file.',
             ],
           },
-          'Videos are read by streaming the start of the file. Backstamp stops as soon as it finds the date, so most videos download only a few megabytes. Some videos keep their dates at the end, and Settings has a Download full videos when needed switch and a limit for those.',
-          'Backstamp ignores any candidate dated before 1990 or more than a day in the future. That removes the epoch-zero and unset-clock dates that cameras sometimes write.',
+          'Videos are read by streaming from the start of the file, and Backstamp stops as soon as it finds the date. Some videos keep their dates at the end. For those, Settings has a Download full videos when needed switch and a size limit.',
+          'Backstamp drops any candidate dated before 1990 or more than a day in the future. That clears out the epoch-zero and unset-clock dates some cameras write.',
         ],
       },
       {
         h2: 'What each kind of evidence means',
         body: [
-          'A date inside the file is the strongest evidence, because the camera or phone wrote it when the picture was taken. If the file’s time has no time zone attached, Backstamp assumes your Mac’s local zone and says so in the candidate’s detail line. GPS dates are read as UTC.',
+          'A date inside the file is the strongest evidence, because the camera or phone wrote it at capture. If the file’s time has no time zone attached, Backstamp assumes your Mac’s local zone and says so in the candidate’s detail line. GPS dates are read as UTC.',
           'A library match is the next best. Backstamp compares how photos look and calls it a duplicate or a same-moment photo when they are close enough. A same-moment match also needs a supporting clue: a matching file name, a nearby file number, or at least two more similar photos from the same two days. Photos whose names contain Grok, edited or Screenshot are ignored as references, and so are other suspects.',
           'A phone sequence works like this. If IMG_0464 has no date but IMG_0460 and IMG_0470 do, the date can fall between theirs. Several phones can share the same numbers, so Backstamp only offers a sequence date when something corroborates it, such as a similar photo from within 10 days or an iOS version in an app comment that fits.',
           'A file name is weaker. Many names carry only the day, so Backstamp sets the time to 12:00 and says so. App comments are the weakest: they give an iOS release window, and Backstamp suggests the middle of it, as a date only.',
@@ -63,8 +63,8 @@ export default [
         h2: 'Reading Confident, Likely and Rough',
         body: [
           'Every candidate carries a badge. Confident covers dates from inside the file, library matches, and corroborated phone sequences. Likely covers a date in a file name, an app comment, and the plain TIFF DateTime tag. Rough applies to album-position estimates, which come only from the Albums tool.',
-          'The badge is a statement about the source, not a promise. Two Confident candidates can disagree, and the inspector shows both with their sources so you can pick. Click Use on the one you trust, or use Set date by hand to enter your own.',
-          'Overview summarizes the result as counts of confident, likely and rough suggestions. Settings has a picker, “Accept All” uses suggestions that are at least, which controls how far the Accept All button reaches. The default is Confident.',
+          'A badge rates the source, not the answer. Two Confident candidates can disagree, and the inspector shows both with their sources. Click Use on the one you trust, or use Set date by hand.',
+          'Overview counts suggestions by badge. In Settings, the “Accept All” uses suggestions that are at least picker sets how far the Accept All button reaches. The default is Confident.',
         ],
       },
       {

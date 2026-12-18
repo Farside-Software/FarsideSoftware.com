@@ -7,22 +7,22 @@ export default [
     app: 'mygra',
     og: '/og/mygra.png',
     short: 'How to prepare a migraine log for your neurologist',
-    title: 'How to Prepare a Migraine Log for Your Neurologist (Without Sharing Your Data)',
+    title: 'How to Prepare a Migraine Log for Your Neurologist (and Share Only What You Choose)',
     h1: 'How to prepare a migraine log for your neurologist, without sharing more than you choose',
     description:
       'Build a clinical PDF from your Mygra migraine log: pick 1, 3 or 6 months, choose which personal details to print, add MIDAS and HIT-6, then share it only where you decide.',
     summary: 'What the Mygra clinical PDF contains, and how you control what leaves the app.',
     intro: [
-      'A good migraine log answers the questions a clinic asks: how often, how long, how bad, what you took, and what came before. Mygra can turn your journal into a clinical PDF so you do not have to read entries aloud in the appointment.',
-      'This guide covers what the PDF contains, how to build it, which details you can leave out, and what Mygra does and does not do with the file. It describes the app only. It is not medical advice, and Mygra is a journal, not a medical device. Your clinic decides what it needs.',
+      'A good migraine log answers what a clinic asks: how often, how long, how bad, what you took and what came before. Mygra can turn your journal into a clinical PDF, so you do not have to read entries aloud in the appointment.',
+      'This guide covers what the PDF contains, how to build it, which details you can leave out and where the file goes. It describes the app only and is not medical advice. Your clinic decides what it needs.',
     ],
     sections: [
       {
         h2: 'What you need first',
         body: [
-          'The PDF is built from your entries, so it is only as useful as the log behind it. If you have not started, see [how to log a migraine in Mygra](/guides/mygra-log-a-migraine). For severe attacks, [Attack Mode](/guides/mygra-start-attack-mode) lets you start with one tap and add triggers and notes afterward.',
-          'Logging, history, and the dashboard are free. The PDF report is part of Mygra Plus. Without Plus, the Export Migraines as PDF row in Settings shows a Plus badge, and tapping it opens the paywall instead of the report setup.',
-          'Apple Health is optional, but if you connect it, each entry can carry values such as sleep and water, and those appear in the report. [Connecting Apple Health](/guides/mygra-connect-apple-health) is covered in its own guide.',
+          'The PDF is only as useful as the log behind it. If you have not started, see [how to log a migraine in Mygra](/guides/mygra-log-a-migraine). For severe attacks, [Attack Mode](/guides/mygra-start-attack-mode) lets you start with one tap and add triggers and notes afterward.',
+          'Logging, history and the dashboard are free. The PDF report is part of Mygra Plus. Without Plus, the Export Migraines as PDF row in Settings shows a Plus badge, and tapping it opens the paywall instead of the report setup.',
+          'Apple Health is optional. If you connect it, entries can carry values such as sleep and water, and those appear in the report. See [connecting Apple Health](/guides/mygra-connect-apple-health).',
         ],
       },
       {
@@ -65,24 +65,24 @@ export default [
       {
         h2: 'Where the file goes',
         body: [
-          'Tap Create PDF and Mygra builds the report on your device from the entries already stored there. It draws the pages itself as a US Letter PDF and writes a file named like Mygra_Migraines with a date and time into the device’s temporary folder. The code does not upload the file anywhere.',
-          'A sheet titled PDF Report Ready appears with two buttons. Share opens the standard iOS share sheet, where you pick Messages, Mail, AirDrop, or another destination yourself. Save to Files opens the document picker so you can keep a copy where you choose. When you close the sheet, Mygra deletes its temporary copy. Anything you shared or saved is yours, and Mygra does not control it from there.',
-          'That is the practical meaning of sharing less. The report goes only where you send it, and you decide how much personal detail it carries before it exists.',
+          'Tap Create PDF and Mygra builds a US Letter PDF on your device from the entries already stored there. The file, named like Mygra_Migraines with a date and time, goes into the device’s temporary folder. Mygra does not upload it.',
+          'A sheet titled PDF Report Ready appears with two buttons. Share opens the standard iOS share sheet, where you pick Messages, Mail, AirDrop, or another destination yourself. Save to Files opens the document picker so you can keep a copy where you choose. When you close the sheet, Mygra deletes its temporary copy. Anything you shared or saved is out of Mygra’s hands from there.',
+          'So the report goes only where you send it, and you decide how much personal detail it carries before it exists.',
         ],
       },
       {
         h2: 'What is included even with details off',
         body: [
-          'The three switches control the Patient section only. Attack Detail still prints whatever you wrote in each entry. If a note names a person, a workplace, or a medication brand you would rather not show, edit the entry first or review the PDF before you send it.',
+          'The three switches control the Patient section only. Attack Detail still prints whatever you wrote in each entry. If a note names a person, a workplace or a brand you would rather not show, edit the entry first or read the PDF before you send it.',
           'The weather line can include a place name such as a city, because Mygra stores a short location description with the weather it captures. Open a few entries in the report and check what they say.',
-          'The report also prints the date and time of every attack. For most clinic visits that is the point, but it is worth knowing if you plan to share the file more widely.',
+          'The report also prints the date and time of every attack. That is the point for a clinic visit, but keep it in mind if you share the file more widely.',
         ],
       },
       {
         h2: 'Where your data lives while you prepare it',
         body: [
-          'Mygra stores your journal with SwiftData. The app is set up to use your private iCloud database through its own iCloud container, so your entries sync across your devices. If that container is unavailable, the code falls back to a store on the device. Onboarding says entries are stored on your device and in your own iCloud, and that Mygra does not send your health data to third parties.',
-          'Weather is the one lookup to know about. When Mygra captures conditions, it sends your location to Apple’s weather service and uses Apple’s geocoder to turn the position into a place name. Farside’s [privacy policy](/privacy) describes this and says the location is used for that request only. The PDF itself needs no network, because it is built from what is already saved.',
+          'Mygra stores your journal with SwiftData. The app is set up to use your private iCloud database through its own iCloud container, so your entries sync across your devices. If that container is unavailable, the code falls back to a store on the device. Entries are not kept anywhere else.',
+          'Weather is the lookup to know about. When Mygra captures conditions, it sends your location to Apple’s weather service and uses Apple’s geocoder to turn the position into a place name. Farside’s [privacy policy](/privacy) describes this and says the location is used for that request only. The PDF itself needs no network, because it is built from what is already saved.',
           'Settings also has a Backup & Sync section that shows the iCloud status and a Sync Now button. If you delete all migraines, the app warns that they are removed from every iCloud-enabled device and requires an internet connection.',
         ],
       },
@@ -91,10 +91,10 @@ export default [
         body: [
           {
             ul: [
-              'Finish any open entries so every attack has an end time, notes, and triggers.',
+              'Finish open entries so every attack has an end time, notes and triggers.',
               'Fill in MIDAS and HIT-6 if your clinic uses them, so the report carries current scores.',
               'Pick a period that matches what the clinic asked for, then decide which Patient Details to print.',
-              'Create the PDF, scroll through it once, and share it only to the destination you choose.',
+              'Create the PDF, read it through once and share it only where you choose.',
               'If you also want the raw rows, Export Migraines as CSV is another Mygra Plus feature that writes every migraine to a spreadsheet file.',
             ],
           },

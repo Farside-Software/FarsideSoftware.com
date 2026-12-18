@@ -14,32 +14,32 @@ export default [
       'What to look for in a drawing and guessing game, how to set up the room, the house rules that keep it fun for kids and grown-ups, and a pen-and-paper backup.',
     summary: 'What makes a good family drawing game, how to set the room up, and house rules that work.',
     intro: [
-      'A drawing and guessing game is one of the easiest game nights to host. One person draws a secret word, everyone else shouts guesses, and nobody needs to draw well. Bad drawings are the point.',
-      'The hard part is the setup around it: who holds the phone, what happens when the youngest player is stuck, and how to keep a screen from turning into an advert break. This guide covers what to look for in a game, how to run the night, and how to do it with nothing but paper if the batteries die.',
+      'A drawing game is one of the easiest game nights to host. One person draws a secret word, everyone else shouts guesses, and nobody needs to draw well. Bad drawings are the point.',
+      'The setup is where it goes wrong. Who holds the phone? What happens when the youngest player is stuck? How do you keep a screen from turning into an ad break? This guide covers what to look for in a game, how to run the night, and how to play with paper if the batteries die.',
     ],
     sections: [
       {
         h2: 'What to look for in a family drawing game',
         body: [
-          'Whatever you play, a few things decide whether it works at a table with mixed ages.',
+          'A few things decide whether a game works at a table with mixed ages.',
           {
             ul: [
-              'No ads. A game that interrupts a turn with a video is a game the kids will fight over. Bad Artist has no ads and no tracking, and its privacy manifest declares no tracking and no collected data.',
-              'Quick rounds. A turn that lasts under two minutes keeps everyone involved, and a turn timer stops one drawing from taking over the evening.',
-              'Words everyone can draw. A good word list has an easy setting for small children and a hard one for the adults who think they are good at this.',
-              'Play that fits the room. Passing one phone around is the simplest. A TV makes the drawings big, and online play helps when half the family lives somewhere else.',
+              'No ads. A video in the middle of a turn is something kids will fight over. Bad Artist has no ads and no tracking, and its privacy manifest declares no tracking and no collected data.',
+              'Quick rounds. Turns under two minutes keep everyone involved, and a timer stops one drawing from taking over the evening.',
+              'Words everyone can draw. A good list has an easy setting for small children and a hard one for the adults who think they are good at this.',
+              'Play that fits the room. One phone passed around is simplest. A TV makes the drawings big. Online play helps when half the family lives somewhere else.',
               'No account to create before the first turn. Bad Artist needs no sign-in for local play.',
             ],
           },
-          'None of this needs a long setup. Bad Artist runs on iPhone Duo, iPhone, and iPad, and the first game takes a minute. The [first game guide](/guides/badartist-play-your-first-game) walks through it.',
+          'Bad Artist runs on iPhone Duo, iPhone and iPad, and a first game takes a minute. The [first game guide](/guides/badartist-play-your-first-game) walks through it.',
         ],
       },
       {
         h2: 'Set up the room',
         body: [
-          'Seat everyone so the artist can turn the screen away from the table. Sofa arms and the floor work as well as chairs. Put a snack bowl out of reach of anyone holding a screen.',
-          'On Home, tap Setup. The Game tab holds the mode, turn timer, and difficulty. The Words tab holds the word packs. The Extras tab holds the TV and two-screen options. You can leave all of it alone and just tap Play, since the game starts with whatever setup you used last.',
-          'If you want the hand-over to say who is up, type names into the Players field, separated by commas. It is optional.',
+          'Seat everyone so the artist can turn the screen away from the table. Sofa arms and the floor work fine. Keep the snack bowl away from anyone holding a screen.',
+          'On Home, tap Setup. The Game tab holds the mode, turn timer, and difficulty. The Words tab holds the word packs. The Extras tab holds the TV and two-screen options. You can skip all of it and tap Play. The game starts with whatever setup you used last.',
+          'To have the hand-over say who is up, type names into the Players field, separated by commas. This is optional.',
         ],
       },
       {
@@ -50,17 +50,17 @@ export default [
             ul: [
               'Free Play: players take turns, with no scores and no end. Best for small children and for a first game.',
               'Teams: two to four teams, one point per word. Switch on Steal and, when time runs out, the other teams get one guess. Good for a table of mixed ages, with each team holding a grown-up and a child.',
-              'Rush: as many words as you can before the clock runs out. Every Got It adds 5 seconds, and each turn allows 2 skips. It suits short evenings and impatient people.',
-              'Streak: everyone is on one side against the clock. Each correct guess takes 3 seconds off the next turn, and the first miss ends the game. It works well when the whole family wants to play on one side.',
+              'Rush: as many words as you can before the clock runs out. Every Got It adds 5 seconds, up to the turn limit, and each turn allows 2 skips. It suits short evenings and impatient people.',
+              'Streak: everyone is on one side against the clock. Each correct guess takes 3 seconds off the next turn, and the first miss ends the game. It suits a family that wants to play on one side.',
             ],
           },
-          'The [modes and twists guide](/guides/badartist-modes-and-twists) has the full rules. A simple plan for a first night is Free Play for the first round while everyone gets the hang of it, then Teams once someone asks to keep score.',
+          'The [modes and twists guide](/guides/badartist-modes-and-twists) has the full rules. For a first night, start with Free Play while everyone gets the hang of it, then switch to Teams once someone asks to keep score.',
         ],
       },
       {
         h2: 'Choose words that fit the table',
         body: [
-          'The word list does more to set the mood than any other setting. Bad Artist has 21 themed packs with over 4,000 words. Eleven packs are free: Actions, Animals, Around the House, Food & Drink, Holidays & Celebrations, Jobs, Little Kids, Nature & Weather, Sports & Games, Starter, and Things That Go. The other ten are part of the optional Bad Artist Pro upgrade, which is a one-time purchase with no subscription.',
+          'The word list sets the mood more than any other setting. Bad Artist has 21 themed packs with over 4,000 words. Eleven packs are free: Actions, Animals, Around the House, Food & Drink, Holidays & Celebrations, Jobs, Little Kids, Nature & Weather, Sports & Games, Starter, and Things That Go. The other ten are part of the optional Bad Artist Pro upgrade, which is a one-time purchase with no subscription.',
           'Open the Words tab to switch packs on and off. Each row shows how many words the pack holds and a few samples. The footer tells you how many words are in play.',
           'Two settings help with mixed ages:',
           {
@@ -69,30 +69,30 @@ export default [
               'The Difficulty slider on the Game tab, with Easy, Mixed, Medium, and Hard. Easy means simple, everyday things anyone can draw. Hard is abstract and quirky, and the app warns you to expect some arguing.',
             ],
           },
-          'Bad Artist Pro also adds your own word lists. Under the Words tab, tap Custom word lists, then New list, and write one word or phrase per line. A class vocabulary list or a set of family in-jokes both work. Tick a list to deal from it. Pro has Family Sharing, so the household can share one purchase.',
+          'Bad Artist Pro also adds your own word lists. Under the Words tab, tap Custom word lists, then New list, and write one word or phrase per line. A class vocabulary list or family in-jokes both work. Tick a list to deal from it. Bad Artist Pro supports Family Sharing, so the household can share one purchase.',
         ],
       },
       {
         h2: 'House rules that keep it fun',
         body: [
-          'A few agreements before the first turn save arguments later.',
+          'Agree on a few rules before the first turn.',
           {
             ul: [
               'The artist cannot talk, point at objects in the room, or write letters and numbers.',
               'Guesses are free-for-all, and the artist taps Got It. The artist’s decision is final.',
               'Skipping is allowed. If a word is hopeless, tap Skip. Deal again, the small deck beside the four cards, is allowed once per turn.',
               'Younger players can get a longer timer. The turn timer runs from 20 to 120 seconds, or you can pick No timer for a child who wants to take their time.',
-              'Nobody comments on the quality of the art. The joke is on the drawing, and it works best when it lands on everyone equally.',
+              'Nobody mocks the artist. The joke is on the drawing, and it works best when it lands on everyone equally.',
             ],
           },
           'If a turn is going badly, tap Pause. It stops the clock, and you can end the game from the same screen.',
-          'For extra laughs, try a twist. One Line locks the canvas when you lift your finger. Vanishing Ink fades strokes after four seconds. One Colour is black only, with no eraser. Tiny Canvas shrinks the canvas to a third.',
+          'For extra laughs, try a twist. One Line locks the canvas when you lift your finger. Vanishing Ink fades strokes after four seconds. One Colour is black only, with no eraser. Tiny Canvas shrinks the canvas to a third of its size. Blindfold hides the ink from the artist, and only the audience sees the drawing.',
         ],
       },
       {
         h2: 'Put it on a TV or play across the miles',
         body: [
-          'When one phone is too small for the room, show the game on a TV. Tap On TV on Home, then use Screen Mirroring in Control Center or an HDMI adapter. The TV shows the drawing, who is up, and the scores. The words stay on the phone. The [TV guide](/guides/badartist-put-it-on-a-tv) has the steps.',
+          'If one phone is too small for the room, show the game on a TV. Tap On TV on Home, then use Screen Mirroring in Control Center or an HDMI adapter. The TV shows the drawing, who is up, and the scores. The words stay on the phone. The [TV guide](/guides/badartist-put-it-on-a-tv) has the steps.',
           'If some of the family is far away, the [online guide](/guides/badartist-play-online-with-friends) covers friend rooms. Friends play over SharePlay, started from Messages or a FaceTime call, with up to eight players in a room. There is no free-text chat.',
           'On an iPhone Duo, the drawing can show live on the outer screen while the artist draws on the inside. The [two-screen guide](/guides/badartist-iphone-duo-laptop-mode) explains how.',
         ],
@@ -100,7 +100,7 @@ export default [
       {
         h2: 'The pen-and-paper backup',
         body: [
-          'The classic version needs nothing but paper. It is worth knowing for car trips, power cuts, and anywhere a phone is not welcome.',
+          'The classic version needs only paper. It helps on car trips, in power cuts and anywhere a phone is not welcome.',
           {
             ul: [
               'Write 30 or 40 words on slips of paper and drop them in a bowl. Use short, drawable things: animals, foods, jobs, places.',
@@ -109,7 +109,7 @@ export default [
               'Rotate until the bowl is empty. Keep the best drawings for the fridge.',
             ],
           },
-          'The app saves you the bowl. It deals four words each turn, avoids repeats within a game, and keeps score for you. The paper version is still a good way to try the idea on a guest who is not sure they want to play.',
+          'The app saves you the bowl. It deals four words each turn, avoids repeats within a game and keeps score. The paper version is still a good way to talk a hesitant guest into playing.',
         ],
       },
     ],
