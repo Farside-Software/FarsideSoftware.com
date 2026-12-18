@@ -23,6 +23,13 @@ import storkGuides, { app as storkApp, hub as storkHub } from './guides/stork.mj
 import waffleGuides, { app as waffleApp, hub as waffleHub } from './guides/waffle.mjs';
 import badartistGuides, { app as badartistApp, hub as badartistHub } from './guides/badartist.mjs';
 import backstampGuides, { app as backstampApp, hub as backstampHub } from './guides/backstamp.mjs';
+import newMaestro from './guides/new-maestro.mjs';
+import newOpalite from './guides/new-opalite.mjs';
+import newMygra from './guides/new-mygra.mjs';
+import newStork from './guides/new-stork.mjs';
+import newWaffle from './guides/new-waffle.mjs';
+import newBadartist from './guides/new-badartist.mjs';
+import newBackstamp from './guides/new-backstamp.mjs';
 
 export { SITE_URL };
 
@@ -1101,15 +1108,15 @@ export const guideApps = {
 /** Each app's guides from src/data/guides/<app>.mjs: `{ hub, app, guides }`. */
 const moreApps = [
   { hub: setdeckHub, app: setdeckApp, guides: setdeckGuides },
-  { hub: mygraHub, app: mygraApp, guides: mygraGuides },
-  { hub: storkHub, app: storkApp, guides: storkGuides },
-  { hub: waffleHub, app: waffleApp, guides: waffleGuides },
-  { hub: badartistHub, app: badartistApp, guides: badartistGuides },
-  { hub: backstampHub, app: backstampApp, guides: backstampGuides },
+  { hub: mygraHub, app: mygraApp, guides: [...mygraGuides, ...newMygra] },
+  { hub: storkHub, app: storkApp, guides: [...storkGuides, ...newStork] },
+  { hub: waffleHub, app: waffleApp, guides: [...waffleGuides, ...newWaffle] },
+  { hub: badartistHub, app: badartistApp, guides: [...badartistGuides, ...newBadartist] },
+  { hub: backstampHub, app: backstampApp, guides: [...backstampGuides, ...newBackstamp] },
 ];
 
 /** Every guide, Maestro's and Opalite's first, then the other apps in the order above. */
-export const guides = [...coreGuides, ...moreApps.flatMap((m) => m.guides)];
+export const guides = [...coreGuides, ...newMaestro, ...newOpalite, ...moreApps.flatMap((m) => m.guides)];
 
 for (const m of moreApps) guideApps[m.app.slug] = m.app;
 
@@ -1144,7 +1151,7 @@ export function guideJsonLd(guide) {
       description: guide.description,
       url,
       mainEntityOfPage: url,
-      dateModified: guideApps[guide.app]?.checkedIso ?? GUIDES_CHECKED_ISO,
+      dateModified: guide.checkedIso ?? guideApps[guide.app]?.checkedIso ?? GUIDES_CHECKED_ISO,
       inLanguage: 'en',
       author: { '@type': 'Organization', name: 'Farside Software', url: SITE_URL },
       publisher: { '@type': 'Organization', name: 'Farside Software', url: SITE_URL },

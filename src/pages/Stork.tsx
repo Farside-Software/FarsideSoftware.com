@@ -151,7 +151,7 @@ export default function Stork() {
             icon: '💎',
             title: 'Stork Pro',
             description:
-              'One $4.99 purchase, with Family Sharing, unlocks milestone share cards, PDF and CSV export, insight cards and the calendar heat map, alternate app icons, weather at each delivery, and Lock Screen and interactive widgets. Bought Stork before 3.0? Pro is yours free for life.',
+              'One $4.99 purchase, with Family Sharing, unlocks milestone share cards, PDF and CSV export, insight cards and the calendar heat map, weather at each delivery, and Lock Screen and interactive widgets. Bought Stork before 3.0? Pro is yours free for life.',
           },
         ],
         footnote:

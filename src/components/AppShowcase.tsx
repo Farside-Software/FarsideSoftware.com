@@ -16,6 +16,7 @@ import { appStoreLink, siteChannel } from '../utils/appStore';
 import { findRoute } from '../seo/routes.mjs';
 import { guideGroups, guidesIn } from '../data/guides.mjs';
 import GuideRows from './GuideRows';
+import AppFaq from './AppFaq';
 import type { AppPreview } from './AppPreviewVideo';
 import AppIcon from './AppIcon';
 
@@ -346,6 +347,8 @@ export default function AppShowcase({
         </div>
       </section>
 
+      {app && <AppFaq slug={app.slug} name={name} />}
+
       <div className="bg-page pb-20">
         {app && <Testimonials appName={name} items={app.testimonials} accentColor={accentColor} />}
 
@@ -393,7 +396,14 @@ export default function AppShowcase({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', ...jsonLd }),
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'SoftwareApplication',
+              // Defaults every app page shares; a page's own jsonLd wins.
+              url: storeUrl ?? macUrl,
+              author: { '@type': 'Organization', name: SITE_NAME, url: 'https://farsidesoftware.com' },
+              ...jsonLd,
+            }),
           }}
         />
       )}

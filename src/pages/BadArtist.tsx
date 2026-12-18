@@ -5,6 +5,7 @@ import { screensFromGlob } from '../utils/screens';
 import { findApp } from '../data/apps';
 import { PACKS_FREE, PACKS_TOTAL, WORDS_LABEL } from '../config/badartist';
 import BadArtistDuoSection from '../components/BadArtistDuoSection';
+import ToolCallout from '../components/tools/ToolCallout';
 import icon from '../assets/badartist/icon.png';
 
 // Bad Artist's AccentColor (tomato).
@@ -108,6 +109,7 @@ export default function BadArtist() {
             tiles={devicePreviews}
           />
           <BadArtistDuoSection />
+          <ToolCallout slug="drawing-word-generator" lead="Pull a secret word, hide it, and start a timer for the next artist. Free, and it works in your browser." />
         </>
       }
       heroPills={['Free Play', 'Teams', 'Rush', 'Streak']}
@@ -167,7 +169,7 @@ export default function BadArtist() {
       jsonLd={{
         name: 'Bad Artist: Draw & Guess',
         applicationCategory: 'GameApplication',
-        operatingSystem: 'iOS 27.1',
+        operatingSystem: 'iOS, iPadOS',
         inLanguage: ['en'],
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       }}

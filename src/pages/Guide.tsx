@@ -129,7 +129,7 @@ export default function Guide() {
           <span className="text-muted/70">{app.name}</span>
         </nav>
         <p className="mt-4 text-sm tabular-nums text-muted/70">
-          Checked against {cta.checked} on {cta.checkedOn ?? GUIDES_CHECKED}.
+          Checked against {guide.checked ?? cta.checked} on {guide.checkedOn ?? cta.checkedOn ?? GUIDES_CHECKED}.
         </p>
       </PageHeader>
 
@@ -170,6 +170,14 @@ export default function Guide() {
                   </div>
                 ))}
               </dl>
+            </section>
+
+            {/* End-of-article download prompt. Small screens already get the aside right after the article. */}
+            <section className="mt-10 hidden items-center justify-between gap-6 rounded-3xl border border-line/10 bg-panel p-6 lg:flex" aria-label={`Get ${app.name}`}>
+              <p className="text-lg font-extrabold text-ink">{cta.heading}</p>
+              <GlassButton to={`/go/${cta.slug}?ct=${guideChannel(guide.slug)}_end`} accentColor={ACCENT} size="md">
+                {cta.button}
+              </GlassButton>
             </section>
           </div>
         </article>

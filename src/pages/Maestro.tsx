@@ -3,6 +3,7 @@ import DevicePreviews, { type DevicePreviewTile } from '../components/DevicePrev
 import ExportCounter from '../components/ExportCounter';
 import { screensFromGlob } from '../utils/screens';
 import { findApp } from '../data/apps';
+import ToolCallout from '../components/tools/ToolCallout';
 import icon from '../assets/maestro/icon.png';
 
 // Official brand color: Tesla Autopilot blue, the app's own accent.
@@ -81,6 +82,7 @@ export default function Maestro() {
             intro="Thirty-second tours of Maestro’s light show on a 3-D stage, on iPhone, iPad and iPhone Duo. Tap to play."
             tiles={devicePreviews}
           />
+          <ToolCallout slug="tesla-light-show-checklist" lead="Check the drive, the folder and the files before you plug in. Free, and it works in your browser." />
           <section aria-label="Exported show counter" className="bg-deep py-16 sm:py-20">
             <div className="mx-auto max-w-7xl px-6">
               <ExportCounter accentColor={ACCENT_COLOR} />
