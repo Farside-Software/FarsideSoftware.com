@@ -26,6 +26,15 @@ const columns = [
   },
 ];
 
+// Off-site profiles. Rendered as plain links that open in a new tab.
+const socials = [
+  { label: 'Farside on X', href: 'https://x.com/FarsideSoftware' },
+  { label: 'Farside on LinkedIn', href: 'https://www.linkedin.com/company/farsidesoftware/' },
+  { label: 'Maestro on X', href: 'https://x.com/Maestro_Shows' },
+  { label: 'Maestro on YouTube', href: 'https://www.youtube.com/@Maestro_Shows' },
+  { label: 'Maestro on Instagram', href: 'https://www.instagram.com/maestro_shows/' },
+];
+
 const linkClass = 'text-muted underline-offset-4 transition-colors hover:text-ink hover:underline';
 
 export default function Footer() {
@@ -41,7 +50,7 @@ export default function Footer() {
             </a>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
             {columns.map(({ title, links }) => (
               <div key={title} className={title === 'Apps' ? 'col-span-2 sm:col-span-1' : ''}>
                 <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-muted/70">{title}</h2>
@@ -60,6 +69,19 @@ export default function Footer() {
                 </ul>
               </div>
             ))}
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-muted/70">Follow</h2>
+              <ul className="mt-4 list-none space-y-3 p-0">
+                {socials.map(({ label, href }) => (
+                  <li key={href}>
+                    <a href={href} target="_blank" rel="noopener noreferrer me" className={linkClass}>
+                      {label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </nav>
         </div>
 

@@ -167,7 +167,7 @@ export default function BadArtist() {
       jsonLd={{
         name: 'Bad Artist: Draw & Guess',
         applicationCategory: 'GameApplication',
-        operatingSystem: 'iOS 27.1',
+        operatingSystem: 'iOS, iPadOS',
         inLanguage: ['en'],
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       }}

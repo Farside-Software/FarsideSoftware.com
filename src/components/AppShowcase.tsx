@@ -393,7 +393,14 @@ export default function AppShowcase({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', ...jsonLd }),
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'SoftwareApplication',
+              // Defaults every app page shares; a page's own jsonLd wins.
+              url: storeUrl ?? macUrl,
+              author: { '@type': 'Organization', name: SITE_NAME, url: 'https://farsidesoftware.com' },
+              ...jsonLd,
+            }),
           }}
         />
       )}

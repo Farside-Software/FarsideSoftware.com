@@ -58,14 +58,6 @@ export const apps = [
     languages: ['English', 'Spanish', 'German', 'Dutch', 'Norwegian', 'French', 'Italian', 'Swedish', 'Danish', 'Simplified Chinese', 'Japanese', 'Korean'],
     price: 'Free to try, $12.99 one-time unlock',
     priceDetail: 'A sample show and your first two exports are free. One purchase unlocks unlimited shows and exports on every device. No subscription.',
-    // HOLIDAY SALE: delete this whole `promo` block after November 22, 2026 to remove the
-    // banner on /maestro and the sale price on the home card. (It also hides itself
-    // automatically once `end` has passed.)
-    promo: {
-      label: 'Holiday sale: unlock Maestro for $4.99 through November 22, 2026 (regularly $12.99)',
-      start: '2026-11-09',
-      end: '2026-11-22',
-    },
     category: 'EntertainmentApplication',
     offers: { price: '0', priceCurrency: 'USD' },
     testimonials: [],

@@ -171,6 +171,14 @@ export default function Guide() {
                 ))}
               </dl>
             </section>
+
+            {/* End-of-article download prompt. Small screens already get the aside right after the article. */}
+            <section className="mt-10 hidden items-center justify-between gap-6 rounded-3xl border border-line/10 bg-panel p-6 lg:flex" aria-label={`Get ${app.name}`}>
+              <p className="text-lg font-extrabold text-ink">{cta.heading}</p>
+              <GlassButton to={`/go/${cta.slug}?ct=${guideChannel(guide.slug)}_end`} accentColor={ACCENT} size="md">
+                {cta.button}
+              </GlassButton>
+            </section>
           </div>
         </article>
 

@@ -175,6 +175,7 @@ export default function Opalite() {
         name: 'Opalite - Color Studio',
         applicationCategory: 'DesignApplication',
         operatingSystem: 'iOS, iPadOS, macOS, watchOS, tvOS, visionOS',
+        inLanguage: ['en', 'es', 'fr-CA', 'ja'],
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         url: APP_STORE_URL,
         description:
