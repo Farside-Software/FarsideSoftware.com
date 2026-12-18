@@ -12,7 +12,9 @@
     "og": "node scripts/build-og-images.mjs",
     "press": "node scripts/build-press-assets.mjs",
     "screen-sizes": "node scripts/screen-sizes.mjs",
-    "photos": "node scripts/optimize-photos.mjs"
+    "photos": "node scripts/optimize-photos.mjs",
+    "campaign-links": "node scripts/campaign-links.mjs",
+    "verify": "node scripts/verify-dist.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
