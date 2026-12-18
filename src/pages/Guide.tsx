@@ -129,7 +129,7 @@ export default function Guide() {
           <span className="text-muted/70">{app.name}</span>
         </nav>
         <p className="mt-4 text-sm tabular-nums text-muted/70">
-          Checked against {cta.checked} on {cta.checkedOn ?? GUIDES_CHECKED}.
+          Checked against {guide.checked ?? cta.checked} on {guide.checkedOn ?? cta.checkedOn ?? GUIDES_CHECKED}.
         </p>
       </PageHeader>
 

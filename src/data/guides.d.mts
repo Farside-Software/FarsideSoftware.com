@@ -18,6 +18,10 @@ export interface Guide {
   howTo?: { name: string };
   faq: { q: string; a: string }[];
   related: string[];
+  /** Per-guide overrides of the app-level "checked against" line. */
+  checked?: string;
+  checkedOn?: string;
+  checkedIso?: string;
 }
 
 export const SITE_URL: string;
