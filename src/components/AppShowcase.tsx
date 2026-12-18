@@ -16,6 +16,7 @@ import { appStoreLink, siteChannel } from '../utils/appStore';
 import { findRoute } from '../seo/routes.mjs';
 import { guideGroups, guidesIn } from '../data/guides.mjs';
 import GuideRows from './GuideRows';
+import AppFaq from './AppFaq';
 import type { AppPreview } from './AppPreviewVideo';
 import AppIcon from './AppIcon';
 
@@ -345,6 +346,8 @@ export default function AppShowcase({
           </div>
         </div>
       </section>
+
+      {app && <AppFaq slug={app.slug} name={name} />}
 
       <div className="bg-page pb-20">
         {app && <Testimonials appName={name} items={app.testimonials} accentColor={accentColor} />}
