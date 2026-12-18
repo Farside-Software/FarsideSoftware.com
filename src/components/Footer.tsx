@@ -13,6 +13,7 @@ const columns = [
     links: [
       { label: 'Support', to: '/support' },
       { label: 'Guides', to: '/guides' },
+      { label: 'Free tools', to: '/tools' },
       { label: 'Privacy', to: '/privacy' },
     ],
   },

@@ -27,6 +27,10 @@ const Maestro = lazy(() => import('./pages/Maestro'));
 const OpaliteWeb = lazy(() => import('./pages/OpaliteWeb'));
 const Guides = lazy(() => import('./pages/Guides'));
 const Guide = lazy(() => import('./pages/Guide'));
+const ToolsIndex = lazy(() => import('./pages/ToolsIndex'));
+const ContrastChecker = lazy(() => import('./pages/ContrastChecker'));
+const TeslaLightShowChecklist = lazy(() => import('./pages/TeslaLightShowChecklist'));
+const DrawingWordGenerator = lazy(() => import('./pages/DrawingWordGenerator'));
 /** Forward an old path to its new one, keeping ?query and #hash. */
 function MovedTo({ to }: { to: string }) {
   const { search, hash } = useLocation();
@@ -125,6 +129,10 @@ export function AppShell() {
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/guides" element={<Guides />} />
             <Route path="/guides/:slug" element={<Guide />} />
+            <Route path="/tools" element={<ToolsIndex />} />
+            <Route path="/tools/contrast-checker" element={<ContrastChecker />} />
+            <Route path="/tools/tesla-light-show-checklist" element={<TeslaLightShowChecklist />} />
+            <Route path="/tools/drawing-word-generator" element={<DrawingWordGenerator />} />
             <Route path="/go/:app" element={<Go />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

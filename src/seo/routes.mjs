@@ -4,6 +4,7 @@
 
 import { apps, SITE_URL } from '../data/catalog.mjs';
 import { guides, guidePath, guideJsonLd } from '../data/guides.mjs';
+import { tools, toolPath, toolJsonLd, toolsIndexJsonLd, TOOLS_PATH } from '../data/tools.mjs';
 
 export { SITE_URL };
 
@@ -149,7 +150,30 @@ const guideRoutes = [
   })),
 ];
 
-export const routes = [...staticRoutes, ...appRoutes, ...guideRoutes];
+/** Free tools index plus one route per tool (src/data/tools.mjs). */
+const toolRoutes = [
+  {
+    path: TOOLS_PATH,
+    title: `Free tools${SUFFIX}`,
+    description:
+      'Free browser tools from Farside Software: a color contrast checker, a Tesla light show USB checklist, and a drawing word generator. No sign-up, and nothing leaves your device.',
+    ogImage: '/og/default.png',
+    changefreq: 'monthly',
+    priority: 0.7,
+    jsonLd: [toolsIndexJsonLd()],
+  },
+  ...tools.map((t) => ({
+    path: toolPath(t.slug),
+    title: `${t.title}${SUFFIX}`,
+    description: t.description,
+    ogImage: t.og,
+    changefreq: 'monthly',
+    priority: 0.7,
+    jsonLd: [toolJsonLd(t)],
+  })),
+];
+
+export const routes = [...staticRoutes, ...appRoutes, ...guideRoutes, ...toolRoutes];
 
 /** @param {string} path */
 export function findRoute(path) {

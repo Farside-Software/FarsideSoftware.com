@@ -14,7 +14,8 @@
     "screen-sizes": "node scripts/screen-sizes.mjs",
     "photos": "node scripts/optimize-photos.mjs",
     "campaign-links": "node scripts/campaign-links.mjs",
-    "verify": "node scripts/verify-dist.mjs"
+    "verify": "node scripts/verify-dist.mjs",
+    "check:color": "node scripts/check-color-math.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

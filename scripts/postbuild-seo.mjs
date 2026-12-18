@@ -207,10 +207,11 @@ async function main() {
     console.log(`  ${path.relative(ROOT, out)} (${Buffer.byteLength(html)} bytes)`);
     // GitHub Pages serves guides.html at /guides but may redirect to /guides/ when a
     // guides/ directory exists, so the hub also gets guides/index.html. Either way it resolves.
-    if (route.path === '/guides') {
-      await fs.mkdir(path.join(DIST, 'guides'), { recursive: true });
-      await fs.writeFile(path.join(DIST, 'guides', 'index.html'), html);
-      console.log('  dist/guides/index.html');
+    if (route.path === '/guides' || route.path === '/tools') {
+      const dir = route.path.slice(1);
+      await fs.mkdir(path.join(DIST, dir), { recursive: true });
+      await fs.writeFile(path.join(DIST, dir, 'index.html'), html);
+      console.log(`  dist/${dir}/index.html`);
     }
   }
 

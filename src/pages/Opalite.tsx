@@ -3,6 +3,7 @@ import DevicePreviews, { type DevicePreviewTile } from '../components/DevicePrev
 import { screensFromGlob } from '../utils/screens';
 import { findApp } from '../data/apps';
 import { LEGAL_NAME, SITE_URL } from '../config/site';
+import ToolCallout from '../components/tools/ToolCallout';
 import icon from '../assets/opalite/icon.png';
 
 // Official brand color: Opalite Lavender
@@ -74,11 +75,14 @@ export default function Opalite() {
           'Thirty seconds of Opalite: build colors six ways, pull a palette from a photo, try harmonies, read every color code, check contrast, and draw with your palette.',
       }}
       afterScreens={
-        <DevicePreviews
-          accentColor={ACCENT_COLOR}
-          intro="Thirty-second tours of Opalite on iPad, on the Mac with its new sidebar, and on iPhone Duo, unfolded. Tap to play."
-          tiles={devicePreviews}
-        />
+        <>
+          <DevicePreviews
+            accentColor={ACCENT_COLOR}
+            intro="Thirty-second tours of Opalite on iPad, on the Mac with its new sidebar, and on iPhone Duo, unfolded. Tap to play."
+            tiles={devicePreviews}
+          />
+          <ToolCallout slug="contrast-checker" lead="Check any two colors against WCAG 2.1 and APCA in your browser, without installing anything." />
+        </>
       }
       about={{
         title: 'Opalite — The Ultimate Color Manager',
