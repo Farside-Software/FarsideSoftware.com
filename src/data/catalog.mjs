@@ -138,7 +138,7 @@ export const apps = [
     platforms: ['iPhone', 'iPad', 'Mac', 'Apple Watch'],
     languages: ['English', 'Spanish', 'French (Canada)', 'Japanese'],
     price: 'Free, Stork Pro $4.99 one-time',
-    priceDetail: 'Log every delivery and see your dashboard for free. Stork Pro adds milestone share cards, PDF and CSV export, insight cards and the heat map, alternate icons, weather at each delivery, and Lock Screen widgets for a single $4.99 purchase.',
+    priceDetail: 'Log every delivery and see your dashboard for free. Stork Pro adds milestone share cards, PDF and CSV export, insight cards and the heat map, weather at each delivery, and Lock Screen widgets for a single $4.99 purchase.',
     category: 'MedicalApplication',
     offers: { price: '0', priceCurrency: 'USD' },
     testimonials: [],

@@ -128,7 +128,7 @@ const perApp: Record<string, Faq[]> = {
     },
     {
       q: 'What does Stork Pro unlock?',
-      a: 'Milestone share cards, PDF and CSV export, the insight cards and the heat map, alternate icons, weather at each delivery, and Lock Screen widgets, for a single $4.99 purchase. Logging deliveries, the jar, and the basic dashboard cards are free.',
+      a: 'Milestone share cards, PDF and CSV export, the insight cards and the heat map, weather at each delivery, and Lock Screen widgets, for a single $4.99 purchase. Logging deliveries, the jar, and the basic dashboard cards are free.',
     },
     {
       q: 'Can I export my deliveries?',
