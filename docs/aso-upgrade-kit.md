@@ -7,7 +7,7 @@ Prepared 17 December 2026. Draft for Nick to review; nothing here has been paste
 - Each app section lists what is **live today** (read from App Store Connect), then the **proposed** Title, Subtitle, US keyword field, Promotional Text and full Description, each with a computed character count against its limit.
 - **Promotional Text can change at any time.** Name, subtitle, keywords and description only change with a new app version. Only Bad Artist has an editable version open (1.0.4, PREPARE_FOR_SUBMISSION; Stork also has an old rejected visionOS 2.3 entry, which is not a path for iPhone copy). Every other app is READY_FOR_SALE with nothing in preparation, so those fields wait for the next version. Nick decides when any version is created or submitted.
 - Copy rules applied to every line: no "we", "us" or "our" (the app is named instead); no competitors named; no prices in promotional text, subtitles or screenshot lines; Maestro leads with every Tesla and never the Cybertruck; no "private by design"; iPhone Duo is named, never explained. The Mygra, Opalite and Backstamp descriptions keep the live pricing sentences (required for the Mygra subscription, and live for the others).
-- Keyword fields: comma-separated, no spaces, no word repeated from the same locale's title or subtitle, no repeated word inside the field, and no trademark or competitor terms apart from "Tesla" (which sits in Maestro's subtitle, so it is not repeated in the field). Apple's own marks (iPhone, iPad, Siri, AirPlay, SharePlay, iCloud) were also left out of the fields, although the live fields use some of them.
+- Keyword fields: comma-separated, no spaces, no word repeated from the same locale's title or subtitle, no repeated word inside the field, and, in the main and conservative fields, no third-party trademark or competitor terms apart from "Tesla" (which sits in Maestro's subtitle, so it is not repeated in the field). The two aggressive options are the exception on purpose. Apple's own marks (iPhone, iPad, Siri, AirPlay, SharePlay, iCloud) were also left out of the fields, although the live fields use some of them.
 - Translations were written by an AI model and are **machine-drafted: every localized line needs native-speaker review** before it goes into App Store Connect. The Maestro Japanese and the other Japanese lines especially.
 - Localization scope: Maestro in de, no (Norwegian Bokmål, App Store Connect code `no`), nl, fr, es, ja; Opalite, Mygra, Stork and Waffle in es, fr-CA, ja. Maestro's live da, sv, it, ko and zh-Hans, and the live es, fr-CA and ja localizations of SetDeck, were not touched. Bad Artist and Backstamp exist in English only.
 
@@ -21,13 +21,13 @@ Live versions read: Maestro 2.2.0 (iOS and Mac), Opalite 2.0.2 (iOS and Mac), My
 
 - SetDeck's live description ends with "contact us" (first person). Fixed in the proposal.
 - Mygra's live description says "Private by design"; Bad Artist's says "Private by design ... no data collected. Drawings stay on your device", which cannot hold for online play. Stork's says "HIPAA-conscious by design". All three are reworded in the proposals.
-- The live Maestro and Opalite keyword fields use Tesla model names, xLights, Procreate, SwiftUI and Adobe. Dropped in the proposals per the brief; see each app's notes for the trade-off.
+- The live Maestro and Opalite keyword fields use Tesla model names, xLights, Procreate, SwiftUI and Adobe. Each of the two now has a conservative (trademark-free) and an aggressive (third-party terms) option side by side, with the guideline 2.3.7 risk spelled out. SwiftUI (Apple's own framework) is back in Opalite's main field.
 - The App Store name for SetDeck is "SetDeck: Workout Tracker" but `catalog.mjs` says storeName "SetDeck".
 - Opalite's live en-US keyword fields differ between iOS and Mac, and so do Maestro's; the proposals use one set for both.
 
 ## Character-count validation
 
-Computed with `len()` on every proposed field (114 fields). Over limit: **0**. Keyword rules also checked by script: no spaces, no duplicate words, no word from the title or subtitle, no listed trademark term, no first-person or competitor wording in the English copy.
+Computed with `len()` on every proposed field (118 fields). Over limit: **0**. Keyword rules also checked by script: no spaces, no duplicate words, no word from the title or subtitle, no listed trademark term, no first-person or competitor wording in the English copy.
 
 | App | Locale | Field | Chars | Limit | Result |
 |---|---|---|---|---|---|
@@ -37,6 +37,8 @@ Computed with `len()` on every proposed field (114 fields). Over limit: **0**. K
 | Maestro | en-US | Promotional text | 156 | 170 | within |
 | Maestro | en-US | Description (iOS) | 3911 | 4000 | within |
 | Maestro | en-US | Description (Mac) | 3783 | 4000 | within |
+| Maestro | en-US | Keywords, conservative option | 100 | 100 | within |
+| Maestro | en-US | Keywords, aggressive option | 99 | 100 | within |
 | Maestro | de-DE | Title | 27 | 30 | within |
 | Maestro | de-DE | Subtitle | 24 | 30 | within |
 | Maestro | de-DE | Keywords | 95 | 100 | within |
@@ -63,10 +65,12 @@ Computed with `len()` on every proposed field (114 fields). Over limit: **0**. K
 | Maestro | ja | Promotional text | 79 | 170 | within |
 | Opalite | en-US | Title | 22 | 30 | within |
 | Opalite | en-US | Subtitle | 27 | 30 | within |
-| Opalite | en-US | US keywords | 97 | 100 | within |
+| Opalite | en-US | US keywords | 98 | 100 | within |
 | Opalite | en-US | Promotional text | 167 | 170 | within |
 | Opalite | en-US | Description (iOS) | 2827 | 4000 | within |
 | Opalite | en-US | Description (Mac) | 3020 | 4000 | within |
+| Opalite | en-US | Keywords, conservative option | 98 | 100 | within |
+| Opalite | en-US | Keywords, aggressive option | 98 | 100 | within |
 | Opalite | es-ES | Title | 22 | 30 | within |
 | Opalite | es-ES | Subtitle | 28 | 30 | within |
 | Opalite | es-ES | Keywords | 98 | 100 | within |
@@ -100,7 +104,7 @@ Computed with `len()` on every proposed field (114 fields). Over limit: **0**. K
 | Bad Artist | en-US | Subtitle | 30 | 30 | within |
 | Bad Artist | en-US | US keywords | 94 | 100 | within |
 | Bad Artist | en-US | Promotional text | 162 | 170 | within |
-| Bad Artist | en-US | Description | 2578 | 4000 | within |
+| Bad Artist | en-US | Description | 2721 | 4000 | within |
 | Stork | en-US | Title | 19 | 30 | within |
 | Stork | en-US | Subtitle | 27 | 30 | within |
 | Stork | en-US | US keywords | 94 | 100 | within |
@@ -173,6 +177,21 @@ App Store Connect id 6803264666. Read on 17 Dec 2026 (GET only). Live versions: 
 | Promotional text | Any song, every Tesla. Maestro writes the light show, plays it on 3-D cars you can turn and zoom, and gets it ready for your USB drive. Add a song to start. | 156 | 170 (ok) |
 | Description (iOS) | see below | 3911 | 4000 (ok) |
 | Description (Mac) | see below | 3783 | 4000 (ok) |
+
+#### Keyword options (en-US): conservative vs aggressive
+
+Both fields are checked by script below: 100 characters at most, no spaces after commas, no word from the title or subtitle, no duplicate. Paste the same field on iOS and Mac.
+
+| | Conservative (trademark-free) | Aggressive (uses third-party terms) |
+|---|---|---|
+| Field | `lightshow,fseq,3d,stage,usb,christmas,holiday,xmas,music,sync,car,ev,custom,creator,mp3,sequence,nye` | `lightshow,fseq,xlights,cybertruck,model3,modely,juniper,toybox,usb,christmas,xmas,mp3,custom,nye,3d` |
+| Characters | 100 of 100 | 99 of 100 |
+| Third-party terms | none (Apple's own framework names are fine) | xLights (a third-party app), Cybertruck, Model 3, Model Y (Tesla marks), Juniper (Tesla's Model Y codename) and Toybox (Tesla's in-car feature name) |
+| Risk | Lowest. Nothing in it names another company's product. | Real, see below. |
+
+**Risk of the aggressive set.** App Review Guideline 2.3.7 says keywords must describe the app accurately and must not be stuffed with trademarked terms or other names to game search. A third-party name in the keyword field is the pattern that guideline is written against, and a rejection (or a later removal notice from the mark owner) would hold up the whole version, not just the field. The live fields already carry some of these terms and were accepted, which is some evidence but not a guarantee, because review is per submission. Tesla's marks and xLights are not Farside's to use as search hooks, so this set is Nick's call, not a default. Maestro's brand rule still applies in the store copy: every Tesla leads, and Cybertruck sits in the field only as a search term, never in a headline or description lead.
+
+**Recommendation.** Ship the conservative set in the version that carries the new subtitle. If the next search report (App Store Connect, Analytics, Search terms) shows the dropped terms mattered, switch to the aggressive set in a later version and watch review. Do not run both ideas at once, or the effect cannot be read.
 
 Keywords and promotional text are set per platform in App Store Connect; paste the same values on the iOS and the Mac localization.
 
@@ -359,10 +378,25 @@ App Store Connect id 6755093664. Read on 17 Dec 2026 (GET only). Live versions: 
 |---|---|---|---|
 | Title | Opalite - Color Studio | 22 | 30 (ok) |
 | Subtitle | Palettes, Contrast & Export | 27 | 30 (ok) |
-| US keywords | `hex,wcag,apca,oklch,p3,eyedropper,picker,swatch,harmony,rgb,hsl,cmyk,colorblind,design,css,canvas` | 97 | 100 (ok) |
+| US keywords | `hex,wcag,apca,oklch,p3,eyedropper,picker,swatch,harmony,rgb,hsl,cmyk,colorblind,design,css,swiftui` | 98 | 100 (ok) |
 | Promotional text | Pick colors from photos, check WCAG and APCA contrast, simulate color blindness and export palettes to code. Free to start; Onyx is a one-time unlock, no subscription. | 167 | 170 (ok) |
 | Description (iOS) | see below | 2827 | 4000 (ok) |
 | Description (Mac) | see below | 3020 | 4000 (ok) |
+
+#### Keyword options (en-US): conservative vs aggressive
+
+Both fields are checked by script below: 100 characters at most, no spaces after commas, no word from the title or subtitle, no duplicate. Paste the same field on iOS and Mac.
+
+| | Conservative (trademark-free) | Aggressive (uses third-party terms) |
+|---|---|---|
+| Field | `hex,wcag,apca,oklch,p3,eyedropper,picker,swatch,harmony,rgb,hsl,cmyk,colorblind,design,css,swiftui` | `hex,wcag,apca,oklch,p3,eyedropper,picker,swatch,harmony,procreate,adobe,swiftui,css,colorblind,rgb` |
+| Characters | 98 of 100 | 98 of 100 |
+| Third-party terms | none (Apple's own framework names are fine) | Procreate and Adobe (third-party marks) |
+| Risk | Lowest. Nothing in it names another company's product. | Real, see below. |
+
+**Risk of the aggressive set.** App Review Guideline 2.3.7 says keywords must describe the app accurately and must not be stuffed with trademarked terms or other names to game search. A third-party name in the keyword field is the pattern that guideline is written against, and a rejection (or a later removal notice from the mark owner) would hold up the whole version, not just the field. The live fields already carry some of these terms and were accepted, which is some evidence but not a guarantee, because review is per submission. Tesla's marks and xLights are not Farside's to use as search hooks, so this set is Nick's call, not a default. Procreate and Adobe are already named, as export formats, in the description, which is a nominative use; the keyword field is stricter because it is invisible to the reader.
+
+**Recommendation.** Ship the conservative set in the version that carries the new subtitle. If the next search report (App Store Connect, Analytics, Search terms) shows the dropped terms mattered, switch to the aggressive set in a later version and watch review. Do not run both ideas at once, or the effect cannot be read.
 
 Keywords and promotional text are set per platform in App Store Connect; paste the same values on the iOS and the Mac localization.
 
@@ -500,7 +534,7 @@ Terms: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 **Why these changes**
 
 - Title unchanged. Subtitle moves from the generic "Color Picker & Palette Tools" to the three jobs the product page screenshots sell (palettes, contrast, export); "color picker" and "picker" are kept in the keyword field instead ("picker" is in the proposed keywords).
-- Keywords: dropped procreate, swiftui and adobe from the live field (brief: no trademark terms). The description still names them, which is nominative use for export formats and matches the live text. OKLCH, APCA and Display P3 are verified in the Opalite source (ColorDetailView, PaletteAccessibilityViews, CoreStyling).
+- Keywords: SwiftUI is back in the main proposal (Apple's own framework, so no third-party trademark; "canvas" made room). Procreate and Adobe stay out of the conservative set and go in the aggressive option below (see the side-by-side table). The description still names them, which is nominative use for export formats and matches the live text. OKLCH, APCA and Display P3 are verified in the Opalite source (ColorDetailView, PaletteAccessibilityViews, CoreStyling).
 - Description: adds APCA, OKLCH and Display P3 to the opening paragraph (all in the catalog and the code, none in the live description) and replaces "No accounts" with "No ads and no tracking" because Community publishing goes through Apple's public CloudKit database, so an absolute privacy claim would overreach.
 - The live iOS description still has no Agent Access paragraph (it is Mac only, and stays Mac only in the Mac text).
 
@@ -661,9 +695,9 @@ App Store Connect id 6840200981. Read on 17 Dec 2026 (GET only). Live versions: 
 | Subtitle | Party game, no talent required | 30 | 30 (ok) |
 | US keywords | `drawing,charades,family,night,friends,kids,teams,holiday,christmas,online,doodle,sketch,duo,tv` | 94 | 100 (ok) |
 | Promotional text | Game night, sorted. One person draws a secret word, everyone shouts guesses, nobody can draw. The Holidays & Celebrations pack is free. One phone, a TV or online. | 162 | 170 (ok) |
-| Description | see below | 2578 | 4000 (ok) |
+| Description | see below | 2721 | 4000 (ok) |
 
-**Proposed description** (2578 chars):
+**Proposed description** (2721 chars):
 
 ````text
 Bad Artist is the party game where nobody can draw, and that's the fun. One person draws a secret word on the phone, everyone else shouts guesses, and the artist taps Got It when someone gets it. No accounts, no setup, kids to grandparents.
@@ -693,7 +727,7 @@ ONLINE, TOO
 Play with friends who are not in the room using SharePlay: tap Play with friends to send an invitation through Messages, or start the game for everyone on a FaceTime call. Friends can join at any point, even mid-game, and the game carries on if the person who started it leaves. Quick play matches you with strangers through Game Center. There is no free-text chat.
 
 NO ADS, NO TRACKING
-No ads and no tracking. Playing in the room needs no accounts and no setup.
+No ads and no tracking, and Bad Artist collects no data about you. Playing in the room needs no accounts and no setup. In an online game, drawings go only to the other players, through Apple's SharePlay or Game Center.
 
 Questions or ideas: support@farsidesoftware.com
 farsidesoftware.com/badartist
@@ -706,6 +740,26 @@ farsidesoftware.com/badartist
 - Promotional text: store text stays game-first (Duo is named first only in X posts). The holiday angle lives here, as the brand rules say. Revert to the live evergreen line after 1 January. The free Holidays & Celebrations pack is in the catalog and the description.
 - Description: only the last block changes. "No data collected. Drawings stay on your device" cannot be verified for online play (SharePlay and Game Center carry drawings between players), so the line now says only what is true: no ads, no tracking, and local play needs no accounts.
 - ASC shows a 1.0.4 version in PREPARE_FOR_SUBMISSION (not live), so a keyword or description change can ride that version. The live version is 1.0.3 (en-US only; no other locale exists yet).
+
+### Ready-to-paste snippet: Bad Artist 1.0.4 description (replaces the privacy block)
+
+Live in 1.0.3 (read from App Store Connect today):
+
+````text
+PRIVATE BY DESIGN
+No ads, no tracking, no data collected. Drawings stay on your device.
+````
+
+Why it is wrong: Bad Artist plays online through SharePlay (Group Activities) and Game Center, and the drawings are sent to the other players, so "drawings stay on your device" does not hold. Checked in the v1.0.3 worktree (`Packages/BadArtist/Sources/BadArtistServices/GroupPlay/GroupSessionTransport.swift` and `.../Online/GameKitTransport.swift`). "No data collected" is true of the developer: `BadArtist/PrivacyInfo.xcprivacy` declares no collected data types and no tracking, and there is no URLSession or other networking in the app apart from GameKit.
+
+Replace it with (open version 1.0.4 is editable; paste over the block that starts at "PRIVATE BY DESIGN" and leave the support lines under it as they are):
+
+````text
+NO ADS, NO TRACKING
+No ads and no tracking, and Bad Artist collects no data about you. Playing in the room needs no accounts and no setup. In an online game, drawings go only to the other players, through Apple's SharePlay or Game Center.
+````
+
+Snippet 238 chars; the full description with it is 2721 chars (limit 4000, ok). The "no data collected" claim should also match the App Privacy answers in App Store Connect; check that page when the version is submitted. 
 
 ## Stork
 
@@ -1038,6 +1092,22 @@ SetDeck is made by Farside Software. Questions or ideas? Find help at farsidesof
 - Description: removed the stale "(NEW)" tags from 3.0, changed "PRIVATE BY DESIGN" to "YOUR DATA" (the bullets under it are specific and stay), and removed "contact us" from the last line, the one first-person slip in all eight live descriptions.
 - SetDeck is outside the localization ask; the live es-ES, fr-CA and ja localizations exist and were not changed.
 
+### Ready-to-paste snippet: SetDeck closing line
+
+Live in 3.0.1 (read from App Store Connect today, last line):
+
+````text
+SetDeck is made by Farside Software. Questions or ideas? Find help and contact us at farsidesoftware.com/support.
+````
+
+Replace with:
+
+````text
+SetDeck is made by Farside Software. Questions or ideas? Find help at farsidesoftware.com/support.
+````
+
+Also change the heading "PRIVATE BY DESIGN" to "YOUR DATA" and delete the leftover "(NEW)" tags, as in the full proposed description above (3117 chars, limit 4000). SetDeck is READY_FOR_SALE with no open version, so this needs a new version (and a review) first.
+
 ## Backstamp
 
 App Store Connect id 6836913352. Read on 17 Dec 2026 (GET only). Live versions: macOS 1.0.1 (READY_FOR_SALE).
@@ -1186,7 +1256,7 @@ Other Opalite sets (Mac, TV, Vision Pro, Watch, Duo inner) keep their current li
 
 ## Open questions for Nick
 
-1. **Tesla model names in Maestro's keywords.** The brief removes them; the live field has cybertruck, model, juniper, highland. Keep any of them?
+1. **Aggressive or conservative keywords (Maestro and Opalite).** The conservative sets are the main proposal. The aggressive sets keep xLights, Cybertruck, Model 3, Model Y, Juniper, Toybox (Maestro) and Procreate, Adobe (Opalite) and carry guideline 2.3.7 risk. Pick one per app.
 2. **Maestro's title.** Left as "Maestro - Light Show Studio" so "Tesla" stays out of the App Name. Say if "Tesla" should move into the title.
 3. **When to create new versions.** Only Bad Artist has a version open. The other seven need a new version before any name, subtitle, keyword or description edit, and a new version means a review.
 4. **Translations.** All 18 localized blocks are machine-drafted. Who reviews (a native speaker, or leave the live fields as they are)?
