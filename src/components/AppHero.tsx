@@ -23,6 +23,8 @@ interface AppHeroProps {
   /** Small outlined labels under the buttons: OS versions, or platforms. */
   pills: string[];
   appStoreHref?: string;
+  /** Release date shown while `appStoreHref` takes preorders. */
+  preorderDate?: string;
   /** Not released yet: a "Coming soon" badge replaces the store badges. */
   comingSoon?: boolean;
   /** Which store the coming-soon badge names; defaults to the Mac App Store. */
@@ -65,6 +67,7 @@ export default function AppHero({
   promo,
   pills,
   appStoreHref,
+  preorderDate,
   comingSoon,
   comingSoonStore,
   placeholderPills = [],
@@ -121,7 +124,7 @@ export default function AppHero({
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {comingSoon && <ComingSoonBadge store={comingSoonStore} />}
-            {appStoreHref && <AppStoreBadge href={appStoreHref} appName={name} />}
+            {appStoreHref && <AppStoreBadge href={appStoreHref} appName={name} preorder={!!preorderDate} />}
             {macAppStoreHref && <AppStoreBadge href={macAppStoreHref} appName={name} store="mac" />}
             {webHref && (
               <GlassButton to={webHref} shape="rect" tone="ghost" className="h-12 w-[200px]" ariaLabel="View your portfolio on Opalite Web">
@@ -132,6 +135,7 @@ export default function AppHero({
               </GlassButton>
             )}
           </div>
+          {preorderDate && <p className="mt-3 text-sm font-semibold text-ink">Out {preorderDate}</p>}
 
           {pills.length > 0 && (
             <ul className="mt-7 flex list-none flex-wrap gap-2 p-0" aria-label="Requirements">

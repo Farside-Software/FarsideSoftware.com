@@ -75,14 +75,14 @@ const staticRoutes = [
     noindex: true,
   },
   {
-    // Inktape is not in the catalog yet: this page is linked from nowhere on
-    // the site, stays out of the sitemap, and asks search engines not to index it.
+    // Inktape is on preorder and not in the catalog yet, so its entry is here.
     path: '/inktape',
     title: `Inktape: Audio Notebook for iPhone, iPad, Apple Watch and Mac${SUFFIX}`,
     description:
       'Take short notes and let the recording keep the rest. Tap any word or note to hear that moment again. Transcribed on your device. No account, no subscription.',
     ogImage: '/og/inktape.png',
-    noindex: true,
+    changefreq: 'weekly',
+    priority: 0.9,
   },
   {
     // Hidden tester sign-up: linked from nowhere, out of the sitemap, noindex.
@@ -93,7 +93,7 @@ const staticRoutes = [
     noindex: true,
   },
   {
-    // Where the home page's Inktape icon points until release: Reels and one line. Out of the sitemap, noindex.
+    // Where the home page's Inktape icon points until release: Reels, one line and the preorder link. Out of the sitemap, noindex.
     path: '/inktape-soon',
     title: `Inktape: see ya in January${SUFFIX}`,
     description: 'Inktape, an audio notebook for iPhone and iPad, arrives in January.',

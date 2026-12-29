@@ -1,21 +1,22 @@
 import AppShowcase from '../components/AppShowcase';
 import DevicePreviews, { type DevicePreviewTile } from '../components/DevicePreviews';
+import { INKTAPE_RELEASE_DATE, INKTAPE_STORE_URL } from '../config/site';
 import { screensFromGlob } from '../utils/screens';
 import icon from '../assets/inktape/icon.png';
 
 // Inktape's AccentColor (light appearance): the navy of its store art.
 const ACCENT_COLOR = '#2B3A8C';
 
-// Inktape is not in src/data/catalog.mjs yet, so this page is linked from
-// nowhere on the site, stays out of the sitemap, and is marked noindex
-// (src/seo/routes.mjs). Its copy comes from the cold-read-tested App Store
+// Inktape is on preorder and not in src/data/catalog.mjs yet: search engines can
+// index this page and it is in the sitemap (src/seo/routes.mjs), but the home
+// page's Inktape icon leads to /inktape-soon. Its copy comes from the cold-read-tested App Store
 // listing (Apps/Inktape/Store/App Store listing.md): marketing lines never
 // speak as the company ("Inktape", never "we" or "our"), never say "the room",
 // and never claim that nothing leaves the device (iCloud sync is on by default).
-// When it launches: add it to the catalog, drop the route's noindex, and
-// replace comingSoon with its App Store link.
-// The Mac lines follow the listing's Mac block (Store/App Store listing.md), which is for use once the Mac
-// version is live: drop the "On your Mac" section, feature card and macOS requirement if Inktape launches without it.
+// When it launches: add it to the catalog and remove preorderDate and the
+// jsonLd offer's availability.
+// The Mac version is approved for the same release day (App Store Connect, 29 December 2026), but the public preorder
+// page does not show it: drop the Mac lines, macOS requirement and Mac screenshots if Inktape launches without it.
 // App previews: the iPhone cut sits in the hero, iPad and iPhone Duo below the
 // screenshots. Web encodes (2 December 2026 cuts) of the files in Apps/Inktape/Marketing/Inktape 1.0/app-preview/exports.
 const devicePreviews: DevicePreviewTile[] = [
@@ -52,8 +53,8 @@ export default function Inktape() {
       icon={icon}
       accentColor={ACCENT_COLOR}
       path="/inktape"
-      comingSoon
-      comingSoonStore="App Store"
+      appStoreUrl={INKTAPE_STORE_URL}
+      preorderDate={INKTAPE_RELEASE_DATE}
       price="Free, Inktape Pro one-time"
       priceDetail="Recording, notes and replay are free for as long as you like. One purchase, not a subscription, adds full-length transcripts, summaries and answers."
       requirements={['iOS 27.1+', 'iPadOS 27.1+', 'watchOS 27.1+', 'macOS 27+', 'Data Not Collected']}
@@ -112,7 +113,7 @@ export default function Inktape() {
           },
           {
             title: 'Inktape Pro',
-            body: 'One purchase, not a subscription, with Family Sharing. It adds transcripts of a whole session, however long, including ones you already recorded, and a summary, highlights and action items, ready when you stop recording, with action items to Reminders and dates to Calendar in a tap. Ask a question about your own recordings and get an answer, written on your device, with the moment it came from. The first five answers are free, and a question your recordings cannot answer does not use one up. Pro also adds study cards and chapters, "Catch me up" for when you lose the thread mid-recording, and export as PDF, Markdown or subtitles, with a full backup file.',
+            body: 'One purchase, not a subscription, with Family Sharing. It adds transcripts of a whole session, however long, including ones you already recorded, and a summary, highlights and action items, ready when you stop recording, with action items to Reminders and dates to Calendar in a tap. Ask a question about your own recordings and get an answer, written on your device, with the moment it came from. The first five answers are free, and a question your recordings cannot answer does not use one up. Pro also adds study cards and chapters, "Quick recap" for when you lose the thread mid-recording, and export as PDF, Markdown or subtitles, with a full backup file.',
           },
         ],
         features: [
@@ -165,7 +166,7 @@ export default function Inktape() {
         applicationCategory: 'ProductivityApplication',
         operatingSystem: 'iOS 27.1, iPadOS 27.1, watchOS 27.1, macOS 27',
         inLanguage: ['en', 'de', 'fr', 'es', 'pt-BR'],
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/PreOrder' },
       }}
     />
   );

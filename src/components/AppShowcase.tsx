@@ -58,6 +58,11 @@ export interface AppShowcaseProps {
   /** Which store the coming-soon badges name; defaults to the Mac App Store. */
   comingSoonStore?: string;
   appStoreUrl?: string;
+  /**
+   * Release date as shown to people ("January 20, 2027") while `appStoreUrl` takes preorders: the App Store
+   * badges and the buy bar say so, and the date is shown. Omit once the app is out.
+   */
+  preorderDate?: string;
   macAppStoreUrl?: string;
   /** Overrides the catalog price line. */
   price?: string;
@@ -114,7 +119,7 @@ export interface AppShowcaseProps {
     footnote?: ReactNode;
   };
   /** Set to `false` to hide the bottom download card. */
-  cta?: { preorder?: boolean } | false;
+  cta?: false;
   /** schema.org SoftwareApplication payload. */
   jsonLd?: Record<string, unknown>;
 }
@@ -138,6 +143,7 @@ export default function AppShowcase({
   comingSoon: comingSoonProp,
   comingSoonStore,
   appStoreUrl,
+  preorderDate,
   macAppStoreUrl,
   price,
   priceDetail,
@@ -156,7 +162,7 @@ export default function AppShowcase({
   preview,
   heroVideo,
   about,
-  cta = {},
+  cta,
   jsonLd,
 }: AppShowcaseProps) {
   const heroRef = useRef<HTMLDivElement | null>(null);
@@ -228,6 +234,7 @@ export default function AppShowcase({
         promo={app?.promo}
         pills={requirements.length > 0 ? requirements : platformList}
         appStoreHref={trackedStoreUrl}
+        preorderDate={preorderDate}
         comingSoon={comingSoon}
         comingSoonStore={comingSoonStore}
         placeholderPills={heroPills}
@@ -250,6 +257,7 @@ export default function AppShowcase({
           accentColor={accentColor}
           appStoreHref={appStoreLink((storeUrl ?? macUrl)!, `${channel}_bar`)}
           store={storeUrl ? 'ios' : 'mac'}
+          preorder={!!preorderDate}
         />
       )}
 
@@ -361,7 +369,7 @@ export default function AppShowcase({
             macAppStoreUrl={trackedMacUrl}
             price={priceLine}
             accentColor={accentColor}
-            preorder={cta.preorder}
+            preorderDate={preorderDate}
           />
         )}
       </div>

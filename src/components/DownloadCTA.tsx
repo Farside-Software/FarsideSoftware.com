@@ -14,7 +14,8 @@ interface DownloadCTAProps {
   macAppStoreUrl?: string;
   price?: string;
   accentColor?: string;
-  preorder?: boolean;
+  /** Release date shown while `appStoreUrl` takes preorders. */
+  preorderDate?: string;
 }
 
 export default function DownloadCTA({
@@ -25,8 +26,9 @@ export default function DownloadCTA({
   macAppStoreUrl,
   price,
   accentColor = '#FF7A3D',
-  preorder = false,
+  preorderDate,
 }: DownloadCTAProps) {
+  const preorder = !!preorderDate;
   const actionText = preorder ? 'Preorder now' : 'Download now';
 
   return (
@@ -45,12 +47,12 @@ export default function DownloadCTA({
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
             <div className="text-center sm:text-left">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
-                {comingSoon ? `${appName} is coming soon` : `Ready to try ${appName}?`}
+                {comingSoon ? `${appName} is coming soon` : preorder ? `${appName} is out ${preorderDate}` : `Ready to try ${appName}?`}
               </h2>
               <p className="mt-2 text-base sm:text-lg text-muted">
                 {comingSoon
                   ? `It will be on the ${comingSoonStore}.${price ? ` ${price}.` : ''}`
-                  : `${actionText} from the App Store.${price ? ` ${price}.` : ''}`}
+                  : `${actionText} ${preorder ? 'on' : 'from'} the App Store.${price ? ` ${price}.` : ''}`}
               </p>
             </div>
             <div className="flex flex-wrap justify-center gap-3 flex-shrink-0 self-center sm:self-auto">

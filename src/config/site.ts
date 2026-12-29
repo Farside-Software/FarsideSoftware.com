@@ -19,6 +19,13 @@ export const FOUNDER = 'Nick Molargik';
 export const APP_STORE_PT = '122216719';
 
 /**
+ * Inktape's App Store page: on preorder until its release on INKTAPE_RELEASE_DATE. Inktape is not in
+ * src/data/catalog.mjs yet, so its two pages (/inktape and /inktape-soon) read these.
+ */
+export const INKTAPE_STORE_URL = 'https://apps.apple.com/us/app/inktape-audio-notebook/id6837499848';
+export const INKTAPE_RELEASE_DATE = 'January 20, 2027';
+
+/**
  * Cloudflare Web Analytics beacon token. Empty disables the beacon entirely
  * (nothing is rendered into index.html). Set it and rebuild to turn it on.
  */
