@@ -75,10 +75,9 @@ const staticRoutes = [
     noindex: true,
   },
   {
-    // Inktape is on preorder and not in the catalog yet, so its entry is here. The Mac app is not on the
-    // App Store yet: add "and Mac" to the title with MAC_LIVE in src/pages/Inktape.tsx.
+    // Inktape is on preorder and not in the catalog yet, so its entry is here.
     path: '/inktape',
-    title: `Inktape: Audio Notebook for iPhone, iPad and Apple Watch${SUFFIX}`,
+    title: `Inktape: Audio Notebook for iPhone, iPad, Apple Watch and Mac${SUFFIX}`,
     description:
       'Take short notes and let the recording keep the rest. Tap any word or note to hear that moment again. Transcribed on your device. No account, no subscription.',
     ogImage: '/og/inktape.png',

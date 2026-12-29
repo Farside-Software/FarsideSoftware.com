@@ -1,6 +1,5 @@
 import AppShowcase from '../components/AppShowcase';
 import DevicePreviews, { type DevicePreviewTile } from '../components/DevicePreviews';
-import { extraScreenSetsFor } from '../data/screenSets';
 import { INKTAPE_RELEASE_DATE, INKTAPE_STORE_URL } from '../config/site';
 import { screensFromGlob } from '../utils/screens';
 import icon from '../assets/inktape/icon.png';
@@ -16,6 +15,8 @@ const ACCENT_COLOR = '#2B3A8C';
 // and never claim that nothing leaves the device (iCloud sync is on by default).
 // When it launches: add it to the catalog and remove preorderDate and the
 // jsonLd offer's availability.
+// The Mac version is approved for the same release day (App Store Connect, 29 December 2026), but the public preorder
+// page does not show it: drop the Mac lines, macOS requirement and Mac screenshots if Inktape launches without it.
 // App previews: the iPhone cut sits in the hero, iPad and iPhone Duo below the
 // screenshots. Web encodes (2 December 2026 cuts) of the files in Apps/Inktape/Marketing/Inktape 1.0/app-preview/exports.
 const devicePreviews: DevicePreviewTile[] = [
@@ -43,13 +44,6 @@ const screens = screensFromGlob(
   import.meta.glob('../assets/inktape/screens/*', { eager: true, import: 'default' })
 );
 
-// The Mac app is not on the App Store yet (the listing covers iPhone, iPad and Apple Watch), so nothing here
-// offers it. Set this to true once the Mac version is live: it brings back the "On your Mac" section, the feature
-// card, the macOS requirement and the Mac screenshots. The title in src/seo/routes.mjs then gains "and Mac" too.
-const MAC_LIVE: boolean = false;
-
-const extraScreenSets = extraScreenSetsFor('inktape').filter((set) => MAC_LIVE || set.label !== 'Mac');
-
 export default function Inktape() {
   return (
     <AppShowcase
@@ -63,9 +57,8 @@ export default function Inktape() {
       preorderDate={INKTAPE_RELEASE_DATE}
       price="Free, Inktape Pro one-time"
       priceDetail="Recording, notes and replay are free for as long as you like. One purchase, not a subscription, adds full-length transcripts, summaries and answers."
-      requirements={['iOS 27.1+', 'iPadOS 27.1+', 'watchOS 27.1+', ...(MAC_LIVE ? ['macOS 27+'] : []), 'Data Not Collected']}
+      requirements={['iOS 27.1+', 'iPadOS 27.1+', 'watchOS 27.1+', 'macOS 27+', 'Data Not Collected']}
       screens={screens}
-      extraScreenSets={extraScreenSets}
       preview={{
         src: '/video/inktape-preview.mp4',
         poster: '/video/inktape-preview-poster.webp',
@@ -106,14 +99,10 @@ export default function Inktape() {
             title: 'On your Apple Watch',
             body: 'Record from your wrist, even away from your iPhone. The recording is sent to your iPhone when it is near. While your iPhone is recording, bookmark, pause or stop it from your watch. Start a recording from a watch face or, if your watch has one, the Action button.',
           },
-          ...(MAC_LIVE
-            ? [
-                {
-                  title: 'On your Mac',
-                  body: 'A Mac app built for the Mac. One Inktape Pro purchase covers iPhone, iPad and Mac.',
-                },
-              ]
-            : []),
+          {
+            title: 'On your Mac',
+            body: 'A Mac app built for the Mac. One Inktape Pro purchase covers iPhone, iPad and Mac.',
+          },
           {
             title: 'Private',
             body: 'Recording and transcription happen on your device. Inktape has no servers and no account, so there is nowhere for your recordings to be sent. Sync uses your own iCloud account to keep sessions on your other devices. Turn it off in Settings and they stay on the device. No ads, no analytics, no tracking. Lock any session behind Face ID, Touch ID or your passcode.',
@@ -163,15 +152,11 @@ export default function Inktape() {
             title: 'On your wrist',
             description: 'Record on Apple Watch, even away from your iPhone, or use it as the remote for a recording on your iPhone.',
           },
-          ...(MAC_LIVE
-            ? [
-                {
-                  icon: '💻',
-                  title: 'On your Mac',
-                  description: 'A Mac app built for the Mac. One Inktape Pro purchase covers iPhone, iPad and Mac.',
-                },
-              ]
-            : []),
+          {
+            icon: '💻',
+            title: 'On your Mac',
+            description: 'A Mac app built for the Mac. One Inktape Pro purchase covers iPhone, iPad and Mac.',
+          },
         ],
         footnote:
           'Summaries and answers are written on your device with Apple Intelligence where it is available. Where it is not, a simpler built-in summary is used. Before you record, Inktape reminds you to let people know you\'re recording.',
@@ -179,7 +164,7 @@ export default function Inktape() {
       jsonLd={{
         name: 'Inktape: Audio Notebook',
         applicationCategory: 'ProductivityApplication',
-        operatingSystem: `iOS 27.1, iPadOS 27.1, watchOS 27.1${MAC_LIVE ? ', macOS 27' : ''}`,
+        operatingSystem: 'iOS 27.1, iPadOS 27.1, watchOS 27.1, macOS 27',
         inLanguage: ['en', 'de', 'fr', 'es', 'pt-BR'],
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/PreOrder' },
       }}
