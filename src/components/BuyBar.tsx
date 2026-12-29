@@ -14,14 +14,17 @@ interface BuyBarProps {
   appStoreHref: string;
   /** `mac` for a Mac-only app, whose button names the Mac App Store. */
   store?: 'ios' | 'mac';
+  /** The store page takes preorders: the button says so. */
+  preorder?: boolean;
 }
 
 /**
  * A slim bar under the site header that keeps the app's name, price and
  * store link in reach while the rest of the page scrolls.
  */
-export default function BuyBar({ watch, name, icon, iconDark, price, accentColor, appStoreHref, store = 'ios' }: BuyBarProps) {
+export default function BuyBar({ watch, name, icon, iconDark, price, accentColor, appStoreHref, store = 'ios', preorder = false }: BuyBarProps) {
   const storeName = store === 'mac' ? 'Mac App Store' : 'App Store';
+  const verb = preorder ? 'Preorder' : 'Get';
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -46,9 +49,9 @@ export default function BuyBar({ watch, name, icon, iconDark, price, accentColor
           <span className="font-extrabold text-ink">{name}</span>
           {price && <span className="ml-3 hidden text-sm text-muted sm:inline">{price}</span>}
         </p>
-        <GlassButton href={appStoreHref} target="_blank" accentColor={accentColor} size="sm" ariaLabel={`Get ${name} on the ${storeName}`}>
+        <GlassButton href={appStoreHref} target="_blank" accentColor={accentColor} size="sm" ariaLabel={`${verb} ${name} on the ${storeName}`}>
           <span>
-            Get<span className="hidden sm:inline"> on the {storeName}</span>
+            {verb}<span className="hidden sm:inline"> on the {storeName}</span>
           </span>
         </GlassButton>
       </div>

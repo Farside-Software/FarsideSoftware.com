@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { useRouteMeta } from '../hooks';
+import { INKTAPE_RELEASE_DATE, INKTAPE_STORE_URL } from '../config/site';
+import { appStoreLink, siteChannel } from '../utils/appStore';
+import AppStoreBadge from '../components/AppStoreBadge';
 import GlassButton from '../components/GlassButton';
 import Reels, { type ReelsLine } from '../components/ReelsMascot';
 
@@ -38,8 +41,12 @@ export default function InktapeSoon() {
             </span>
           ))}
         </h1>
-        <div className="mt-8">
-          <GlassButton to="/inktape-beta" size="md">But I can't wait that long</GlassButton>
+        <div className="mt-8 flex flex-col items-center">
+          <AppStoreBadge href={appStoreLink(INKTAPE_STORE_URL, siteChannel('inktape-soon'))} appName="Inktape" preorder />
+          <p className="mt-3 text-sm font-semibold text-ink">Out {INKTAPE_RELEASE_DATE}</p>
+        </div>
+        <div className="mt-6">
+          <GlassButton to="/inktape-beta" tone="ghost" size="md">But I can't wait that long</GlassButton>
         </div>
         <LaunchWaitlist />
       </div>
